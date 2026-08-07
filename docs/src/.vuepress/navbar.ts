@@ -1,7 +1,6 @@
 import { navbar } from "vuepress-theme-hope";
 
 export default navbar([
-  "/",
   {
     text: "技术文章",
     icon: "book-open",

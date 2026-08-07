@@ -1,6 +1,7 @@
 ---
 title: 首页
 index: false
+containerClass: devtrail-home-page
 ---
 
 <section class="devtrail-hero">

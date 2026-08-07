@@ -1,6 +1,7 @@
 // 顶部导航栏：覆盖 VuePress Hope 默认布局，让品牌和导航链接整体左对齐。
 .vp-navbar {
   box-shadow: none !important;
+  border-bottom: #969696 1px solid !important;
 }
 
 // 左侧区域承载 Brand 和 Links，占据剩余空间，避免导航链接居中。
@@ -25,10 +26,66 @@
   margin-inline-start: 1.5rem !important;
 }
 
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 0.7rem;
+  color: var(--vp-c-text);
+  line-height: 1;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link::before {
+  display: none !important;
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link:hover {
+  color: var(--vp-c-text);
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link.route-link-active {
+  border-color: #eef0f4;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 10%);
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link.route-link-active .vp-icon {
+  color: #111827;
+}
+
 // 自定义登录入口，由 .vuepress/client.ts 注册到导航栏右侧。
 .devtrail-login {
   display: inline-flex;
   align-items: center;
+}
+
+.devtrail-github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.devtrail-github-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}
+
+.devtrail-github-link__icon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .devtrail-login-button {
@@ -36,8 +93,8 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 999px;
-  background: #2563eb;
+  border-radius: 8px;
+  background: #3B82F6;
   color: #fff !important;
   padding: 0.55rem 1rem;
   line-height: 1;

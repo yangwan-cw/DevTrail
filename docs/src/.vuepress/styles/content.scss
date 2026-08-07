@@ -1,4 +1,8 @@
 // 首页首屏：自定义 DevTrail 首页，不使用 VuePress Hope 默认 home 布局。
+.devtrail-home-page .vp-page-title {
+  display: none;
+}
+
 .devtrail-hero {
   display: flex;
   align-items: center;
