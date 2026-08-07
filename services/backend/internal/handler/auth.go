@@ -19,7 +19,7 @@ func NewAuthHandler(authService AuthService) *AuthHandler {
 }
 
 // 获取微信二维码
-func GetWechatQRCode(c *gin.Context) {
+func (h *AuthHandler) GetWechatQRCode(c *gin.Context) {
 
 }
 

@@ -1,1 +1,13 @@
 .vscode/settings.json
+.pnpm-store/
+
+# Dependencies
+node_modules/
+
+# VuePress
+docs/src/.vuepress/.cache/
+docs/src/.vuepress/.temp/
+docs/src/.vuepress/dist/
+
+# System
+.DS_Store
