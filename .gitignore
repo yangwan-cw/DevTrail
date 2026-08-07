@@ -9,5 +9,9 @@ docs/src/.vuepress/.cache/
 docs/src/.vuepress/.temp/
 docs/src/.vuepress/dist/
 
+# Rust
+target/
+**/target/
+
 # System
 .DS_Store
