@@ -1,0 +1,143 @@
+// 顶部导航栏：覆盖 VuePress Hope 默认布局，让品牌和导航链接整体左对齐。
+.vp-navbar {
+  box-shadow: none !important;
+}
+
+// 左侧区域承载 Brand 和 Links，占据剩余空间，避免导航链接居中。
+.vp-navbar-start {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+// 中间区域当前不放内容，只保留最小宽度，防止影响左对齐。
+.vp-navbar-center {
+  flex: 0 0 auto;
+}
+
+// 右侧区域保留搜索、主题切换、登录按钮等工具入口。
+.vp-navbar-end {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+// 品牌和导航链接之间增加固定间距，避免贴得太紧。
+.vp-navbar .vp-nav-links {
+  margin-inline-start: 1.5rem !important;
+}
+
+// 自定义登录入口，由 .vuepress/client.ts 注册到导航栏右侧。
+.devtrail-login {
+  display: inline-flex;
+  align-items: center;
+}
+
+.devtrail-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff !important;
+  padding: 0.55rem 1rem;
+  line-height: 1;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.devtrail-login-button:hover {
+  background: #1d4ed8;
+  text-decoration: none;
+}
+
+// 登录弹框：固定在视口中，不参与导航栏布局，避免撑开顶部区域。
+.devtrail-login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.devtrail-login-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(15 23 42 / 45%);
+  cursor: pointer;
+}
+
+.devtrail-login-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(24rem, 100%);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 20px 60px rgb(15 23 42 / 22%);
+  padding: 1.25rem;
+}
+
+.devtrail-login-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.devtrail-login-modal__header h2 {
+  margin: 0;
+  color: var(--vp-c-text);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.devtrail-login-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vp-c-text-mute);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.devtrail-login-modal__close:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text);
+}
+
+.devtrail-login-modal__desc {
+  margin: 1rem 0 0;
+  color: var(--vp-c-text-mute);
+  line-height: 1.7;
+  white-space: normal;
+}
+
+.devtrail-login-modal__actions {
+  margin-top: 1.25rem;
+}
+
+.devtrail-login-modal__submit {
+  width: 100%;
+  min-height: 2.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.devtrail-login-modal__submit:hover {
+  background: #1d4ed8;
+}

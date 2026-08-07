@@ -1,0 +1,121 @@
+// 首页首屏：自定义 DevTrail 首页，不使用 VuePress Hope 默认 home 布局。
+.devtrail-hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--navbar-height));
+  padding: 4rem 0 3rem;
+}
+
+.devtrail-hero__content {
+  max-width: 760px;
+}
+
+.devtrail-hero__eyebrow {
+  margin: 0 0 1rem;
+  color: #2563eb;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.devtrail-hero h1 {
+  margin: 0;
+  color: var(--vp-c-text);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.devtrail-hero__description {
+  max-width: 620px;
+  margin: 1.4rem 0 0;
+  color: var(--vp-c-text-mute);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.devtrail-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+// 首页通用按钮：用于首屏主操作和次操作。
+.devtrail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  padding: 0 1.1rem;
+  color: var(--vp-c-text);
+  font-weight: 700;
+}
+
+.devtrail-button:hover {
+  text-decoration: none;
+  border-color: #2563eb;
+}
+
+.devtrail-button--primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+// 首页栏目入口：展示学习路线、技术文章和项目实战。
+.devtrail-section {
+  padding: 0 0 4rem;
+}
+
+.devtrail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.devtrail-card {
+  display: block;
+  min-height: 12rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  padding: 1.4rem;
+  color: var(--vp-c-text);
+}
+
+.devtrail-card:hover {
+  border-color: #2563eb;
+  text-decoration: none;
+}
+
+.devtrail-card span {
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.devtrail-card strong {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.devtrail-card p {
+  margin: 0.75rem 0 0;
+  color: var(--vp-c-text-mute);
+  line-height: 1.7;
+}
+
+// 移动端首页：首屏不强制撑满高度，卡片改为单列。
+@media (max-width: 719px) {
+  .devtrail-hero {
+    min-height: auto;
+    padding: 3rem 0 2rem;
+  }
+
+  .devtrail-grid {
+    grid-template-columns: 1fr;
+  }
+}
