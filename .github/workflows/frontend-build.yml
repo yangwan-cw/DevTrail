@@ -44,32 +44,51 @@ jobs:
       - name: Build frontend
         run: pnpm docs:build
 
+      - name: Package frontend dist
+        run: tar -czf dist.tar.gz -C src/.vuepress/dist .
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: devtrail-frontend
-          path: docs/src/.vuepress/dist
+          path: docs/dist.tar.gz
           if-no-files-found: error
 
-      - name: Upload dist to server
+      - name: Upload frontend package to server
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: ${{ secrets.DEPLOY_PORT || 22 }}
-          source: docs/src/.vuepress/dist/*
-          target: ${{ secrets.DEPLOY_TARGET_DIR }}
-          strip_components: 4
-          rm: true
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || 22 }}
+          DEPLOY_TARGET_DIR: ${{ secrets.DEPLOY_TARGET_DIR }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/devtrail_deploy_key
+          chmod 600 ~/.ssh/devtrail_deploy_key
+          ssh -i ~/.ssh/devtrail_deploy_key \
+            -p "$DEPLOY_PORT" \
+            -o StrictHostKeyChecking=accept-new \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "mkdir -p '$DEPLOY_TARGET_DIR'"
+          rsync -az \
+            -e "ssh -i ~/.ssh/devtrail_deploy_key -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
+            dist.tar.gz \
+            ../deploy/frontend/Dockerfile \
+            ../deploy/frontend/docker-compose.yml \
+            ../deploy/frontend/nginx.conf \
+            "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_TARGET_DIR/"
 
       - name: Run deploy command
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: ${{ secrets.DEPLOY_PORT || 22 }}
-          script: ${{ secrets.DEPLOY_COMMAND }}
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || 22 }}
+          DEPLOY_TARGET_DIR: ${{ secrets.DEPLOY_TARGET_DIR }}
+        run: |
+          ssh -i ~/.ssh/devtrail_deploy_key \
+            -p "$DEPLOY_PORT" \
+            -o StrictHostKeyChecking=accept-new \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_TARGET_DIR' && docker compose build --pull && docker compose down && docker compose up -d"

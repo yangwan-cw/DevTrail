@@ -1,0 +1,10 @@
+services:
+  devtrail-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devtrail-frontend:latest
+    container_name: devtrail-frontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
