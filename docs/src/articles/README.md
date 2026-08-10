@@ -1,7 +1,6 @@
 ---
 title: 技术文章
 index: false
-icon: book-open
 ---
 
 # 技术文章

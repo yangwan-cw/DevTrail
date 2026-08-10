@@ -1,5 +1,5 @@
-import { defineClientConfig } from "vuepress/client";
-import { h, onBeforeUnmount, onMounted, ref } from "vue";
+import { defineClientConfig, useRoute } from "vuepress/client";
+import { Teleport, h, onBeforeUnmount, onMounted, ref } from "vue";
 
 export default defineClientConfig({
   enhance({ app }) {
@@ -42,6 +42,30 @@ export default defineClientConfig({
       },
     });
 
+    app.component("LocaleLink", {
+      name: "LocaleLink",
+      setup() {
+        const route = useRoute();
+
+        return () => {
+          const isEnglish = route.path.startsWith("/en/");
+          const link = isEnglish
+            ? route.fullPath.replace(/^\/en(?=\/)/, "")
+            : `/en${route.fullPath}`;
+
+          return h(
+            "a",
+            {
+              class: "devtrail-locale-link",
+              href: link,
+              "aria-label": isEnglish ? "切换到中文" : "Switch to English",
+            },
+            isEnglish ? "中文" : "EN",
+          );
+        };
+      },
+    });
+
     app.component("LoginButton", {
       name: "LoginButton",
       setup() {
@@ -67,6 +91,68 @@ export default defineClientConfig({
           window.removeEventListener("keydown", handleKeydown);
         });
 
+        const renderModal = () =>
+          h(
+            Teleport,
+            { to: "body" },
+            h(
+              "div",
+              {
+                class: "devtrail-login-modal",
+                role: "dialog",
+                "aria-modal": "true",
+                "aria-labelledby": "devtrail-login-title",
+              },
+              [
+                h("button", {
+                  class: "devtrail-login-modal__backdrop",
+                  type: "button",
+                  "aria-label": "关闭登录弹框",
+                  onClick: closeModal,
+                }),
+                h("section", { class: "devtrail-login-modal__panel" }, [
+                  h("div", { class: "devtrail-login-modal__header" }, [
+                    h(
+                      "h2",
+                      {
+                        id: "devtrail-login-title",
+                      },
+                      "登录",
+                    ),
+                    h(
+                      "button",
+                      {
+                        class: "devtrail-login-modal__close",
+                        type: "button",
+                        "aria-label": "关闭",
+                        onClick: closeModal,
+                      },
+                      "×",
+                    ),
+                  ]),
+                  h(
+                    "p",
+                    { class: "devtrail-login-modal__desc" },
+                    "使用微信扫码登录 DevTrail",
+                  ),
+                  h("div", { class: "devtrail-login-modal__qr" }, [
+                    h("div", { class: "devtrail-login-modal__qr-grid" }),
+                    h("div", { class: "devtrail-login-modal__qr-mark" }, [
+                      h("span"),
+                      h("span"),
+                      h("span"),
+                    ]),
+                  ]),
+                  h(
+                    "p",
+                    { class: "devtrail-login-modal__hint" },
+                    "二维码接入后会在这里显示，扫码确认后自动完成登录。",
+                  ),
+                ]),
+              ],
+            ),
+          );
+
         return () =>
           h("div", { class: "devtrail-login" }, [
             h(
@@ -78,61 +164,7 @@ export default defineClientConfig({
               },
               "登录",
             ),
-            isOpen.value
-              ? h(
-                  "div",
-                  {
-                    class: "devtrail-login-modal",
-                    role: "dialog",
-                    "aria-modal": "true",
-                    "aria-labelledby": "devtrail-login-title",
-                  },
-                  [
-                    h("button", {
-                      class: "devtrail-login-modal__backdrop",
-                      type: "button",
-                      "aria-label": "关闭登录弹框",
-                      onClick: closeModal,
-                    }),
-                    h("section", { class: "devtrail-login-modal__panel" }, [
-                      h("div", { class: "devtrail-login-modal__header" }, [
-                        h(
-                          "h2",
-                          {
-                            id: "devtrail-login-title",
-                          },
-                          "登录",
-                        ),
-                        h(
-                          "button",
-                          {
-                            class: "devtrail-login-modal__close",
-                            type: "button",
-                            "aria-label": "关闭",
-                            onClick: closeModal,
-                          },
-                          "×",
-                        ),
-                      ]),
-                      h(
-                        "p",
-                        { class: "devtrail-login-modal__desc" },
-                        "登录功能后续接入，这里先保留弹框入口。",
-                      ),
-                      h("div", { class: "devtrail-login-modal__actions" }, [
-                        h(
-                          "button",
-                          {
-                            class: "devtrail-login-modal__submit",
-                            type: "button",
-                          },
-                          "继续登录",
-                        ),
-                      ]),
-                    ]),
-                  ],
-                )
-              : null,
+            isOpen.value ? renderModal() : null,
           ]);
       },
     });

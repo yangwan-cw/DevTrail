@@ -1,6 +1,5 @@
 ---
 title: 项目实战
-icon: briefcase
 ---
 
 # 项目实战

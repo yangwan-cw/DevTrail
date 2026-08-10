@@ -1,7 +1,8 @@
 import { sidebar } from "vuepress-theme-hope";
 
-export default sidebar({
+export const zhSidebar = sidebar({
   "/": false,
+  "/about/": false,
   "/login/": false,
   "/articles/": [
     "",
@@ -13,3 +14,20 @@ export default sidebar({
     "",
   ],
 });
+
+export const enSidebar = sidebar({
+  "/en/": false,
+  "/en/about/": false,
+  "/en/login/": false,
+  "/en/articles/": [
+    "",
+  ],
+  "/en/roadmap/": [
+    "",
+  ],
+  "/en/projects/": [
+    "",
+  ],
+});
+
+export default zhSidebar;
