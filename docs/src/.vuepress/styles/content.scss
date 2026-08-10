@@ -112,6 +112,92 @@
   line-height: 1.7;
 }
 
+// 项目实战首页：按项目版图展示可点击卡片。
+.devtrail-project-page .theme-hope-content > h2 {
+  margin-top: 2.5rem;
+}
+
+.project-category {
+  margin-top: 2rem;
+}
+
+.project-category h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.project-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.project-card {
+  display: block;
+  min-height: 10.5rem;
+  border: 1px solid var(--vp-c-border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 1.15rem;
+  color: var(--vp-c-text);
+  background: var(--vp-c-bg);
+}
+
+.project-card:hover {
+  border-color: var(--project-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.project-card span {
+  color: var(--project-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-card strong {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.project-card p {
+  margin: 0.7rem 0 0;
+  color: var(--vp-c-text-mute);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.project-card--blue {
+  --project-accent: #2563eb;
+}
+
+.project-card--green {
+  --project-accent: #059669;
+}
+
+.project-card--violet {
+  --project-accent: #7c3aed;
+}
+
+.project-card--orange {
+  --project-accent: #ea580c;
+}
+
+.project-card--cyan {
+  --project-accent: #0891b2;
+}
+
+.project-card--slate {
+  --project-accent: #475569;
+}
+
+.project-card--red {
+  --project-accent: #dc2626;
+}
+
 // 移动端首页：首屏不强制撑满高度，卡片改为单列。
 @media (max-width: 719px) {
   .devtrail-hero {
@@ -121,5 +207,15 @@
 
   .devtrail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 959px) {
+  .project-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

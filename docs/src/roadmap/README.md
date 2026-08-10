@@ -1,5 +1,6 @@
 ---
 title: 学习路线
+icon: route
 ---
 
 # 学习路线

@@ -1,6 +1,7 @@
 ---
 title: 技术文章
 index: false
+icon: newspaper
 ---
 
 # 技术文章

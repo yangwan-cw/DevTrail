@@ -1,6 +1,7 @@
 ---
 title: Articles
 index: false
+icon: newspaper
 ---
 
 # Articles
