@@ -74,116 +74,356 @@ export const zhSidebar = sidebar({
   ],
   "/middleware/": [
     "",
+    {
+      text: "消息队列",
+      icon: "messages-square",
+      prefix: "message-queue/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "rabbitmq",
+        "rocketmq",
+        "kafka",
+      ],
+    },
   ],
   "/ops/": [
     "",
     {
-      text: "系统基础",
-      prefix: "system-basics/",
+      text: "软件安装",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        "linux",
-        "network/",
-        "storage-backup/",
-        "permission-security/",
-        "database-ops/",
+        "software-installation/docker-ubuntu-22-04",
+        "software-installation/git-linux",
+        "software-installation/jenkins-linux",
+        "software-installation/mysql-linux",
+        "software-installation/rabbitmq-linux",
+        "software-installation/elk-linux",
+        "software-installation/mise-linux",
+        "software-installation/vmware-workstation-pro",
       ],
     },
     {
-      text: "容器与编排",
-      prefix: "container-orchestration/",
+      text: "Linux",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        "docker",
-        "kubernetes",
-        "kubernetes-operator",
-        "openshift",
+        "system-basics/linux",
+        "system-basics/linux-docker-log-disk-cleanup",
+        "system-basics/linux-time-sync",
       ],
     },
     {
-      text: "自动化与交付",
-      prefix: "automation-delivery/",
+      text: "Docker",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        "ci-cd/jenkins",
-        "automation-ops/ansible",
-        "infrastructure-as-code/terraform",
-        "automation-ops/puppet",
-        "automation-ops/chef",
-        "version-control/git",
+        "container-orchestration/docker",
       ],
     },
     {
-      text: "服务、代理与高可用",
-      prefix: "service-gateway/",
+      text: "Kubernetes",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        "nginx",
-        "caddy",
-        "haproxy",
-        "keepalived",
-        "reverse-proxy",
-        "load-balancing",
-        "high-availability",
-        "https-tls",
-        "dns",
+        "container-orchestration/kubernetes",
+        "container-orchestration/kubernetes-operator",
       ],
     },
     {
-      text: "可观测与排障",
-      prefix: "observability-troubleshooting/",
+      text: "OpenShift",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        {
-          text: "监控",
-          prefix: "monitoring/",
-          collapsible: true,
-          expanded: true,
-          children: [
-            "",
-            "prometheus",
-            "zabbix",
-            "nagios",
-          ],
-        },
-        {
-          text: "可视化",
-          prefix: "visualization/",
-          collapsible: true,
-          expanded: true,
-          children: [
-            "",
-            "grafana",
-          ],
-        },
-        {
-          text: "日志",
-          prefix: "logging/",
-          collapsible: true,
-          expanded: true,
-          children: [
-            "",
-            "elk-stack",
-            "graylog",
-          ],
-        },
-        {
-          text: "APM",
-          prefix: "apm/",
-          collapsible: true,
-          expanded: true,
-          children: [
-            "",
-            "new-relic",
-            "appdynamics",
-          ],
-        },
-        "troubleshooting",
+        "container-orchestration/openshift",
+      ],
+    },
+    {
+      text: "Azure",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "container-orchestration/virtualization-cloud/azure",
+      ],
+    },
+    {
+      text: "VMware vSphere",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "container-orchestration/virtualization-cloud/vmware-vsphere",
+      ],
+    },
+    {
+      text: "Ansible",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/automation-ops/ansible",
+      ],
+    },
+    {
+      text: "Jenkins",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/ci-cd/jenkins",
+      ],
+    },
+    {
+      text: "Terraform",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/infrastructure-as-code/terraform",
+      ],
+    },
+    {
+      text: "Git",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/version-control/git",
+      ],
+    },
+    {
+      text: "Puppet",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/automation-ops/puppet",
+      ],
+    },
+    {
+      text: "Chef",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "automation-delivery/automation-ops/chef",
+      ],
+    },
+    {
+      text: "Nginx",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "service-gateway/nginx",
+        "service-gateway/reverse-proxy",
+        "service-gateway/https-tls",
+      ],
+    },
+    {
+      text: "Caddy",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "service-gateway/caddy",
+      ],
+    },
+    {
+      text: "HAProxy",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "service-gateway/haproxy",
+        "service-gateway/load-balancing",
+        "service-gateway/high-availability",
+      ],
+    },
+    {
+      text: "Keepalived",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "service-gateway/keepalived",
+        "service-gateway/high-availability",
+      ],
+    },
+    {
+      text: "DNS",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "service-gateway/dns",
+      ],
+    },
+    {
+      text: "MySQL",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/database-ops/mysql",
+        "system-basics/database-ops/mysql-workbench",
+      ],
+    },
+    {
+      text: "PostgreSQL",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/database-ops/postgresql",
+        "system-basics/database-ops/pgadmin",
+      ],
+    },
+    {
+      text: "Wireshark",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/network/wireshark",
+      ],
+    },
+    {
+      text: "Nmap",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/network/nmap",
+      ],
+    },
+    {
+      text: "PuTTY",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/network/putty",
+      ],
+    },
+    {
+      text: "SecureCRT",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/network/securecrt",
+      ],
+    },
+    {
+      text: "Veeam Backup",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/storage-backup/veeam-backup",
+      ],
+    },
+    {
+      text: "ACL",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/acl",
+      ],
+    },
+    {
+      text: "Burp Suite",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/burp-suite",
+      ],
+    },
+    {
+      text: "Fail2ban",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/fail2ban",
+      ],
+    },
+    {
+      text: "Metasploit",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/metasploit",
+      ],
+    },
+    {
+      text: "OpenVAS",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/openvas",
+      ],
+    },
+    {
+      text: "Snort",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "system-basics/permission-security/snort",
+      ],
+    },
+    {
+      text: "Prometheus",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/monitoring/prometheus",
+      ],
+    },
+    {
+      text: "Zabbix",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/monitoring/zabbix",
+      ],
+    },
+    {
+      text: "Nagios",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/monitoring/nagios",
+      ],
+    },
+    {
+      text: "Grafana",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/visualization/grafana",
+      ],
+    },
+    {
+      text: "ELK Stack",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/logging/elk-stack",
+      ],
+    },
+    {
+      text: "Graylog",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/logging/graylog",
+      ],
+    },
+    {
+      text: "New Relic",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/apm/new-relic",
+      ],
+    },
+    {
+      text: "AppDynamics",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/apm/appdynamics",
+      ],
+    },
+    {
+      text: "故障排查",
+      collapsible: true,
+      expanded: false,
+      children: [
+        "observability-troubleshooting/troubleshooting",
       ],
     },
   ],
