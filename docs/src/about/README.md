@@ -77,6 +77,8 @@ int main() {
 - **阅读偏好：** 技术博客、男性交友网站（github）等
 - **放松方式：** 撸猫、写代码、运动（篮球，游泳等）、听歌、英雄联盟
 - **简历：** [我的简历](https://laoyujianli.com/share/W8Xfza)
+- **Github：** [yangwan-cw](https://github.com/yangwan-cw)
+- **掘金: ** [yangwan的掘金](https://juejin.cn/user/2999123453422813)
 
 我是在深圳工作的后端开发工程师，入行两年多，主要负责基于 Java 的各类业务系统开发与维护。
 

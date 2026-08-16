@@ -59,8 +59,9 @@ export default defineClientConfig({
               class: "devtrail-locale-link",
               href: link,
               "aria-label": isEnglish ? "切换到中文" : "Switch to English",
+              title: isEnglish ? "切换到中文" : "Switch to English",
             },
-            isEnglish ? "中文" : "EN",
+            isEnglish ? "中" : "EN",
           );
         };
       },

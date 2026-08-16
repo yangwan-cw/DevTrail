@@ -18,7 +18,45 @@
 // 右侧区域保留搜索、主题切换、登录按钮等工具入口。
 .vp-navbar-end {
   flex: 0 0 auto;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.vp-navbar-end .slimsearch-button,
+.vp-navbar-end .devtrail-locale-link,
+.vp-navbar-end .vp-appearance-button,
+.vp-navbar-end .devtrail-github-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  padding: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.vp-navbar-end .slimsearch-button:hover,
+.vp-navbar-end .devtrail-locale-link:hover,
+.vp-navbar-end .vp-appearance-button:hover,
+.vp-navbar-end .devtrail-github-link:hover {
+  color: var(--vp-c-accent);
+  background: transparent;
+  text-decoration: none;
+}
+
+.vp-navbar-end .slimsearch-button .search-icon,
+.vp-navbar-end .vp-appearance-button .icon,
+.vp-navbar-end .devtrail-github-link__icon {
+  width: 1.18rem;
+  height: 1.18rem;
 }
 
 // 品牌和导航链接之间增加固定间距，避免贴得太紧。
@@ -93,22 +131,16 @@
   align-items: center;
   justify-content: center;
   min-width: 2.25rem;
-  height: 2rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
-  color: #111827;
-  font-size: 0.82rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  box-shadow: 0 1px 1px rgb(15 23 42 / 8%);
 }
 
 .devtrail-locale-link:hover {
-  border-color: #d1d5db;
-  background: #f9fafb;
-  color: #111827;
+  color: var(--vp-c-accent);
   text-decoration: none;
 }
 
@@ -254,32 +286,31 @@
 
 .vp-navbar-end .slimsearch-button {
   box-sizing: border-box;
-  height: 2rem;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
   margin-inline: 0;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
-  color: #111827;
-  padding: 0 0.7rem;
-  gap: 0.35rem;
-  font-size: 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  padding: 0;
+  gap: 0;
   line-height: 1;
-  box-shadow: 0 1px 1px rgb(15 23 42 / 8%);
+  box-shadow: none;
 }
 
 .vp-navbar-end .slimsearch-button:hover {
-  border-color: #d1d5db;
-  background: #f9fafb;
+  color: var(--vp-c-accent);
+  background: transparent;
 }
 
 .vp-navbar-end .slimsearch-button .search-icon {
-  width: 1rem;
-  height: 1rem;
+  width: 1.18rem;
+  height: 1.18rem;
 }
 
 .vp-navbar-end .slimsearch-placeholder {
-  margin: 0;
-  font-size: 0.9rem;
+  display: none;
 }
 
 .vp-navbar-end .slimsearch-key-hints {
