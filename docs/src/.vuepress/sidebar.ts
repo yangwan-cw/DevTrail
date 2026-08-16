@@ -8,12 +8,12 @@ export const zhSidebar = sidebar({
     "",
     {
       text: "IDEA",
-      icon: "lightbulb",
       prefix: "IDEA/",
       collapsible: true,
       expanded: true,
       children: [
         "production-debugging",
+        "close-port"
       ],
     },
     {
