@@ -18,6 +18,15 @@ export const zhSidebar = sidebar({
       ],
     },
     {
+      text: "故障日记",
+      prefix: "heisenbug/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "curl-broken",
+      ],
+    },
+    {
       text: "3D",
       prefix: "3d/",
       collapsible: true,
