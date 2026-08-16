@@ -1,9 +1,9 @@
 ---
-title: Articles
+title: Knowledge Base
 index: false
 icon: newspaper
 ---
 
-# Articles
+# Knowledge Base
 
-This section collects DevTrail technical articles, learning notes, and engineering records.
+This section collects DevTrail learning notes, knowledge entries, and engineering records.

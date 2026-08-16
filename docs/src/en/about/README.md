@@ -5,4 +5,4 @@ icon: info
 
 # About
 
-DevTrail is used to record developer learning roadmaps, technical articles, and project practice content.
+DevTrail is used to record developer learning roadmaps, knowledge base entries, and project practice content.

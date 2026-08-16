@@ -6,6 +6,21 @@ export const zhSidebar = sidebar({
   "/login/": false,
   "/articles/": [
     "",
+    {
+      text: "3D",
+      prefix: "3d/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "blender/00-入门",
+        "blender/01-操作",
+        "blender/02-建模操作",
+        "blender/03-第一性原理",
+        "blender/04-窗口",
+        "blender/05-游标和原点",
+        "blender/06-坐标系和轴心点",
+      ],
+    },
   ],
   "/roadmap/": [
     "",

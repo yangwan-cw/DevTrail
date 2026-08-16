@@ -2,8 +2,8 @@ import { navbar } from "vuepress-theme-hope";
 
 export const zhNavbar = navbar([
   {
-    text: "技术文章",
-    icon: "newspaper",
+    text: "知识库",
+    icon: "book",
     link: "/articles/",
   },
   {
@@ -66,8 +66,8 @@ export const zhNavbar = navbar([
 
 export const enNavbar = navbar([
   {
-    text: "Articles",
-    icon: "newspaper",
+    text: "Knowledge Base",
+    icon: "book",
     link: "/en/articles/",
   },
   {
