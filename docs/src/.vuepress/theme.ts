@@ -55,6 +55,7 @@ export default hopeTheme({
     imgLazyload: true,
     imgSize: true,
     mark: true,
+    mermaid: true,
     tabs: true,
     tasklist: true,
   },

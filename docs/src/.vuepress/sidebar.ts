@@ -7,6 +7,16 @@ export const zhSidebar = sidebar({
   "/articles/": [
     "",
     {
+      text: "IDEA",
+      icon: "lightbulb",
+      prefix: "IDEA/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "production-debugging",
+      ],
+    },
+    {
       text: "3D",
       prefix: "3d/",
       collapsible: true,
