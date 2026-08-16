@@ -12,6 +12,7 @@ export const zhSidebar = sidebar({
       collapsible: true,
       expanded: true,
       children: [
+        "idea-tips",
         "production-debugging",
         "close-port"
       ],
