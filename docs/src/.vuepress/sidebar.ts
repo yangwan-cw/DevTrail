@@ -51,14 +51,17 @@ export const zhSidebar = sidebar({
   "/projects/": [
     "",
     {
-      text: "平台与系统",
-      prefix: "platform-system/",
+      text: "FlowX",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       children: [
-        "flowx",
+        { text: "概览", link: "platform-system/flowx" },
       ],
     },
+    { text: "ReleaseX", link: "platform-system/releasex" },
+  ],
+  "/photography/": [
+    "",
   ],
   "/product/": [
     "",
@@ -71,9 +74,61 @@ export const zhSidebar = sidebar({
   ],
   "/database/": [
     "",
+    {
+      text: "MySQL",
+      icon: "database",
+      collapsible: true,
+      expanded: false,
+      children: [
+        { text: "概览", link: "mysql" },
+      ],
+    },
+    {
+      text: "PostgreSQL",
+      icon: "database",
+      collapsible: true,
+      expanded: false,
+      children: [
+        { text: "概览", link: "postgresql" },
+      ],
+    },
+    {
+      text: "MongoDB",
+      icon: "database",
+      collapsible: true,
+      expanded: false,
+      children: [
+        { text: "概览", link: "mongodb" },
+      ],
+    },
   ],
   "/middleware/": [
     "",
+    {
+      text: "缓存",
+      icon: "database-zap",
+      prefix: "cache/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Redis",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "redis" },
+          ],
+        },
+        {
+          text: "Memcached",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "memcached" },
+          ],
+        },
+      ],
+    },
     {
       text: "消息队列",
       icon: "messages-square",
@@ -81,9 +136,378 @@ export const zhSidebar = sidebar({
       collapsible: true,
       expanded: false,
       children: [
-        "rabbitmq",
-        "rocketmq",
-        "kafka",
+        {
+          text: "RabbitMQ",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "rabbitmq" },
+          ],
+        },
+        {
+          text: "RocketMQ",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "rocketmq" },
+          ],
+        },
+        {
+          text: "Kafka",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "kafka" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "搜索",
+      icon: "search",
+      prefix: "search/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Elasticsearch",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "elasticsearch" },
+          ],
+        },
+        {
+          text: "OpenSearch",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "opensearch" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "注册发现",
+      icon: "network",
+      prefix: "service-discovery/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Nacos",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "nacos" },
+          ],
+        },
+        {
+          text: "Consul",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "consul" },
+          ],
+        },
+        {
+          text: "Eureka",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "eureka" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "配置中心",
+      icon: "settings",
+      prefix: "config-center/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Nacos",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "nacos" },
+          ],
+        },
+        {
+          text: "Apollo",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "apollo" },
+          ],
+        },
+        {
+          text: "Consul",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "consul" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "API 网关",
+      icon: "route",
+      prefix: "api-gateway/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Nginx",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "nginx" },
+          ],
+        },
+        {
+          text: "Kong",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "kong" },
+          ],
+        },
+        {
+          text: "APISIX",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "apisix" },
+          ],
+        },
+        {
+          text: "Traefik",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "traefik" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "对象存储",
+      icon: "hard-drive",
+      prefix: "object-storage/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "MinIO",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "minio" },
+          ],
+        },
+        {
+          text: "S3",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "s3" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "任务调度",
+      icon: "calendar-clock",
+      prefix: "scheduler/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "XXL-JOB",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "xxl-job" },
+          ],
+        },
+        {
+          text: "Quartz",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "quartz" },
+          ],
+        },
+        {
+          text: "Airflow",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "airflow" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "分布式协调",
+      icon: "workflow",
+      prefix: "coordination/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "ZooKeeper",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "zookeeper" },
+          ],
+        },
+        {
+          text: "etcd",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "etcd" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "日志",
+      icon: "logs",
+      prefix: "logging/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Elasticsearch",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "elasticsearch" },
+          ],
+        },
+        {
+          text: "Loki",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "loki" },
+          ],
+        },
+        {
+          text: "Fluent Bit",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "fluent-bit" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "监控",
+      icon: "activity",
+      prefix: "monitoring/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Prometheus",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "prometheus" },
+          ],
+        },
+        {
+          text: "Grafana",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "grafana" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "链路追踪",
+      icon: "waypoints",
+      prefix: "tracing/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Jaeger",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "jaeger" },
+          ],
+        },
+        {
+          text: "SkyWalking",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "skywalking" },
+          ],
+        },
+        {
+          text: "Zipkin",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "zipkin" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "服务代理",
+      icon: "send",
+      prefix: "service-proxy/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Envoy",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "envoy" },
+          ],
+        },
+      ],
+    },
+    {
+      text: "工作流",
+      icon: "workflow",
+      prefix: "workflow/",
+      collapsible: true,
+      expanded: false,
+      children: [
+        {
+          text: "Temporal",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "temporal" },
+          ],
+        },
+        {
+          text: "Camunda",
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: "概览", link: "camunda" },
+          ],
+        },
       ],
     },
   ],
@@ -443,6 +867,9 @@ export const enSidebar = sidebar({
     "",
   ],
   "/en/projects/": [
+    "",
+  ],
+  "/en/photography/": [
     "",
   ],
   "/en/product/": [

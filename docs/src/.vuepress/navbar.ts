@@ -22,6 +22,11 @@ export const zhNavbar = navbar([
     link: "/projects/",
   },
   {
+    text: "摄影",
+    icon: "camera",
+    link: "/photography/",
+  },
+  {
     text: "产品与团队",
     icon: "handshake",
     children: [
@@ -84,6 +89,11 @@ export const enNavbar = navbar([
     text: "Projects",
     icon: "rocket",
     link: "/en/projects/",
+  },
+  {
+    text: "Photography",
+    icon: "camera",
+    link: "/en/photography/",
   },
   {
     text: "Product & Team",
