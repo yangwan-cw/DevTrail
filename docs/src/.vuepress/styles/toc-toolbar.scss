@@ -31,6 +31,21 @@
     display: block;
   }
 
+  body.devtrail-focus-mode .vp-sidebar,
+  body.devtrail-focus-mode .vp-toc-placeholder {
+    opacity: 0.32;
+    filter: blur(2px);
+    transition:
+      opacity 0.2s ease,
+      filter 0.2s ease;
+  }
+
+  body.devtrail-focus-mode .vp-sidebar:hover,
+  body.devtrail-focus-mode .vp-toc-placeholder:hover {
+    opacity: 1;
+    filter: blur(0);
+  }
+
   .devtrail-toc-toolbar-popover {
     position: absolute;
     inset-block-start: 0;

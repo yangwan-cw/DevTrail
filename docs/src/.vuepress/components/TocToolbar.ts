@@ -8,6 +8,7 @@ type ToolbarItem = {
   icon: string;
   tone?: "green" | "orange" | "pink" | "blue";
   panel?: PanelKey;
+  active?: () => boolean;
   onClick?: () => void;
 };
 
@@ -26,6 +27,7 @@ const icons: Record<string, string[]> = {
   ],
   download: ["M12 3v11", "m7 10 5 5 5-5", "M5 21h14"],
   heart: ["M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"],
+  focus: ["M8 3H5a2 2 0 0 0-2 2v3", "M16 3h3a2 2 0 0 1 2 2v3", "M8 21H5a2 2 0 0 1-2-2v-3", "M16 21h3a2 2 0 0 0 2-2v-3", "M12 8v8", "M8 12h8"],
 };
 
 const panelContent: Record<
@@ -80,6 +82,7 @@ export default defineComponent({
     const route = useRoute();
     const hasToc = ref(false);
     const activePanel = ref<PanelKey | null>(null);
+    const isFocusMode = ref(false);
     const toolbarRef = ref<HTMLElement>();
     let updateTimer: number | undefined;
 
@@ -111,6 +114,11 @@ export default defineComponent({
       }
     };
 
+    const toggleFocusMode = () => {
+      isFocusMode.value = !isFocusMode.value;
+      document.body.classList.toggle("devtrail-focus-mode", isFocusMode.value);
+    };
+
     const handleDocumentClick = (event: MouseEvent) => {
       if (!toolbarRef.value?.contains(event.target as Node)) closePanel();
     };
@@ -121,6 +129,7 @@ export default defineComponent({
 
     const items: ToolbarItem[] = [
       { label: "全屏看", icon: "fullscreen", onClick: toggleFullscreen },
+      { label: "专注", icon: "focus", tone: "blue", active: () => isFocusMode.value, onClick: toggleFocusMode },
       { label: "交流圈", icon: "chat", tone: "green", panel: "chat" },
       { label: "下资料", icon: "download", tone: "orange", panel: "download" },
       { label: "支持我", icon: "heart", tone: "pink", panel: "support" },
@@ -169,6 +178,7 @@ export default defineComponent({
       window.clearTimeout(updateTimer);
       document.removeEventListener("click", handleDocumentClick);
       window.removeEventListener("keydown", handleKeydown);
+      document.body.classList.remove("devtrail-focus-mode");
       hasToc.value = false;
     });
 
@@ -193,6 +203,7 @@ export default defineComponent({
                   "devtrail-toc-toolbar__item",
                   item.tone ? `is-${item.tone}` : "",
                   item.panel && activePanel.value === item.panel ? "is-active" : "",
+                  item.active?.() ? "is-active" : "",
                 ],
                 type: "button",
                 title: item.label,
