@@ -30,6 +30,19 @@ ss -lntp | grep :8080
 LISTEN 0 100 *:8080 *:* users:(("java",pid=24831,fd=123))
 ```
 
+其他操作系统
+**Mac**
+
+```bash
+lsof -nP -iTCP:8080 -sTCP:LISTEN
+```
+
+**Windows**
+```
+netstat -ano | findstr :8080
+```
+
+
 这时候事情已经很清楚了：8080 被一个 Java 进程占用，PID 是 `24831`。接着执行：
 
 ```bash

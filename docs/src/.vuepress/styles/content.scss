@@ -1,4 +1,10 @@
 // 首页首屏：自定义 DevTrail 首页，不使用 VuePress Hope 默认 home 布局。
+@use "./config" as *;
+
+#markdown-content strong {
+  color: $theme-color;
+}
+
 .devtrail-home-page .vp-page-title {
   display: none;
 }
@@ -21,7 +27,7 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 1rem;
-  color: #2563eb;
+  color: $theme-color;
   font-size: 0.92rem;
   font-weight: 700;
 }
@@ -68,12 +74,12 @@
 
 .devtrail-button:hover {
   text-decoration: none;
-  border-color: #2563eb;
+  border-color: $theme-color;
 }
 
 .devtrail-button--primary {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: $theme-color;
+  background: $theme-color;
   color: #fff;
 }
 
@@ -123,8 +129,8 @@
 }
 
 .devtrail-card {
-  --devtrail-card-accent: #2563eb;
-    text-decoration: none !important; 
+  --devtrail-card-accent: #{$theme-color};
+  text-decoration: none !important;
 
   display: flex;
   flex-direction: column;
@@ -140,7 +146,7 @@
   border-color: var(--devtrail-card-accent);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--devtrail-card-accent) 14%, transparent), transparent 52%),
-    linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 255 255 / 100%));
+    linear-gradient(180deg, color-mix(in srgb, var(--vp-c-bg) 92%, transparent), var(--vp-c-bg));
   text-decoration: none;
   transform: translateY(-1px);
 }
@@ -218,7 +224,7 @@
 }
 
 .devtrail-card--roadmap {
-  --devtrail-card-accent: #2563eb;
+  --devtrail-card-accent: #{$theme-color};
 }
 
 .devtrail-card--articles {
@@ -300,7 +306,7 @@
 }
 
 .project-card--blue {
-  --project-accent: #2563eb;
+  --project-accent: #{$theme-color};
 }
 
 .project-card--green {

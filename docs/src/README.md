@@ -7,7 +7,7 @@ containerClass: devtrail-home-page
 
 <section class="devtrail-hero">
   <div class="devtrail-hero__content">
-    <h1>路漫漫其修远兮，吾将上下而求索。</h1>
+    <h1>路漫漫其修远兮，吾将上下而求索</h1>
     <p class="devtrail-hero__description">
       愿把一路所学写成星火，把零散的脚印连成路径。山高水长，慢慢走，也慢慢抵达。
     </p>

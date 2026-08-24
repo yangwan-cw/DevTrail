@@ -1,7 +1,10 @@
 import { defineClientConfig, useRoute } from "vuepress/client";
 import { Teleport, h, onBeforeUnmount, onMounted, ref } from "vue";
+import TocToolbar from "./components/TocToolbar";
 
 export default defineClientConfig({
+  rootComponents: [TocToolbar],
+
   enhance({ app }) {
     app.component("GithubLink", {
       name: "GithubLink",

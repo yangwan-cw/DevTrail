@@ -1,4 +1,6 @@
 // 顶部导航栏：覆盖 VuePress Hope 默认布局，让品牌和导航链接整体左对齐。
+@use "./config" as *;
+
 .vp-navbar {
   box-shadow: none !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
@@ -150,7 +152,7 @@
   justify-content: center;
   border: 0;
   border-radius: 8px;
-  background: #3B82F6;
+  background: $theme-color;
   color: #fff !important;
   padding: 0.55rem 1rem;
   line-height: 1;
@@ -160,7 +162,7 @@
 }
 
 .devtrail-login-button:hover {
-  background: #1d4ed8;
+  background: color-mix(in srgb, $theme-color 86%, #000);
   text-decoration: none;
 }
 

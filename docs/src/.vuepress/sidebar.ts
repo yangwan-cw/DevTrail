@@ -53,7 +53,7 @@ export const zhSidebar = sidebar({
     {
       text: "FlowX",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         { text: "概览", link: "platform-system/flowx" },
       ],
@@ -78,7 +78,7 @@ export const zhSidebar = sidebar({
       text: "MySQL",
       icon: "database",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         { text: "概览", link: "mysql" },
       ],
@@ -87,7 +87,7 @@ export const zhSidebar = sidebar({
       text: "PostgreSQL",
       icon: "database",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         { text: "概览", link: "postgresql" },
       ],
@@ -96,7 +96,7 @@ export const zhSidebar = sidebar({
       text: "MongoDB",
       icon: "database",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         { text: "概览", link: "mongodb" },
       ],
@@ -109,12 +109,12 @@ export const zhSidebar = sidebar({
       icon: "database-zap",
       prefix: "cache/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Redis",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "redis" },
           ],
@@ -122,7 +122,7 @@ export const zhSidebar = sidebar({
         {
           text: "Memcached",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "memcached" },
           ],
@@ -134,12 +134,12 @@ export const zhSidebar = sidebar({
       icon: "messages-square",
       prefix: "message-queue/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "RabbitMQ",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "rabbitmq" },
           ],
@@ -147,7 +147,7 @@ export const zhSidebar = sidebar({
         {
           text: "RocketMQ",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "rocketmq" },
           ],
@@ -155,7 +155,7 @@ export const zhSidebar = sidebar({
         {
           text: "Kafka",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "kafka" },
           ],
@@ -167,12 +167,12 @@ export const zhSidebar = sidebar({
       icon: "search",
       prefix: "search/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Elasticsearch",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "elasticsearch" },
           ],
@@ -180,7 +180,7 @@ export const zhSidebar = sidebar({
         {
           text: "OpenSearch",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "opensearch" },
           ],
@@ -192,12 +192,12 @@ export const zhSidebar = sidebar({
       icon: "network",
       prefix: "service-discovery/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Nacos",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "nacos" },
           ],
@@ -205,7 +205,7 @@ export const zhSidebar = sidebar({
         {
           text: "Consul",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "consul" },
           ],
@@ -213,7 +213,7 @@ export const zhSidebar = sidebar({
         {
           text: "Eureka",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "eureka" },
           ],
@@ -225,12 +225,12 @@ export const zhSidebar = sidebar({
       icon: "settings",
       prefix: "config-center/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Nacos",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "nacos" },
           ],
@@ -238,7 +238,7 @@ export const zhSidebar = sidebar({
         {
           text: "Apollo",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "apollo" },
           ],
@@ -246,7 +246,7 @@ export const zhSidebar = sidebar({
         {
           text: "Consul",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "consul" },
           ],
@@ -258,12 +258,12 @@ export const zhSidebar = sidebar({
       icon: "route",
       prefix: "api-gateway/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Nginx",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "nginx" },
           ],
@@ -271,7 +271,7 @@ export const zhSidebar = sidebar({
         {
           text: "Kong",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "kong" },
           ],
@@ -279,7 +279,7 @@ export const zhSidebar = sidebar({
         {
           text: "APISIX",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "apisix" },
           ],
@@ -287,7 +287,7 @@ export const zhSidebar = sidebar({
         {
           text: "Traefik",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "traefik" },
           ],
@@ -299,12 +299,12 @@ export const zhSidebar = sidebar({
       icon: "hard-drive",
       prefix: "object-storage/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "MinIO",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "minio" },
           ],
@@ -312,7 +312,7 @@ export const zhSidebar = sidebar({
         {
           text: "S3",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "s3" },
           ],
@@ -324,12 +324,12 @@ export const zhSidebar = sidebar({
       icon: "calendar-clock",
       prefix: "scheduler/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "XXL-JOB",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "xxl-job" },
           ],
@@ -337,7 +337,7 @@ export const zhSidebar = sidebar({
         {
           text: "Quartz",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "quartz" },
           ],
@@ -345,7 +345,7 @@ export const zhSidebar = sidebar({
         {
           text: "Airflow",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "airflow" },
           ],
@@ -357,12 +357,12 @@ export const zhSidebar = sidebar({
       icon: "workflow",
       prefix: "coordination/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "ZooKeeper",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "zookeeper" },
           ],
@@ -370,7 +370,7 @@ export const zhSidebar = sidebar({
         {
           text: "etcd",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "etcd" },
           ],
@@ -382,12 +382,12 @@ export const zhSidebar = sidebar({
       icon: "logs",
       prefix: "logging/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Elasticsearch",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "elasticsearch" },
           ],
@@ -395,7 +395,7 @@ export const zhSidebar = sidebar({
         {
           text: "Loki",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "loki" },
           ],
@@ -403,7 +403,7 @@ export const zhSidebar = sidebar({
         {
           text: "Fluent Bit",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "fluent-bit" },
           ],
@@ -415,12 +415,12 @@ export const zhSidebar = sidebar({
       icon: "activity",
       prefix: "monitoring/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Prometheus",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "prometheus" },
           ],
@@ -428,7 +428,7 @@ export const zhSidebar = sidebar({
         {
           text: "Grafana",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "grafana" },
           ],
@@ -440,12 +440,12 @@ export const zhSidebar = sidebar({
       icon: "waypoints",
       prefix: "tracing/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Jaeger",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "jaeger" },
           ],
@@ -453,7 +453,7 @@ export const zhSidebar = sidebar({
         {
           text: "SkyWalking",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "skywalking" },
           ],
@@ -461,7 +461,7 @@ export const zhSidebar = sidebar({
         {
           text: "Zipkin",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "zipkin" },
           ],
@@ -473,12 +473,12 @@ export const zhSidebar = sidebar({
       icon: "send",
       prefix: "service-proxy/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Envoy",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "envoy" },
           ],
@@ -490,12 +490,12 @@ export const zhSidebar = sidebar({
       icon: "workflow",
       prefix: "workflow/",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         {
           text: "Temporal",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "temporal" },
           ],
@@ -503,7 +503,7 @@ export const zhSidebar = sidebar({
         {
           text: "Camunda",
           collapsible: true,
-          expanded: false,
+          expanded: true,
           children: [
             { text: "概览", link: "camunda" },
           ],
@@ -516,7 +516,7 @@ export const zhSidebar = sidebar({
     {
       text: "软件安装",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "software-installation/docker-ubuntu-22-04",
         "software-installation/git-linux",
@@ -531,7 +531,7 @@ export const zhSidebar = sidebar({
     {
       text: "Linux",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/linux",
         "system-basics/linux-docker-log-disk-cleanup",
@@ -541,7 +541,7 @@ export const zhSidebar = sidebar({
     {
       text: "Docker",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "container-orchestration/docker",
       ],
@@ -549,7 +549,7 @@ export const zhSidebar = sidebar({
     {
       text: "Kubernetes",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "container-orchestration/kubernetes",
         "container-orchestration/kubernetes-operator",
@@ -558,7 +558,7 @@ export const zhSidebar = sidebar({
     {
       text: "OpenShift",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "container-orchestration/openshift",
       ],
@@ -566,7 +566,7 @@ export const zhSidebar = sidebar({
     {
       text: "Azure",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "container-orchestration/virtualization-cloud/azure",
       ],
@@ -574,7 +574,7 @@ export const zhSidebar = sidebar({
     {
       text: "VMware vSphere",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "container-orchestration/virtualization-cloud/vmware-vsphere",
       ],
@@ -582,7 +582,7 @@ export const zhSidebar = sidebar({
     {
       text: "Ansible",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/automation-ops/ansible",
       ],
@@ -590,7 +590,7 @@ export const zhSidebar = sidebar({
     {
       text: "Jenkins",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/ci-cd/jenkins",
       ],
@@ -598,7 +598,7 @@ export const zhSidebar = sidebar({
     {
       text: "Terraform",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/infrastructure-as-code/terraform",
       ],
@@ -606,7 +606,7 @@ export const zhSidebar = sidebar({
     {
       text: "Git",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/version-control/git",
       ],
@@ -614,7 +614,7 @@ export const zhSidebar = sidebar({
     {
       text: "Puppet",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/automation-ops/puppet",
       ],
@@ -622,7 +622,7 @@ export const zhSidebar = sidebar({
     {
       text: "Chef",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "automation-delivery/automation-ops/chef",
       ],
@@ -630,7 +630,7 @@ export const zhSidebar = sidebar({
     {
       text: "Nginx",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "service-gateway/nginx",
         "service-gateway/reverse-proxy",
@@ -640,7 +640,7 @@ export const zhSidebar = sidebar({
     {
       text: "Caddy",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "service-gateway/caddy",
       ],
@@ -648,7 +648,7 @@ export const zhSidebar = sidebar({
     {
       text: "HAProxy",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "service-gateway/haproxy",
         "service-gateway/load-balancing",
@@ -658,7 +658,7 @@ export const zhSidebar = sidebar({
     {
       text: "Keepalived",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "service-gateway/keepalived",
         "service-gateway/high-availability",
@@ -667,7 +667,7 @@ export const zhSidebar = sidebar({
     {
       text: "DNS",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "service-gateway/dns",
       ],
@@ -675,7 +675,7 @@ export const zhSidebar = sidebar({
     {
       text: "MySQL",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/database-ops/mysql",
         "system-basics/database-ops/mysql-workbench",
@@ -684,7 +684,7 @@ export const zhSidebar = sidebar({
     {
       text: "PostgreSQL",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/database-ops/postgresql",
         "system-basics/database-ops/pgadmin",
@@ -693,7 +693,7 @@ export const zhSidebar = sidebar({
     {
       text: "Wireshark",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/network/wireshark",
       ],
@@ -701,7 +701,7 @@ export const zhSidebar = sidebar({
     {
       text: "Nmap",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/network/nmap",
       ],
@@ -709,7 +709,7 @@ export const zhSidebar = sidebar({
     {
       text: "PuTTY",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/network/putty",
       ],
@@ -717,7 +717,7 @@ export const zhSidebar = sidebar({
     {
       text: "SecureCRT",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/network/securecrt",
       ],
@@ -725,7 +725,7 @@ export const zhSidebar = sidebar({
     {
       text: "Veeam Backup",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/storage-backup/veeam-backup",
       ],
@@ -733,7 +733,7 @@ export const zhSidebar = sidebar({
     {
       text: "ACL",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/acl",
       ],
@@ -741,7 +741,7 @@ export const zhSidebar = sidebar({
     {
       text: "Burp Suite",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/burp-suite",
       ],
@@ -749,7 +749,7 @@ export const zhSidebar = sidebar({
     {
       text: "Fail2ban",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/fail2ban",
       ],
@@ -757,7 +757,7 @@ export const zhSidebar = sidebar({
     {
       text: "Metasploit",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/metasploit",
       ],
@@ -765,7 +765,7 @@ export const zhSidebar = sidebar({
     {
       text: "OpenVAS",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/openvas",
       ],
@@ -773,7 +773,7 @@ export const zhSidebar = sidebar({
     {
       text: "Snort",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "system-basics/permission-security/snort",
       ],
@@ -781,7 +781,7 @@ export const zhSidebar = sidebar({
     {
       text: "Prometheus",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/monitoring/prometheus",
       ],
@@ -789,7 +789,7 @@ export const zhSidebar = sidebar({
     {
       text: "Zabbix",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/monitoring/zabbix",
       ],
@@ -797,7 +797,7 @@ export const zhSidebar = sidebar({
     {
       text: "Nagios",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/monitoring/nagios",
       ],
@@ -805,7 +805,7 @@ export const zhSidebar = sidebar({
     {
       text: "Grafana",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/visualization/grafana",
       ],
@@ -813,7 +813,7 @@ export const zhSidebar = sidebar({
     {
       text: "ELK Stack",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/logging/elk-stack",
       ],
@@ -821,7 +821,7 @@ export const zhSidebar = sidebar({
     {
       text: "Graylog",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/logging/graylog",
       ],
@@ -829,7 +829,7 @@ export const zhSidebar = sidebar({
     {
       text: "New Relic",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/apm/new-relic",
       ],
@@ -837,7 +837,7 @@ export const zhSidebar = sidebar({
     {
       text: "AppDynamics",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/apm/appdynamics",
       ],
@@ -845,7 +845,7 @@ export const zhSidebar = sidebar({
     {
       text: "故障排查",
       collapsible: true,
-      expanded: false,
+      expanded: true,
       children: [
         "observability-troubleshooting/troubleshooting",
       ],

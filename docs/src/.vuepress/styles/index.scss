@@ -1,3 +1,7 @@
 // 全局样式入口：这里只引入模块，具体样式按页面或组件拆分维护。
 @use "./nav";
 @use "./content";
+@use "./sidebar";
+@use "./toc";
+@use "./layout-full";
+@use "./toc-toolbar";

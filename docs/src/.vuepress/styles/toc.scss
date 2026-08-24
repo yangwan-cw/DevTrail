@@ -1,0 +1,86 @@
+// 右侧章节栏：改成标题分隔线 + 层级项目符号的目录样式。
+@media (min-width: 1440px) {
+  #toc {
+    border: 1px solid color-mix(in srgb, var(--vp-c-border) 52%, transparent);
+    border-radius: 0;
+    background: var(--vp-c-bg);
+  }
+
+  .vp-toc-header {
+    margin: 0 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--vp-c-border) 55%, transparent);
+    padding: 0.85rem 0 0.75rem;
+    color: var(--vp-c-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .vp-toc-wrapper {
+    margin: 0;
+    padding: 0.65rem 0.9rem 0.9rem;
+  }
+
+  .vp-toc-wrapper > .vp-toc-list {
+    padding-inline-start: 0;
+  }
+
+  .vp-toc-wrapper > .vp-toc-list::before,
+  .vp-toc-marker {
+    display: none;
+  }
+
+  .vp-toc-item {
+    height: auto;
+    min-height: 1.65rem;
+    padding: 0;
+    line-height: 1.65rem;
+  }
+
+  .vp-toc-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--vp-c-text-mute);
+    font-size: 0.92rem;
+    line-height: 1.65rem;
+    white-space: normal;
+  }
+
+  .vp-toc-link::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.26rem;
+    height: 0.26rem;
+    margin-top: 0.69rem;
+    background: currentColor;
+  }
+
+  .vp-toc-link.level3,
+  .vp-toc-link.level4,
+  .vp-toc-link.level5,
+  .vp-toc-link.level6 {
+    padding-inline-start: 1rem;
+  }
+
+  .vp-toc-link.level3::before,
+  .vp-toc-link.level4::before,
+  .vp-toc-link.level5::before,
+  .vp-toc-link.level6::before {
+    width: 0.34rem;
+    height: 0.34rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    margin-top: 0.6rem;
+    background: transparent;
+  }
+
+  .vp-toc-item:hover > .vp-toc-link,
+  .vp-toc-item.active > .vp-toc-link {
+    color: var(--vp-c-accent);
+  }
+
+  .vp-toc-item.active > .vp-toc-link {
+    font-weight: 600;
+  }
+}
