@@ -1,5 +1,37 @@
 import { sidebar } from "vuepress-theme-hope";
 
+const roadmapChildren = [
+  { text: "TypeScript", link: "typescript" },
+  { text: "Python", link: "python" },
+  { text: "SQL", link: "sql" },
+  { text: "Linux", link: "linux" },
+  { text: "Git", link: "git" },
+  { text: "Docker", link: "docker" },
+  { text: "Kubernetes", link: "kubernetes" },
+  { text: "MySQL", link: "mysql" },
+  { text: "Redis", link: "redis" },
+  { text: "Nginx", link: "nginx" },
+  { text: "Spring Boot", link: "spring-boot" },
+  { text: "React", link: "react" },
+  { text: "Vue / Nuxt", link: "vue-nuxt" },
+  { text: "数据结构与算法", link: "data-structures-algorithms" },
+  { text: "计算机网络", link: "computer-network" },
+  { text: "操作系统", link: "operating-system" },
+  { text: "数据库原理", link: "database-principles" },
+  { text: "设计模式", link: "design-patterns" },
+  { text: "系统设计", link: "system-design" },
+  { text: "微服务", link: "microservices" },
+  { text: "DevOps", link: "devops" },
+  { text: "AI / LLM", link: "ai-llm" },
+  { text: "数学基础", link: "math-foundation" },
+  { text: "软件工程", link: "software-engineering" },
+  { text: "架构设计", link: "architecture-design" },
+  { text: "Java", link: "java" },
+  { text: "Go", link: "go" },
+  { text: "Rust", link: "rust" },
+  { text: "JavaScript", link: "javascript" },
+];
+
 export const zhSidebar = sidebar({
   "/": false,
   "/about/": false,
@@ -44,6 +76,7 @@ export const zhSidebar = sidebar({
   ],
   "/roadmap/": [
     "",
+    ...roadmapChildren,
   ],
   "/algorithms/": [
     "",
