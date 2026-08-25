@@ -19,7 +19,7 @@ export default hopeTheme({
   navbarLayout: {
     start: ["Brand", "Links"],
     center: [],
-    end: ["Search", "LocaleLink", "Outlook", "GithubLink"],
+    end: ["Search", "AboutLink", "LocaleLink", "Outlook", "GithubLink"],
   },
 
   sidebar: zhSidebar,

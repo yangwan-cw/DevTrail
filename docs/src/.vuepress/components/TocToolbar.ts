@@ -6,7 +6,7 @@ type PanelKey = "chat" | "download" | "support";
 type ToolbarItem = {
   label: string;
   icon: string;
-  tone?: "green" | "orange" | "pink" | "blue";
+  tone?: "green" | "cyan" | "pink" | "gray";
   panel?: PanelKey;
   active?: () => boolean;
   onClick?: () => void;
@@ -43,12 +43,12 @@ const panelContent: Record<
     title: "",
     highlight: "资料",
     suffix: "下载 10GB++ 精资料「无任何套路」",
-    footer: "公号：Java全栈知识体系",
+    footer: "公号：小烊队长",
   },
   support: {
     title: "觉得内容有帮助，欢迎",
     highlight: "支持我",
-    footer: "感谢你的鼓励和反馈",
+    footer: "1. 路漫漫，愿你我都能成为更好的自己 \n 2. 不忘初心，方得始终",
   },
 };
 
@@ -68,13 +68,38 @@ const renderIcon = (name: string) =>
     icons[name].map((d) => h("path", { d })),
   );
 
-const renderQr = () =>
-  h("div", { class: "devtrail-toc-toolbar-popover__qr", "aria-hidden": "true" }, [
+const renderQr = (panel: PanelKey) => {
+  if (panel === "chat")
+    return h("img", {
+      class: "devtrail-toc-toolbar-popover__image",
+      src: "/images/chat/wechat-group.jpg",
+      alt: "流浪法师交流群二维码",
+      loading: "lazy",
+    });
+
+  if (panel === "download")
+    return h("img", {
+      class: "devtrail-toc-toolbar-popover__image",
+      src: "/images/download/wechat-official-account.jpg",
+      alt: "Java全栈知识体系公众号二维码",
+      loading: "lazy",
+    });
+
+  if (panel === "support")
+    return h("img", {
+      class: "devtrail-toc-toolbar-popover__image",
+      src: "/images/support/reward-code.jpg",
+      alt: "炀婉的赞赏码",
+      loading: "lazy",
+    });
+
+  return h("div", { class: "devtrail-toc-toolbar-popover__qr", "aria-hidden": "true" }, [
     h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-top-left" }),
     h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-top-right" }),
     h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-bottom-left" }),
     h("span", { class: "devtrail-toc-toolbar-popover__qr-avatar" }, "D"),
   ]);
+};
 
 export default defineComponent({
   name: "TocToolbar",
@@ -129,9 +154,9 @@ export default defineComponent({
 
     const items: ToolbarItem[] = [
       { label: "全屏看", icon: "fullscreen", onClick: toggleFullscreen },
-      { label: "专注", icon: "focus", tone: "blue", active: () => isFocusMode.value, onClick: toggleFocusMode },
+      { label: "专注", icon: "focus", tone: "gray", active: () => isFocusMode.value, onClick: toggleFocusMode },
       { label: "交流圈", icon: "chat", tone: "green", panel: "chat" },
-      { label: "下资料", icon: "download", tone: "orange", panel: "download" },
+      { label: "下资料", icon: "download", tone: "cyan", panel: "download" },
       { label: "支持我", icon: "heart", tone: "pink", panel: "support" },
     ];
 
@@ -160,7 +185,7 @@ export default defineComponent({
             content.highlight ? h("strong", content.highlight) : null,
             content.suffix ? h("span", content.suffix) : null,
           ]),
-          renderQr(),
+          renderQr(activePanel.value),
           h("p", { class: "devtrail-toc-toolbar-popover__footer" }, content.footer),
         ],
       );

@@ -70,6 +70,28 @@ export default defineClientConfig({
       },
     });
 
+    app.component("AboutLink", {
+      name: "AboutLink",
+      setup() {
+        const route = useRoute();
+
+        return () => {
+          const isEnglish = route.path.startsWith("/en/");
+
+          return h(
+            "a",
+            {
+              class: "devtrail-about-link",
+              href: isEnglish ? "/en/about/" : "/about/",
+              "aria-label": isEnglish ? "About" : "关于",
+              title: isEnglish ? "About" : "关于",
+            },
+            isEnglish ? "About" : "关于",
+          );
+        };
+      },
+    });
+
     app.component("LoginButton", {
       name: "LoginButton",
       setup() {

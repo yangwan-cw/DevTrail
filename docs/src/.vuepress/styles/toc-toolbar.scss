@@ -76,15 +76,15 @@
   }
 
   .devtrail-toc-toolbar-popover.is-chat {
-    --devtrail-popover-arrow-top: calc(var(--devtrail-toolbar-item-height) * 1.5 - 0.375rem);
-  }
-
-  .devtrail-toc-toolbar-popover.is-download {
     --devtrail-popover-arrow-top: calc(var(--devtrail-toolbar-item-height) * 2.5 - 0.375rem);
   }
 
-  .devtrail-toc-toolbar-popover.is-support {
+  .devtrail-toc-toolbar-popover.is-download {
     --devtrail-popover-arrow-top: calc(var(--devtrail-toolbar-item-height) * 3.5 - 0.375rem);
+  }
+
+  .devtrail-toc-toolbar-popover.is-support {
+    --devtrail-popover-arrow-top: calc(var(--devtrail-toolbar-item-height) * 4.5 - 0.375rem);
   }
 
   .devtrail-toc-toolbar-popover__close {
@@ -199,12 +199,24 @@
     transform: translate(-50%, -50%);
   }
 
+  .devtrail-toc-toolbar-popover__image {
+    display: block;
+    width: min(13.5rem, 100%);
+    max-height: 16rem;
+    height: auto;
+    margin: 0 auto 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--vp-c-border) 55%, transparent);
+    box-shadow: 0 0 0 0.5rem #fff;
+    object-fit: contain;
+  }
+
   .devtrail-toc-toolbar-popover__footer {
     margin: 0;
     color: var(--vp-c-text-mute);
     font-size: 0.85rem;
     line-height: 1.4;
     text-align: center;
+    white-space: pre-line;
   }
 
   .devtrail-toc-toolbar__item {
@@ -239,16 +251,21 @@
     color: $theme-color;
   }
 
-  .devtrail-toc-toolbar__item.is-orange {
-    color: color-mix(in srgb, $theme-color 82%, #d97706);
+  .devtrail-toc-toolbar__item.is-cyan {
+    color: #0284c7;
   }
 
   .devtrail-toc-toolbar__item.is-pink {
-    color: color-mix(in srgb, $theme-color 78%, #db2777);
+    color: #e11d48;
   }
 
-  .devtrail-toc-toolbar__item.is-blue {
-    color: $theme-color;
+  .devtrail-toc-toolbar__item.is-pink .devtrail-toc-toolbar__icon path {
+    fill: currentColor;
+    stroke: currentColor;
+  }
+
+  .devtrail-toc-toolbar__item.is-gray {
+    color: var(--vp-c-text-mute);
   }
 
   .devtrail-toc-toolbar__icon {

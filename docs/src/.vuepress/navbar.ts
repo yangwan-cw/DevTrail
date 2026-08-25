@@ -22,6 +22,11 @@ export const zhNavbar = navbar([
     link: "/projects/",
   },
   {
+    text: "通用工程实践",
+    icon: "blocks",
+    link: "/engineering-practice/",
+  },
+  {
     text: "摄影",
     icon: "camera",
     link: "/photography/",
@@ -62,11 +67,6 @@ export const zhNavbar = navbar([
     icon: "server",
     link: "/ops/",
   },
-  {
-    text: "关于",
-    icon: "info",
-    link: "/about/",
-  },
 ]);
 
 export const enNavbar = navbar([
@@ -89,6 +89,11 @@ export const enNavbar = navbar([
     text: "Projects",
     icon: "rocket",
     link: "/en/projects/",
+  },
+  {
+    text: "General Engineering",
+    icon: "blocks",
+    link: "/engineering-practice/",
   },
   {
     text: "Photography",
@@ -130,11 +135,6 @@ export const enNavbar = navbar([
     text: "Ops & Infra",
     icon: "server",
     link: "/en/ops/",
-  },
-  {
-    text: "About",
-    icon: "info",
-    link: "/en/about/",
   },
 ]);
 

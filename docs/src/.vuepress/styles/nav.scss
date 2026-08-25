@@ -26,6 +26,7 @@
 }
 
 .vp-navbar-end .slimsearch-button,
+.vp-navbar-end .devtrail-about-link,
 .vp-navbar-end .devtrail-locale-link,
 .vp-navbar-end .vp-appearance-button,
 .vp-navbar-end .devtrail-github-link {
@@ -46,6 +47,7 @@
 }
 
 .vp-navbar-end .slimsearch-button:hover,
+.vp-navbar-end .devtrail-about-link:hover,
 .vp-navbar-end .devtrail-locale-link:hover,
 .vp-navbar-end .vp-appearance-button:hover,
 .vp-navbar-end .devtrail-github-link:hover {
@@ -138,6 +140,25 @@
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1;
+  text-decoration: none;
+}
+
+.devtrail-about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.devtrail-about-link:hover {
+  color: var(--vp-c-accent);
   text-decoration: none;
 }
 
