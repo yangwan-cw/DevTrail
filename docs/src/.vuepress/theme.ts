@@ -1,7 +1,7 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
-import { enNavbar, zhNavbar } from "./navbar.js";
-import { enSidebar, zhSidebar } from "./sidebar.js";
+import navbar from "./navbar.js";
+import sidebar from "./sidebar.js";
 
 export default hopeTheme({
   hostname: "https://devtrail.example.com",
@@ -14,15 +14,15 @@ export default hopeTheme({
 
   docsDir: "src",
 
-  navbar: zhNavbar,
+  navbar,
 
   navbarLayout: {
     start: ["Brand", "Links"],
     center: [],
-    end: ["Search", "AboutLink", "LocaleLink", "Outlook", "GithubLink"],
+    end: ["Search", "Outlook", "GithubLink"],
   },
 
-  sidebar: zhSidebar,
+  sidebar,
 
   breadcrumb: false,
   pageInfo: false,
@@ -33,17 +33,6 @@ export default hopeTheme({
 
   metaLocales: {
     editLink: "编辑此页",
-  },
-
-  locales: {
-    "/en/": {
-      navbar: enNavbar,
-      sidebar: enSidebar,
-      footer: "DevTrail",
-      metaLocales: {
-        editLink: "Edit this page",
-      },
-    },
   },
 
   markdown: {

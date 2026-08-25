@@ -1,9 +1,47 @@
-import { defineClientConfig, useRoute } from "vuepress/client";
+import { defineClientConfig } from "vuepress/client";
 import { Teleport, h, onBeforeUnmount, onMounted, ref } from "vue";
 import TocToolbar from "./components/TocToolbar";
 
 export default defineClientConfig({
   rootComponents: [TocToolbar],
+
+  setup() {
+    const jumpToSearchResult = (event: KeyboardEvent) => {
+      const target = event.target;
+
+      if (
+        event.key !== "Enter" ||
+        event.isComposing ||
+        !(target instanceof HTMLInputElement) ||
+        target.id !== "search-pro"
+      ) {
+        return;
+      }
+
+      const activeResult = document.querySelector<HTMLElement>(
+        ".slimsearch-result-list-item.active .slimsearch-result-item.active",
+      );
+      const firstResult = document.querySelector<HTMLElement>(
+        ".slimsearch-result-list .slimsearch-result-item",
+      );
+      const result = activeResult ?? firstResult;
+
+      if (!result) return;
+
+      // SlimSearch 默认回车会优先处理搜索建议，这里改成直接进入结果。
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      result.click();
+    };
+
+    onMounted(() => {
+      document.addEventListener("keydown", jumpToSearchResult, true);
+    });
+
+    onBeforeUnmount(() => {
+      document.removeEventListener("keydown", jumpToSearchResult, true);
+    });
+  },
 
   enhance({ app }) {
     app.component("GithubLink", {
@@ -42,53 +80,6 @@ export default defineClientConfig({
               ],
             ),
           );
-      },
-    });
-
-    app.component("LocaleLink", {
-      name: "LocaleLink",
-      setup() {
-        const route = useRoute();
-
-        return () => {
-          const isEnglish = route.path.startsWith("/en/");
-          const link = isEnglish
-            ? route.fullPath.replace(/^\/en(?=\/)/, "")
-            : `/en${route.fullPath}`;
-
-          return h(
-            "a",
-            {
-              class: "devtrail-locale-link",
-              href: link,
-              "aria-label": isEnglish ? "切换到中文" : "Switch to English",
-              title: isEnglish ? "切换到中文" : "Switch to English",
-            },
-            isEnglish ? "中" : "EN",
-          );
-        };
-      },
-    });
-
-    app.component("AboutLink", {
-      name: "AboutLink",
-      setup() {
-        const route = useRoute();
-
-        return () => {
-          const isEnglish = route.path.startsWith("/en/");
-
-          return h(
-            "a",
-            {
-              class: "devtrail-about-link",
-              href: isEnglish ? "/en/about/" : "/about/",
-              "aria-label": isEnglish ? "About" : "关于",
-              title: isEnglish ? "About" : "关于",
-            },
-            isEnglish ? "About" : "关于",
-          );
-        };
       },
     });
 

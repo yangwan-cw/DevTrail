@@ -32,7 +32,7 @@ const roadmapChildren = [
   { text: "JavaScript", link: "javascript" },
 ];
 
-export const zhSidebar = sidebar({
+export default sidebar({
   "/": false,
   "/about/": false,
   "/login/": false,
@@ -202,6 +202,98 @@ export const zhSidebar = sidebar({
   ],
   "/team/": [
     "",
+  ],
+  "/business/": [
+    "",
+    {
+      text: "商业基础",
+      prefix: "business-basics/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "business-model-generation",
+      ],
+    },
+    {
+      text: "战略与竞争",
+      prefix: "strategy-competition/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "good-strategy-bad-strategy",
+        "competitive-strategy",
+      ],
+    },
+    {
+      text: "市场与客户",
+      prefix: "market-customer/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "positioning",
+        "marketing-management",
+      ],
+    },
+    {
+      text: "销售与谈判",
+      prefix: "sales-negotiation/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "spin-selling",
+        "influence",
+        "high-probability-selling",
+        "getting-to-yes",
+        "secrets-of-power-negotiating",
+      ],
+    },
+    {
+      text: "财务与经营",
+      prefix: "finance-operation/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "financial-statements",
+        "financial-intelligence",
+        "warren-buffett-accounting",
+      ],
+    },
+    {
+      text: "运营与供应链",
+      prefix: "operations-supply-chain/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "the-goal",
+        "toyota-production-system",
+        "supply-chain-management",
+        "operations-management",
+      ],
+    },
+    {
+      text: "管理与组织",
+      prefix: "management-organization/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "effective-executive",
+        "practice-of-management",
+        "high-output-management",
+        "netflix-culture",
+      ],
+    },
+    {
+      text: "创业与增长",
+      prefix: "startup-growth/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "zero-to-one",
+        "lean-startup",
+        "innovators-dilemma",
+        "crossing-the-chasm",
+      ],
+    },
   ],
   "/architecture/": [
     "",
@@ -1071,44 +1163,3 @@ export const zhSidebar = sidebar({
     },
   ],
 });
-
-export const enSidebar = sidebar({
-  "/en/": false,
-  "/en/about/": false,
-  "/en/login/": false,
-  "/en/articles/": [
-    "",
-  ],
-  "/en/roadmap/": [
-    "",
-  ],
-  "/en/algorithms/": [
-    "",
-  ],
-  "/en/projects/": [
-    "",
-  ],
-  "/en/photography/": [
-    "",
-  ],
-  "/en/product/": [
-    "",
-  ],
-  "/en/team/": [
-    "",
-  ],
-  "/en/architecture/": [
-    "",
-  ],
-  "/en/database/": [
-    "",
-  ],
-  "/en/middleware/": [
-    "",
-  ],
-  "/en/ops/": [
-    "",
-  ],
-});
-
-export default zhSidebar;

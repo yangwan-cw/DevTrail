@@ -1,6 +1,6 @@
 import { navbar } from "vuepress-theme-hope";
 
-export const zhNavbar = navbar([
+export default navbar([
   {
     text: "知识库",
     icon: "book",
@@ -48,6 +48,11 @@ export const zhNavbar = navbar([
     ],
   },
   {
+    text: "商业",
+    icon: "chart-no-axes-combined",
+    link: "/business/",
+  },
+  {
     text: "架构",
     icon: "network",
     link: "/architecture/",
@@ -67,75 +72,14 @@ export const zhNavbar = navbar([
     icon: "server",
     link: "/ops/",
   },
-]);
-
-export const enNavbar = navbar([
   {
-    text: "Knowledge Base",
-    icon: "book",
-    link: "/en/articles/",
+    text: "源码",
+    icon: "github",
+    link: "https://github.com/yangwan-cw/DevTrail",
   },
   {
-    text: "Roadmap",
-    icon: "route",
-    link: "/en/roadmap/",
-  },
-  {
-    text: "Algorithms",
-    icon: "binary",
-    link: "/en/algorithms/",
-  },
-  {
-    text: "Projects",
-    icon: "rocket",
-    link: "/en/projects/",
-  },
-  {
-    text: "General Engineering",
-    icon: "blocks",
-    link: "/engineering-practice/",
-  },
-  {
-    text: "Photography",
-    icon: "camera",
-    link: "/en/photography/",
-  },
-  {
-    text: "Product & Team",
-    icon: "handshake",
-    children: [
-      {
-        text: "Product",
-        icon: "lightbulb",
-        link: "/en/product/",
-      },
-      {
-        text: "Team",
-        icon: "users",
-        link: "/en/team/",
-      },
-    ],
-  },
-  {
-    text: "Architecture",
-    icon: "network",
-    link: "/en/architecture/",
-  },
-  {
-    text: "Database",
-    icon: "database",
-    link: "/en/database/",
-  },
-  {
-    text: "Middleware",
-    icon: "boxes",
-    link: "/en/middleware/",
-  },
-  {
-    text: "Ops & Infra",
-    icon: "server",
-    link: "/en/ops/",
+    text: "关于",
+    icon: "info",
+    link: "/about/",
   },
 ]);
-
-export default zhNavbar;
