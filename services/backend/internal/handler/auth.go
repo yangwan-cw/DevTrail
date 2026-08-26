@@ -21,6 +21,8 @@ func NewAuthHandler(authService AuthService) *AuthHandler {
 // 获取微信二维码
 func (h *AuthHandler) GetWechatQRCode(c *gin.Context) {
 
+
+	// 
 }
 
 // 获取微信登录状态

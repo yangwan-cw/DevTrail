@@ -1,7 +1,9 @@
 // 顶部导航栏：覆盖 VuePress Hope 默认布局，让品牌和导航链接整体左对齐。
+@use "./config" as *;
+
 .vp-navbar {
   box-shadow: none !important;
-  border-bottom: #969696 1px solid !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
 // 左侧区域承载 Brand 和 Links，占据剩余空间，避免导航链接居中。
@@ -18,7 +20,47 @@
 // 右侧区域保留搜索、主题切换、登录按钮等工具入口。
 .vp-navbar-end {
   flex: 0 0 auto;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.vp-navbar-end .slimsearch-button,
+.vp-navbar-end .devtrail-about-link,
+.vp-navbar-end .devtrail-locale-link,
+.vp-navbar-end .vp-appearance-button,
+.vp-navbar-end .devtrail-github-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  padding: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.vp-navbar-end .slimsearch-button:hover,
+.vp-navbar-end .devtrail-about-link:hover,
+.vp-navbar-end .devtrail-locale-link:hover,
+.vp-navbar-end .vp-appearance-button:hover,
+.vp-navbar-end .devtrail-github-link:hover {
+  color: var(--vp-c-accent);
+  background: transparent;
+  text-decoration: none;
+}
+
+.vp-navbar-end .slimsearch-button .search-icon,
+.vp-navbar-end .vp-appearance-button .icon,
+.vp-navbar-end .devtrail-github-link__icon {
+  width: 1.18rem;
+  height: 1.18rem;
 }
 
 // 品牌和导航链接之间增加固定间距，避免贴得太紧。
@@ -29,10 +71,10 @@
 .vp-navbar .vp-nav-links .vp-nav-item > .auto-link {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2rem;
   border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 0 0.7rem;
+  border-radius: 10px;
+  padding: 0 0.5rem;
   color: var(--vp-c-text);
   line-height: 1;
   transition:
@@ -54,7 +96,7 @@
   border-color: #eef0f4;
   background: #fff;
   color: #111827;
-  box-shadow: 0 2px 8px rgb(15 23 42 / 10%);
+  box-shadow: 0 1px 1px rgb(15 23 42 / 10%);
 }
 
 .vp-navbar .vp-nav-links .vp-nav-item > .auto-link.route-link-active .vp-icon {
@@ -88,13 +130,50 @@
   height: 1.25rem;
 }
 
+.devtrail-locale-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.devtrail-about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.devtrail-about-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}
+
+.devtrail-locale-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}
+
 .devtrail-login-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 8px;
-  background: #3B82F6;
+  background: $theme-color;
   color: #fff !important;
   padding: 0.55rem 1rem;
   line-height: 1;
@@ -104,7 +183,7 @@
 }
 
 .devtrail-login-button:hover {
-  background: #1d4ed8;
+  background: color-mix(in srgb, $theme-color 86%, #000);
   text-decoration: none;
 }
 
@@ -112,10 +191,9 @@
 .devtrail-login-modal {
   position: fixed;
   inset: 0;
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
   padding: 1rem;
 }
 
@@ -130,12 +208,12 @@
 .devtrail-login-modal__panel {
   position: relative;
   z-index: 1;
-  width: min(24rem, 100%);
+  width: min(22rem, 100%);
   border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--vp-c-bg);
   box-shadow: 0 20px 60px rgb(15 23 42 / 22%);
-  padding: 1.25rem;
+  padding: 1.25rem 1.25rem 1.5rem;
 }
 
 .devtrail-login-modal__header {
@@ -176,25 +254,88 @@
   margin: 1rem 0 0;
   color: var(--vp-c-text-mute);
   line-height: 1.7;
+  text-align: center;
   white-space: normal;
 }
 
-.devtrail-login-modal__actions {
-  margin-top: 1.25rem;
-}
-
-.devtrail-login-modal__submit {
-  width: 100%;
-  min-height: 2.6rem;
-  border: 0;
+.devtrail-login-modal__qr {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 12rem;
+  height: 12rem;
+  margin: 1.25rem auto 0;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  background: #2563eb;
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
+  background: #fff;
+  overflow: hidden;
 }
 
-.devtrail-login-modal__submit:hover {
-  background: #1d4ed8;
+.devtrail-login-modal__qr-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(17 24 39 / 8%) 1px, transparent 1px),
+    linear-gradient(rgb(17 24 39 / 8%) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.devtrail-login-modal__qr-mark {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 2.25rem);
+  gap: 2.25rem;
+}
+
+.devtrail-login-modal__qr-mark span {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 6px solid #111827;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.devtrail-login-modal__qr-mark span:nth-child(3) {
+  grid-column: 1;
+}
+
+.devtrail-login-modal__hint {
+  margin: 1rem 0 0;
+  color: var(--vp-c-text-mute);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.vp-navbar-end .slimsearch-button {
+  box-sizing: border-box;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  padding: 0;
+  gap: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.vp-navbar-end .slimsearch-button:hover {
+  color: var(--vp-c-accent);
+  background: transparent;
+}
+
+.vp-navbar-end .slimsearch-button .search-icon {
+  width: 1.18rem;
+  height: 1.18rem;
+}
+
+.vp-navbar-end .slimsearch-placeholder {
+  display: none;
+}
+
+.vp-navbar-end .slimsearch-key-hints {
+  display: none;
 }

@@ -1,9 +1,9 @@
 ---
-title: 技术文章
+title: 知识库
 index: false
-icon: book-open
+icon: newspaper
 ---
 
-# 技术文章
+# 知识库
 
-这里用于维护 DevTrail 的技术文章、学习笔记和工程记录。
+这里用于维护 DevTrail 的学习笔记、知识整理和工程记录。

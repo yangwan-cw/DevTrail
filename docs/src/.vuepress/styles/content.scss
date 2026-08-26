@@ -1,4 +1,10 @@
 // 首页首屏：自定义 DevTrail 首页，不使用 VuePress Hope 默认 home 布局。
+@use "./config" as *;
+
+#markdown-content strong {
+  color: $theme-color;
+}
+
 .devtrail-home-page .vp-page-title {
   display: none;
 }
@@ -6,42 +12,49 @@
 .devtrail-hero {
   display: flex;
   align-items: center;
-  min-height: calc(100vh - var(--navbar-height));
-  padding: 4rem 0 3rem;
+  justify-content: center;
+  min-height: calc(42vh - var(--navbar-height));
+  padding: 3rem 0 2.5rem;
+  text-align: center;
 }
 
 .devtrail-hero__content {
-  max-width: 760px;
+  max-width: 860px;
 }
 
 .devtrail-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 1rem;
-  color: #2563eb;
-  font-size: 0.95rem;
+  color: $theme-color;
+  font-size: 0.92rem;
   font-weight: 700;
 }
 
 .devtrail-hero h1 {
   margin: 0;
   color: var(--vp-c-text);
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  line-height: 1.05;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 1.12;
   letter-spacing: 0;
 }
 
 .devtrail-hero__description {
-  max-width: 620px;
-  margin: 1.4rem 0 0;
+  max-width: 760px;
+  margin: 1rem 0 0;
+  margin-inline: auto;
   color: var(--vp-c-text-mute);
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: 1.08rem;
+  line-height: 1.75;
 }
 
 .devtrail-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.9rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 // 首页通用按钮：用于首屏主操作和次操作。
@@ -49,28 +62,64 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none !important; 
+  gap: 0.55rem;
   min-height: 2.75rem;
   border: 1px solid var(--vp-c-border);
   border-radius: 8px;
-  padding: 0 1.1rem;
+  padding: 0 1.2rem;
   color: var(--vp-c-text);
   font-weight: 700;
 }
 
 .devtrail-button:hover {
   text-decoration: none;
-  border-color: #2563eb;
+  border-color: $theme-color;
 }
 
 .devtrail-button--primary {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: $theme-color;
+  background: $theme-color;
   color: #fff;
+}
+
+.devtrail-button__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
 }
 
 // 首页栏目入口：展示学习路线、技术文章和项目实战。
 .devtrail-section {
-  padding: 0 0 4rem;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 2rem 0 4rem;
+}
+
+.devtrail-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.devtrail-section__header h2 {
+  margin: 0;
+  color: var(--vp-c-text);
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+
+.devtrail-section__header p {
+  margin: 0;
+  color: var(--vp-c-text-mute);
+  line-height: 1.7;
 }
 
 .devtrail-grid {
@@ -80,21 +129,57 @@
 }
 
 .devtrail-card {
-  display: block;
-  min-height: 12rem;
-  border: 1px solid var(--vp-c-border);
+  --devtrail-card-accent: #{$theme-color};
+  text-decoration: none !important;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 13rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 8px;
-  padding: 1.4rem;
+  padding: 1.3rem;
   color: var(--vp-c-text);
+  background: var(--vp-c-bg);
 }
 
 .devtrail-card:hover {
-  border-color: #2563eb;
+  border-color: var(--devtrail-card-accent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--devtrail-card-accent) 14%, transparent), transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--vp-c-bg) 92%, transparent), var(--vp-c-bg));
   text-decoration: none;
+  transform: translateY(-1px);
 }
 
-.devtrail-card span {
-  color: #2563eb;
+.devtrail-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.devtrail-card__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--devtrail-card-accent) 28%, transparent);
+  border-radius: 8px;
+  color: var(--devtrail-card-accent);
+}
+
+.devtrail-card__logo svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.devtrail-card__label {
+  color: var(--devtrail-card-accent);
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -112,14 +197,177 @@
   line-height: 1.7;
 }
 
+.devtrail-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  color: var(--devtrail-card-accent);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.devtrail-card__more svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+  transition: transform 0.18s ease;
+}
+
+.devtrail-card:hover .devtrail-card__more svg {
+  transform: translateX(0.2rem);
+}
+
+.devtrail-card--roadmap {
+  --devtrail-card-accent: #{$theme-color};
+}
+
+.devtrail-card--articles {
+  --devtrail-card-accent: #0891b2;
+}
+
+.devtrail-card--projects {
+  --devtrail-card-accent: #059669;
+}
+
+.devtrail-card--architecture {
+  --devtrail-card-accent: #7c3aed;
+}
+
+.devtrail-card--database {
+  --devtrail-card-accent: #ea580c;
+}
+
+.devtrail-card--ops {
+  --devtrail-card-accent: #475569;
+}
+
+// 项目实战首页：按项目版图展示可点击卡片。
+.devtrail-project-page .theme-hope-content > h2 {
+  margin-top: 2.5rem;
+}
+
+.project-category {
+  margin-top: 2rem;
+}
+
+.project-category h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.project-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.project-card {
+  display: block;
+  min-height: 10.5rem;
+  border: 1px solid var(--vp-c-border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 1.15rem;
+  color: var(--vp-c-text);
+  background: var(--vp-c-bg);
+}
+
+.project-card:hover {
+  border-color: var(--project-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.project-card span {
+  color: var(--project-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-card strong {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.project-card p {
+  margin: 0.7rem 0 0;
+  color: var(--vp-c-text-mute);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.project-card--blue {
+  --project-accent: #{$theme-color};
+}
+
+.project-card--green {
+  --project-accent: #059669;
+}
+
+.project-card--violet {
+  --project-accent: #7c3aed;
+}
+
+.project-card--orange {
+  --project-accent: #ea580c;
+}
+
+.project-card--cyan {
+  --project-accent: #0891b2;
+}
+
+.project-card--slate {
+  --project-accent: #475569;
+}
+
+.project-card--red {
+  --project-accent: #dc2626;
+}
+
 // 移动端首页：首屏不强制撑满高度，卡片改为单列。
 @media (max-width: 719px) {
   .devtrail-hero {
     min-height: auto;
-    padding: 3rem 0 2rem;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .devtrail-hero h1 {
+    max-width: none;
+    font-size: 2.45rem;
   }
 
   .devtrail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .devtrail-section__header {
+    display: block;
+  }
+
+  .devtrail-section__header p {
+    margin-top: 0.35rem;
+  }
+
+  .project-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 959px) {
+  .devtrail-hero {
+    min-height: auto;
+  }
+
+  .project-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

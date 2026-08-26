@@ -19,10 +19,14 @@ export default hopeTheme({
   navbarLayout: {
     start: ["Brand", "Links"],
     center: [],
-    end: ["Search", "Outlook", "GithubLink", "LoginButton"],
+    end: ["Search", "Outlook", "GithubLink"],
   },
 
   sidebar,
+
+  breadcrumb: false,
+  pageInfo: false,
+  titleIcon: false,
 
   footer: "DevTrail",
   displayFooter: true,
@@ -40,6 +44,7 @@ export default hopeTheme({
     imgLazyload: true,
     imgSize: true,
     mark: true,
+    mermaid: true,
     tabs: true,
     tasklist: true,
   },
@@ -47,7 +52,7 @@ export default hopeTheme({
   plugins: {
     copyCode: true,
     icon: {
-      prefix: "fa6-solid:",
+      prefix: "lucide:",
     },
     slimsearch: {
       indexContent: true,

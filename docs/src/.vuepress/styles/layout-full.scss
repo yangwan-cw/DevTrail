@@ -1,0 +1,50 @@
+// 桌面文档布局：左侧边栏贴左，右侧章节栏贴右，正文填满中间区域。
+@media (min-width: 1440px) {
+  :root {
+    --devtrail-page-gap: 1.5rem;
+    --devtrail-toc-width: 15rem;
+    --content-width: 100%;
+    --wide-content-width: 100%;
+  }
+
+  #app {
+    --sidebar-space: var(--sidebar-width);
+  }
+
+  .vp-sidebar {
+    padding-inline-start: 0;
+  }
+
+  .theme-container:not(.no-sidebar):not(.sidebar-collapsed) .vp-page {
+    padding-inline-start: calc(var(--sidebar-width) + var(--devtrail-page-gap));
+    padding-inline-end: calc(var(--devtrail-toc-width) + var(--devtrail-page-gap));
+  }
+
+  .theme-container:not(.no-sidebar):not(.sidebar-collapsed) [vp-content]:not(.custom),
+  .theme-container:not(.no-sidebar):not(.sidebar-collapsed) .vp-page-nav,
+  .theme-container:not(.no-sidebar):not(.sidebar-collapsed) [vp-comment] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .theme-container.has-toc .vp-toc-placeholder {
+    position: fixed;
+    inset-inline-end: 0;
+    top: calc(var(--navbar-height) + 0.5rem);
+    z-index: 80;
+    box-sizing: border-box;
+    width: var(--devtrail-toc-width);
+    max-width: none;
+    margin: 0;
+    padding-inline: 0.75rem;
+  }
+
+  .theme-container.has-toc #toc {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
