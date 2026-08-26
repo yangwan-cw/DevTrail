@@ -25,6 +25,30 @@ containerClass: devtrail-project-page
       <strong>FlowX</strong>
       <p>流程建模、节点编排、状态流转、审批协作和执行追踪。</p>
     </a>
+    <a class="project-card project-card--green" href="/projects/platform-system/rag-knowledge-base.html">
+      <span>项目</span>
+      <strong>RAG 知识库</strong>
+      <p>面向文档检索、语义问答和知识沉淀的智能知识库项目。</p>
+    </a>
+    <a class="project-card project-card--violet" href="/projects/platform-system/codebox.html">
+      <span>项目</span>
+      <strong>CodeBox</strong>
+      <p>在线代码执行器，支持代码运行、结果返回和隔离执行环境。</p>
+    </a>
+    <a class="project-card project-card--orange" href="/projects/platform-system/remotex.html">
+      <span>项目</span>
+      <strong>RemoteX</strong>
+      <p>远程办公平台，聚合远程连接、协作入口和办公资源管理。</p>
+    </a>
+    <a class="project-card project-card--cyan" href="/projects/platform-system/flowx-design.html">
+      <span>项目</span>
+      <strong>Flowx-Design</strong>
+      <p>前端流程设计器，用于拖拽建模、节点配置和流程编排。</p>
+    </a>
+    <a class="project-card project-card--slate" href="/projects/platform-system/web-telescope.html">
+      <span>项目</span>
+      <strong>Web-Telescope</strong>
+      <p>网页远程连接工具，在浏览器中访问和操作远程 Web 资源。</p>
+    </a>
   </div>
 </section>
-

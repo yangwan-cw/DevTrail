@@ -193,6 +193,11 @@ export default sidebar({
       ],
     },
     { text: "ReleaseX", link: "platform-system/releasex" },
+    { text: "RAG 知识库", link: "platform-system/rag-knowledge-base" },
+    { text: "CodeBox", link: "platform-system/codebox" },
+    { text: "RemoteX", link: "platform-system/remotex" },
+    { text: "Flowx-Design", link: "platform-system/flowx-design" },
+    { text: "Web-Telescope", link: "platform-system/web-telescope" },
   ],
   "/photography/": [
     "",
