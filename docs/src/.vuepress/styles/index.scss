@@ -5,3 +5,17 @@
 @use "./toc";
 @use "./layout-full";
 @use "./toc-toolbar";
+
+.vp-footer-wrapper {
+  justify-content: center;
+}
+
+.devtrail-beian-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.devtrail-beian-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}

@@ -36,6 +36,11 @@ export default sidebar({
   "/": false,
   "/about/": false,
   "/login/": false,
+  "/source/": [
+    "",
+    "spring-boot",
+    "dify",
+  ],
   "/articles/": [
     "",
     {
