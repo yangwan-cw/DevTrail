@@ -28,7 +28,8 @@ export default hopeTheme({
   pageInfo: false,
   titleIcon: false,
 
-  footer: "DevTrail",
+  footer:
+    'DevTrail · <a class="devtrail-beian-link" href="http://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">赣ICP备2026019998号</a>',
   displayFooter: true,
 
   metaLocales: {

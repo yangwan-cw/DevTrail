@@ -74,8 +74,8 @@ export default navbar([
   },
   {
     text: "源码",
-    icon: "github",
-    link: "https://github.com/yangwan-cw/DevTrail",
+    icon: "file-code-2",
+    link: "/source/",
   },
   {
     text: "关于",
