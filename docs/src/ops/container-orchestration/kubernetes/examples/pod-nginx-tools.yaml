@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: internal-tools-nginx
+  namespace: default
+  labels:
+    app: internal-tools
+    component: nginx
+    env: dev
+spec:
+  restartPolicy: Always
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      imagePullPolicy: IfNotPresent
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+      env:
+        - name: APP_ENV
+          value: dev
+        - name: APP_NAME
+          value: internal-tools
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 200m
+          memory: 128Mi

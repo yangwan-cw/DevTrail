@@ -9,5 +9,6 @@ icon: file-code-2
 
 ## 专题
 
-1. [Spring Boot 源码](spring-boot.md)
-2. [Dify 源码](dify.md)
+1. [Spring 源码](spring/beanfactory-applicationcontext.md)
+2. [Spring Boot 源码](spring-boot.md)
+3. [Dify 源码](dify.md)
