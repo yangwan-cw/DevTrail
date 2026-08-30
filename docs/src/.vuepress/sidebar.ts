@@ -13,7 +13,7 @@ const roadmapChildren = [
   { text: "Nginx", link: "nginx" },
   { text: "Spring Boot", link: "spring-boot" },
   { text: "React", link: "react" },
-  { text: "Vue / Nuxt", link: "vue-nuxt" },
+  { text: "Vue", link: "vue" },
   { text: "数据结构与算法", link: "data-structures-algorithms" },
   { text: "计算机网络", link: "computer-network" },
   { text: "操作系统", link: "operating-system" },

@@ -1,13 +1,12 @@
 # DevTrail
-![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
-![Nuxt Content](https://img.shields.io/badge/Nuxt_Content-00DC82?logo=nuxt&logoColor=white)
-![Nuxt UI](https://img.shields.io/badge/Nuxt_UI-00DC82?logo=nuxt&logoColor=white)
+![VuePress](https://img.shields.io/badge/VuePress-2-3EAF7C?logo=vuedotjs&logoColor=white)
+![VuePress Theme Hope](https://img.shields.io/badge/vuepress--theme--hope-2-3EAF7C?logo=vuedotjs&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-基于 Nuxt 4、Nuxt Content、Nuxt UI、Tailwind CSS、Go 与 Rust 构建，记录我在全栈开发、算法、AI、DevOps 与项目实践中的学习过程、技术思考与成长足迹。
+基于 VuePress、vuepress-theme-hope、Tailwind CSS、Go 与 Rust 构建，记录我在全栈开发、算法、AI、DevOps 与项目实践中的学习过程、技术思考与成长足迹。
 
 ## 前言
 在开发 DevTrail 之前，我曾使用 `vuepress-home-theme` 搭建过一个个人技术网站，用来记录学习过程中积累的文章、笔记与实践经验。
@@ -48,8 +47,7 @@ PORT=18080 go run ./cmd/server
 
 ```text
 DevTrail/
-  app/
-    web/                 # Nuxt 前端应用
+  docs/                  # VuePress 文档站
   services/
     backend/             # Go 后端服务
       cmd/server/        # 后端启动入口
@@ -59,7 +57,6 @@ DevTrail/
       pkg/               # 后端可复用基础包
     sandbox/             # 代码执行沙箱相关服务
   deploy/                # 部署配置
-  docs/                  # 项目文档
   scripts/               # 工程脚本
 ```
 
