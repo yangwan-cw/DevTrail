@@ -12,3 +12,4 @@ icon: file-code-2
 1. [Spring 源码](spring/beanfactory-applicationcontext.md)
 2. [Spring Boot 源码](spring-boot.md)
 3. [Dify 源码](dify.md)
+4. [Dify 读源码的第一步](dify/first-step.md)

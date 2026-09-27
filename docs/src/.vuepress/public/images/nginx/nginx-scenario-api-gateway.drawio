@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Nginx 应用场景：网关入口">
+    <mxGraphModel background="#ffffff" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nginx 应用场景：网关入口" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1"><mxGeometry x="180" y="25" width="980" height="45" as="geometry" /></mxCell>
+        <mxCell id="case" value="生产案例：统一入口接入移动端、Web、第三方开放平台，再按路径路由到不同微服务" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="180" y="80" width="980" height="55" as="geometry" /></mxCell>
+        <mxCell id="mobile" value="移动端 App" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="50" y="160" width="160" height="60" as="geometry" /></mxCell>
+        <mxCell id="web" value="Web 前端" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="50" y="290" width="160" height="60" as="geometry" /></mxCell>
+        <mxCell id="partner" value="第三方系统" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="50" y="420" width="160" height="60" as="geometry" /></mxCell>
+        <mxCell id="gateway" value="Nginx 网关入口&#10;路由 / 限流 / 鉴权 / 日志" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#7c2d12;" vertex="1" parent="1"><mxGeometry x="330" y="250" width="260" height="140" as="geometry" /></mxCell>
+        <mxCell id="auth" value="认证服务&#10;JWT / SSO" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#581c87;" vertex="1" parent="1"><mxGeometry x="720" y="140" width="210" height="70" as="geometry" /></mxCell>
+        <mxCell id="order" value="订单服务&#10;/order" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="720" y="250" width="210" height="70" as="geometry" /></mxCell>
+        <mxCell id="pay" value="支付服务&#10;/pay" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="720" y="360" width="210" height="70" as="geometry" /></mxCell>
+        <mxCell id="log" value="日志与监控&#10;Trace / Metrics" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="350" y="590" width="220" height="90" as="geometry" /></mxCell>
+        <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mobile" target="gateway"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="web" target="gateway"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="OpenAPI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="partner" target="gateway"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="鉴权" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gateway" target="auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="按路径路由" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gateway" target="order"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="按路径路由" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gateway" target="pay"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="访问日志" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gateway" target="log"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

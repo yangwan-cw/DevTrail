@@ -43,6 +43,27 @@ curl http://localhost:8080/api/health
 PORT=18080 go run ./cmd/server
 ```
 
+### SandBox 服务
+
+```bash
+cd services/sandbox
+cargo run
+```
+
+启动后可以访问健康检查接口：
+
+```bash
+curl http://localhost:8090/apis/health
+```
+
+提交一段代码执行：
+
+```bash
+curl -X POST http://localhost:8090/apis/execute \
+  -H "Content-Type: application/json" \
+  -d '{"language":"python","code":"print(\"hello sandbox\")"}'
+```
+
 ## 项目结构
 
 ```text

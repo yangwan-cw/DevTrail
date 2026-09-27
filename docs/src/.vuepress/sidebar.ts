@@ -48,7 +48,15 @@ export default sidebar({
       ],
     },
     "spring-boot",
-    "dify",
+    {
+      text: "Dify 源码",
+      collapsible: true,
+      expanded: true,
+      children: [
+        { text: "总览", link: "dify" },
+        { text: "读源码的第一步", link: "dify/first-step" },
+      ],
+    },
   ],
   "/articles/": [
     "",
@@ -62,6 +70,33 @@ export default sidebar({
         { text: "前端-重新认识", link: "rediscover-frontend" },
         { text: "前端-我准备怎样重新学习前端", link: "relearn-frontend" },
         { text: "前端-浏览器知识", link: "browser" },
+      ],
+    },
+    {
+      text: "微服务实践",
+      prefix: "microservices-practice/",
+      collapsible: true,
+      expanded: true,
+      children: [
+        "",
+        { text: "课程介绍", link: "chapter-01-introduction" },
+        { text: "Spring Boot 基础", link: "chapter-02-spring-boot-basics" },
+        { text: "微服务的拆分与编写", link: "chapter-03-service-splitting" },
+        { text: "Spring Cloud Alibaba 介绍", link: "chapter-04-spring-cloud-alibaba" },
+        { text: "服务发现 Nacos", link: "chapter-05-nacos-discovery" },
+        { text: "实现负载均衡 Ribbon", link: "chapter-06-ribbon-load-balancing" },
+        { text: "声明式 HTTP 客户端 Feign", link: "chapter-07-feign-client" },
+        { text: "服务容错 Sentinel", link: "chapter-08-sentinel" },
+        { text: "消息驱动 RocketMQ", link: "chapter-09-rocketmq" },
+        { text: "API 网关 Spring Cloud Gateway", link: "chapter-10-gateway" },
+        { text: "用户认证与授权", link: "chapter-11-authentication-authorization" },
+        { text: "配置管理 Nacos", link: "chapter-12-nacos-config" },
+        { text: "调用链监控 Sleuth", link: "chapter-13-sleuth-tracing" },
+        { text: "业务功能完善", link: "chapter-14-business-completion" },
+        { text: "既有代码优化与改善", link: "chapter-15-code-optimization" },
+        { text: "多维度微服务监控", link: "chapter-16-observability" },
+        { text: "融合异构微服务", link: "chapter-17-heterogeneous-services" },
+        { text: "课程总结", link: "chapter-18-summary" },
       ],
     },
     {
@@ -239,13 +274,30 @@ export default sidebar({
       collapsible: true,
       expanded: true,
       children: [
-        { text: "概览", link: "platform-system/flowx" },
+        {
+          text: "FlowX-产品文档",
+          collapsible: true,
+          expanded: true,
+          children: [
+            { text: "产品概览", link: "platform-system/flowx" },
+          ],
+        },
+        {
+          text: "FlowX-技术文档",
+          collapsible: true,
+          expanded: true,
+          children: [
+            { text: "研发设计文档", link: "platform-system/flowx-architecture" },
+          ],
+        },
       ],
     },
     { text: "ReleaseX", link: "platform-system/releasex" },
     { text: "RAG 知识库", link: "platform-system/rag-knowledge-base" },
     { text: "CodeBox", link: "platform-system/codebox" },
     { text: "RemoteX", link: "platform-system/remotex" },
+    { text: "AuthX 错误码规范", link: "platform-system/authx-error-code-design" },
+    { text: "AuthX 统一异常处理", link: "platform-system/authx-exception-handling-design" },
     { text: "Flowx-Design", link: "platform-system/flowx-design" },
     { text: "Web-Telescope", link: "platform-system/web-telescope" },
   ],
@@ -468,6 +520,15 @@ export default sidebar({
         { text: "概览", link: "mongodb" },
       ],
     },
+    {
+      text: "数据库版本管理",
+      icon: "git-branch",
+      collapsible: true,
+      expanded: true,
+      children: [
+        { text: "Flyway", link: "flyway" },
+      ],
+    },
   ],
   "/middleware/": [
     "",
@@ -509,6 +570,8 @@ export default sidebar({
           expanded: true,
           children: [
             { text: "概览", link: "rabbitmq" },
+            { text: "高可用 RabbitMQ 集群", link: "rabbitmq-ha-cluster" },
+            { text: "Docker 部署 RabbitMQ 集群", link: "rabbitmq-docker-cluster" },
           ],
         },
         {

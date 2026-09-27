@@ -1,8 +1,11 @@
 .devtrail-ai {
+  --devtrail-ai-button-right: max(2rem, env(safe-area-inset-right));
+  --devtrail-ai-bottom: max(2rem, env(safe-area-inset-bottom));
+
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 50;
+  right: var(--devtrail-ai-button-right);
+  bottom: var(--devtrail-ai-bottom);
+  z-index: 84;
 }
 
 .devtrail-ai-button {
@@ -10,14 +13,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.58rem;
-  min-width: 5.25rem;
-  height: 3.1rem;
+  min-width: 5rem;
+  height: 2.8rem;
   border: 1px solid rgb(34 197 94 / 38%);
-  border-radius: 18px;
+  border-radius: 999px;
   background: #111827;
   color: #fff;
   box-shadow: 0 14px 34px rgb(15 23 42 / 22%);
-  padding: 0 1.05rem 0 0.78rem;
+  padding: 0 1rem 0 0.58rem;
   font-size: 0.95rem;
   font-weight: 800;
   line-height: 1;
@@ -43,7 +46,7 @@
   justify-content: center;
   width: 2.12rem;
   height: 2.12rem;
-  border-radius: 14px;
+  border-radius: 999px;
   background:
     radial-gradient(circle at 72% 26%, rgb(255 255 255 / 88%) 0 0.12rem, transparent 0.13rem),
     linear-gradient(135deg, #34d399, #22c55e);
@@ -103,9 +106,9 @@
 
 .devtrail-ai-chat {
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4rem);
-  z-index: 51;
+  right: max(2rem, env(safe-area-inset-right));
+  bottom: calc(max(2rem, env(safe-area-inset-bottom)) + 3.7rem);
+  z-index: 85;
   display: flex;
   flex-direction: column;
   width: min(30rem, calc(100vw - 2rem));
@@ -115,6 +118,16 @@
   background: var(--vp-c-bg);
   box-shadow: 0 18px 54px rgb(15 23 42 / 22%);
   overflow: hidden;
+}
+
+@media (min-width: 1440px) {
+  body:has(.theme-container.has-toc) .devtrail-ai {
+    --devtrail-ai-button-right: calc(var(--devtrail-toolbar-width, 3.25rem) + 1.25rem);
+  }
+
+  body:has(.theme-container.has-toc) .devtrail-ai-chat {
+    right: calc(var(--devtrail-toolbar-width, 3.25rem) + var(--devtrail-toc-width, 15rem) + 1.25rem);
+  }
 }
 
 .devtrail-ai-panel__header {
@@ -271,20 +284,19 @@
 
 @media (max-width: 719px) {
   .devtrail-ai {
-    right: 1rem;
-    bottom: 1rem;
+    --devtrail-ai-button-right: calc(1rem + env(safe-area-inset-right));
+    --devtrail-ai-bottom: calc(1rem + env(safe-area-inset-bottom));
   }
 
   .devtrail-ai-button {
-    min-width: 3.35rem;
-    height: 3.35rem;
-    border-radius: 18px;
+    min-width: 3rem;
+    height: 3rem;
     padding: 0;
   }
 
   .devtrail-ai-button__icon {
-    width: 2.18rem;
-    height: 2.18rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .devtrail-ai-button__text {
@@ -297,8 +309,8 @@
   }
 
   .devtrail-ai-chat {
-    right: 1rem;
-    bottom: 5rem;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
     width: calc(100vw - 2rem);
     height: min(34rem, calc(100vh - 7rem));
   }

@@ -9,17 +9,29 @@
   display: none;
 }
 
+.devtrail-home-page [vp-content] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(1.5rem, 5vw, 5.625rem);
+}
+
 .devtrail-hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
   align-items: center;
-  justify-content: center;
-  min-height: calc(42vh - var(--navbar-height));
-  padding: 3rem 0 2.5rem;
-  text-align: center;
+  gap: clamp(2.5rem, 4vw, 3.75rem);
+  box-sizing: border-box;
+  width: min(100%, 1260px);
+  min-height: clamp(500px, 52vh, 560px);
+  margin-inline: auto;
+  padding: 0.75rem 0 1rem;
+  overflow: visible;
+  text-align: left;
 }
 
 .devtrail-hero__content {
-  max-width: 860px;
+  max-width: 38rem;
 }
 
 .devtrail-hero__eyebrow {
@@ -35,15 +47,19 @@
 .devtrail-hero h1 {
   margin: 0;
   color: var(--vp-c-text);
-  font-size: clamp(2.6rem, 5vw, 4.6rem);
-  line-height: 1.12;
+  font-size: clamp(2.65rem, 4vw, 4rem);
+  line-height: 1.16;
   letter-spacing: 0;
 }
 
+.devtrail-hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
 .devtrail-hero__description {
-  max-width: 760px;
+  max-width: 33rem;
   margin: 1rem 0 0;
-  margin-inline: auto;
   color: var(--vp-c-text-mute);
   font-size: 1.08rem;
   line-height: 1.75;
@@ -52,9 +68,35 @@
 .devtrail-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.9rem;
   margin-top: 1.5rem;
+}
+
+.devtrail-hero__visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-inline-end: clamp(-4rem, -4.5vw, -1.5rem);
+}
+
+.devtrail-hero__image {
+  display: block;
+  width: min(110%, 705px);
+  max-width: none;
+  height: auto;
+}
+
+.devtrail-hero__image--dark {
+  display: none;
+}
+
+[data-theme="dark"] .devtrail-hero__image--light {
+  display: none;
+}
+
+[data-theme="dark"] .devtrail-hero__image--dark {
+  display: block;
 }
 
 // 首页通用按钮：用于首屏主操作和次操作。
@@ -336,13 +378,43 @@
 // 移动端首页：首屏不强制撑满高度，卡片改为单列。
 @media (max-width: 719px) {
   .devtrail-hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
     min-height: auto;
-    padding: 2.5rem 0 2rem;
+    padding: 2.5rem 0 2.25rem;
+    text-align: left;
+  }
+
+  .devtrail-hero__content {
+    max-width: none;
   }
 
   .devtrail-hero h1 {
     max-width: none;
-    font-size: 2.45rem;
+    font-size: clamp(2rem, 9.5vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .devtrail-hero h1 span {
+    white-space: normal;
+  }
+
+  .devtrail-hero__description {
+    font-size: 1rem;
+  }
+
+  .devtrail-hero__actions {
+    gap: 0.75rem;
+  }
+
+  .devtrail-hero__visual {
+    justify-content: center;
+    margin-inline-end: 0;
+  }
+
+  .devtrail-hero__image {
+    width: 100%;
+    max-width: 100%;
   }
 
   .devtrail-grid {
@@ -364,7 +436,25 @@
 
 @media (min-width: 720px) and (max-width: 959px) {
   .devtrail-hero {
+    gap: 1.5rem;
     min-height: auto;
+    padding-block: 3rem;
+  }
+
+  .devtrail-hero h1 {
+    font-size: clamp(2.35rem, 4.6vw, 3.25rem);
+  }
+
+  .devtrail-hero__description {
+    font-size: 1rem;
+  }
+
+  .devtrail-hero__visual {
+    margin-inline-end: -1.25rem;
+  }
+
+  .devtrail-hero__image {
+    width: 108%;
   }
 
   .project-card-grid {
