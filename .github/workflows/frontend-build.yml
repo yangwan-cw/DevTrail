@@ -71,13 +71,14 @@ jobs:
             -o StrictHostKeyChecking=accept-new \
             "$DEPLOY_USER@$DEPLOY_HOST" \
             "mkdir -p '$DEPLOY_TARGET_DIR'"
-          rsync -az \
-            -e "ssh -i ~/.ssh/devtrail_deploy_key -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
-            dist.tar.gz \
-            ../deploy/frontend/Dockerfile \
-            ../deploy/frontend/docker-compose.yml \
-            ../deploy/frontend/nginx.conf \
-            "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_TARGET_DIR/"
+          rsync -a \
+              --info=progress2 \
+              -e "ssh -i ~/.ssh/devtrail_deploy_key -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
+              dist.tar.gz \
+              ../deploy/frontend/Dockerfile \
+              ../deploy/frontend/docker-compose.yml \
+              ../deploy/frontend/nginx.conf \
+              "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_TARGET_DIR/"
 
       - name: Run deploy command
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
