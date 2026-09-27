@@ -28,7 +28,6 @@ icon: server
   - Chef
   - Git
 - 服务、代理与高可用
-  - Nginx
   - Caddy
   - HAProxy
   - Keepalived

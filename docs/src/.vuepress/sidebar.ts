@@ -1095,11 +1095,10 @@ export default sidebar({
       ],
     },
     {
-      text: "Nginx",
+      text: "反向代理",
       collapsible: true,
       expanded: true,
       children: [
-        "service-gateway/nginx",
         "service-gateway/reverse-proxy",
         "service-gateway/https-tls",
       ],
