@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Nginx 应用场景：反向代理">
+    <mxGraphModel background="#ffffff" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nginx 应用场景：反向代理" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1"><mxGeometry x="180" y="25" width="980" height="45" as="geometry" /></mxCell>
+        <mxCell id="case" value="生产案例：公网只暴露 Nginx，真实业务服务隐藏在内网网段" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="180" y="80" width="980" height="55" as="geometry" /></mxCell>
+        <mxCell id="internet" value="公网用户" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="60" y="270" width="150" height="70" as="geometry" /></mxCell>
+        <mxCell id="dns" value="DNS&#10;api.example.com" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="280" y="270" width="170" height="70" as="geometry" /></mxCell>
+        <mxCell id="nginx" value="Nginx 反向代理&#10;DMZ / 边界机" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#7c2d12;" vertex="1" parent="1"><mxGeometry x="530" y="250" width="220" height="110" as="geometry" /></mxCell>
+        <mxCell id="app1" value="内网 Java 服务&#10;10.0.1.21:8080" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="860" y="170" width="230" height="80" as="geometry" /></mxCell>
+        <mxCell id="app2" value="内网 Node 服务&#10;10.0.1.22:3000" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="860" y="330" width="230" height="80" as="geometry" /></mxCell>
+        <mxCell id="fw" value="安全边界&#10;只开放 80/443" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#581c87;" vertex="1" parent="1"><mxGeometry x="530" y="420" width="220" height="80" as="geometry" /></mxCell>
+        <mxCell id="e1" value="域名解析" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="internet" target="dns"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="访问公网 IP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dns" target="nginx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="proxy_pass /api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="app1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="proxy_pass /webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="app2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="入站控制" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="fw" target="nginx"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

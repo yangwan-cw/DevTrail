@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Nginx 应用场景：负载均衡">
+    <mxGraphModel background="#ffffff" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nginx 应用场景：负载均衡" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1"><mxGeometry x="180" y="25" width="980" height="45" as="geometry" /></mxCell>
+        <mxCell id="case" value="生产案例：订单系统多实例部署，Nginx 按 upstream 策略分发请求" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="180" y="80" width="980" height="55" as="geometry" /></mxCell>
+        <mxCell id="user" value="用户 / App" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="60" y="290" width="150" height="70" as="geometry" /></mxCell>
+        <mxCell id="nginx" value="Nginx upstream&#10;轮询 / 权重 / ip_hash" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#7c2d12;" vertex="1" parent="1"><mxGeometry x="330" y="270" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="app1" value="order-service-1&#10;10.0.2.11:8080" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="760" y="150" width="230" height="70" as="geometry" /></mxCell>
+        <mxCell id="app2" value="order-service-2&#10;10.0.2.12:8080" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="760" y="270" width="230" height="70" as="geometry" /></mxCell>
+        <mxCell id="app3" value="order-service-3&#10;10.0.2.13:8080" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="760" y="390" width="230" height="70" as="geometry" /></mxCell>
+        <mxCell id="redis" value="Redis&#10;会话 / 缓存" style="shape=cylinder3;whiteSpace=wrap;html=1;fontSize=15;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#166534;" vertex="1" parent="1"><mxGeometry x="1100" y="200" width="170" height="90" as="geometry" /></mxCell>
+        <mxCell id="mysql" value="MySQL 主库" style="shape=cylinder3;whiteSpace=wrap;html=1;fontSize=15;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#166534;" vertex="1" parent="1"><mxGeometry x="1100" y="370" width="170" height="90" as="geometry" /></mxCell>
+        <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="nginx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="upstream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="app1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="upstream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="app2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="upstream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="app3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="app1" target="redis"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="app2" target="mysql"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="app3" target="mysql"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

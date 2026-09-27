@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0">
+  <diagram name="事件驱动异步非阻塞">
+    <mxGraphModel background="#ffffff" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Nginx 模型：事件驱动 + 异步非阻塞" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="250" y="30" width="900" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="clients" value="大量客户端连接" style="swimlane;html=1;startSize=32;horizontal=0;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="240" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="event" value="事件通知机制" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="300" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="workers" value="少量 Worker 进程" style="swimlane;html=1;startSize=32;horizontal=0;fillColor=#ecfdf5;strokeColor=#34d399;fontStyle=1;fontColor=#065f46;" vertex="1" parent="1">
+          <mxGeometry x="700" y="130" width="270" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="connections" value="同一 Worker 管理多个连接" style="swimlane;html=1;startSize=32;horizontal=0;fillColor=#eff6ff;strokeColor=#60a5fa;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="130" width="290" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="client1" value="Client 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=15;" vertex="1" parent="clients">
+          <mxGeometry x="40" y="60" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="client2" value="Client 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=15;" vertex="1" parent="clients">
+          <mxGeometry x="40" y="130" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="client3" value="Client 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=15;" vertex="1" parent="clients">
+          <mxGeometry x="40" y="200" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="client4" value="Client 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=15;" vertex="1" parent="clients">
+          <mxGeometry x="40" y="270" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="clientN" value="Client N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=15;" vertex="1" parent="clients">
+          <mxGeometry x="40" y="340" width="160" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker1" value="Worker 1&#xa;Event Loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#34d399;fontColor=#065f46;fontSize=16;" vertex="1" parent="workers">
+          <mxGeometry x="35" y="80" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker2" value="Worker 2&#xa;Event Loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#34d399;fontColor=#065f46;fontSize=16;" vertex="1" parent="workers">
+          <mxGeometry x="35" y="250" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="conn1" value="连接 A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=14;" vertex="1" parent="connections">
+          <mxGeometry x="45" y="70" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="conn2" value="连接 B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=14;" vertex="1" parent="connections">
+          <mxGeometry x="45" y="135" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="conn3" value="连接 C" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=14;" vertex="1" parent="connections">
+          <mxGeometry x="45" y="200" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="connN" value="连接 N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=14;" vertex="1" parent="connections">
+          <mxGeometry x="45" y="265" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="就绪事件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client1" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client2" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client3" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client4" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeN" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="clientN" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eventWorker1" value="分发就绪连接" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;endArrow=block;endFill=1;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" edge="1" parent="1" source="event" target="worker1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eventWorker2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;endArrow=block;endFill=1;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="event" target="worker2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="workerConn1" value="非阻塞处理" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3b82f6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.35;" edge="1" parent="1" source="worker1" target="conn1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="workerConn2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3b82f6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="worker1" target="conn2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="workerConn3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3b82f6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker2" target="conn3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="workerConnN" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3b82f6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker2" target="connN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="benefits" value="少量 Worker&#xa;+ 事件通知&#xa;+ 异步非阻塞&#xa;= 管理大量连接" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="650" width="650" height="140" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

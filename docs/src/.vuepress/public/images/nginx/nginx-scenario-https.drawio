@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Nginx 应用场景：HTTPS / TLS 终止">
+    <mxGraphModel background="#ffffff" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nginx 应用场景：HTTPS / TLS 终止" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1"><mxGeometry x="180" y="25" width="980" height="45" as="geometry" /></mxCell>
+        <mxCell id="case" value="生产案例：企业官网由 Nginx 统一处理证书、TLS 握手、HTTP/2 和安全响应头" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="180" y="80" width="980" height="55" as="geometry" /></mxCell>
+        <mxCell id="user" value="浏览器&#10;https://www.example.com" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#334155;dashed=1;" vertex="1" parent="1"><mxGeometry x="60" y="270" width="180" height="80" as="geometry" /></mxCell>
+        <mxCell id="tls" value="Nginx TLS 终止&#10;证书 + 私钥 + HTTP/2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#581c87;" vertex="1" parent="1"><mxGeometry x="350" y="240" width="250" height="120" as="geometry" /></mxCell>
+        <mxCell id="cert" value="证书管理&#10;ACME / 手动续期" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#78350f;" vertex="1" parent="1"><mxGeometry x="350" y="430" width="250" height="80" as="geometry" /></mxCell>
+        <mxCell id="web" value="内网 Web 服务&#10;HTTP:8080" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="760" y="190" width="220" height="80" as="geometry" /></mxCell>
+        <mxCell id="api" value="内网 API 服务&#10;HTTP:9000" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e3a8a;" vertex="1" parent="1"><mxGeometry x="760" y="340" width="220" height="80" as="geometry" /></mxCell>
+        <mxCell id="hsts" value="安全策略&#10;HSTS CSP gzip" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1"><mxGeometry x="1080" y="260" width="200" height="100" as="geometry" /></mxCell>
+        <mxCell id="e1" value="TLS 握手 + HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="tls"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="证书续期" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cert" target="tls"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="proxy_pass http" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tls" target="web"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="proxy_pass http" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tls" target="api"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="响应头" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=13;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tls" target="hsts"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

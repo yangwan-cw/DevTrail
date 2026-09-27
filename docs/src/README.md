@@ -7,13 +7,17 @@ containerClass: devtrail-home-page
 
 <section class="devtrail-hero">
   <div class="devtrail-hero__content">
-    <h1>路漫漫其修远兮，吾将上下而求索</h1>
+    <h1>
+      <span>路漫漫其修远兮，</span>
+      <span>吾将上下而求索</span>
+    </h1>
     <p class="devtrail-hero__description">
-      愿把一路所学写成星火，把零散的脚印连成路径。山高水长，慢慢走，也慢慢抵达。
+      愿把一路所学写成星火，把零散的脚印连成路径。<br>
+      山高水长，慢慢走，也慢慢抵达。
     </p>
     <div class="devtrail-hero__actions">
       <a class="devtrail-button devtrail-button--primary" href="/roadmap/">
-        <span>循路而行</span>
+        <span>继续前行</span>
         <svg class="devtrail-button__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14"></path>
           <path d="m12 5 7 7-7 7"></path>
@@ -28,6 +32,10 @@ containerClass: devtrail-home-page
         <span>动手实践</span>
       </a>
     </div>
+  </div>
+  <div class="devtrail-hero__visual" aria-hidden="true">
+    <img class="devtrail-hero__image devtrail-hero__image--light" src="/assets/banner/image.png" alt="">
+    <img class="devtrail-hero__image devtrail-hero__image--dark" src="/assets/banner/image-dark.png" alt="">
   </div>
 </section>
 
@@ -49,7 +57,7 @@ containerClass: devtrail-home-page
         <span class="devtrail-card__label">学习路线</span>
       </div>
       <strong>把远方拆成今天能走的一步</strong>
-      <p>整理阶段目标、知识顺序与练习方向，适合用来规划下一段学习。</p>
+      <p>从基础到进阶，把知识排成一条真正走得下去的路。</p>
       <span class="devtrail-card__more">
         查看全部
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -68,8 +76,8 @@ containerClass: devtrail-home-page
         </span>
         <span class="devtrail-card__label">知识库</span>
       </div>
-      <strong>让问题留下答案，也留下来路</strong>
-      <p>沉淀开发中的概念、排错记录和复盘笔记，方便回看与串联。</p>
+      <strong>把知识串成体系，也留下理解的脉络</strong>
+      <p>围绕技术主题持续整理、归纳与关联，让知识从单点理解逐渐形成完整体系。</p>
       <span class="devtrail-card__more">
         查看全部
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -113,7 +121,7 @@ containerClass: devtrail-home-page
         <span class="devtrail-card__label">架构</span>
       </div>
       <strong>看见系统的骨架与边界</strong>
-      <p>梳理模块职责、调用关系和设计取舍，帮助判断系统为何这样组织。</p>
+      <p>理解模块、边界、关系与取舍，建立对复杂系统的整体认识。</p>
       <span class="devtrail-card__more">
         查看全部
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -158,7 +166,7 @@ containerClass: devtrail-home-page
         <span class="devtrail-card__label">运维与基础设施</span>
       </div>
       <strong>让系统在风雨里站稳</strong>
-      <p>记录部署、监控、排障与稳定性建设，让服务长期可靠地运行。</p>
+      <p>记录部署、监控、容器、网络与故障排查，把系统送到真实环境。</p>
       <span class="devtrail-card__more">
         查看全部
         <svg viewBox="0 0 24 24" aria-hidden="true">

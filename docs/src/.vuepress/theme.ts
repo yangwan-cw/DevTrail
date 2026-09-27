@@ -26,6 +26,8 @@ export default hopeTheme({
 
   breadcrumb: false,
   pageInfo: false,
+  lastUpdated: false,
+  contributors: false,
   titleIcon: false,
 
   footer:
