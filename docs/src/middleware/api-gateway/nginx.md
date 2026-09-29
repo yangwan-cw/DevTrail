@@ -5,7 +5,7 @@ icon: route
 
 # Nginx 背景起源
 
-![Nginx](/images/nginx/nginx-logo.svg)
+![Nginx](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-logo.svg)
 
 Nginx 的诞生，与著名的 **C10K 问题（Concurrent 10,000 Connections）** 密切相关。
 C10K 问题由工程师 Dan Kegel 在 1999 年提出，核心问题是：
@@ -27,7 +27,7 @@ Client 3 → Thread / Process 3
 Client N → Thread / Process N
 ```
 
-![传统一连接一线程或进程模型](/images/nginx/traditional-thread-process.drawio.png)
+![传统一连接一线程或进程模型](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-traditional-thread-process.drawio.png)
 
 当连接数量不断增加时，会带来几个明显问题：
 
@@ -38,7 +38,7 @@ Client N → Thread / Process N
 
 因此，当并发连接达到几千甚至上万时，传统模型的性能和资源利用率会明显下降。Nginx 则是在这个背景下诞生的。Nginx 在设计中，采用了事件驱动、异步非阻塞的处理模型，通过少量 Worker 进程配合事件通知机制，同时管理大量网络连接，从而显著降低线程数量、内存占用和上下文切换成本。
 
-![事件驱动、异步非阻塞模型](/images/nginx/event-driven-nonblocking.drawio.png)
+![事件驱动、异步非阻塞模型](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-event-driven-nonblocking.drawio.png)
 
 其中，事件通知机制负责告诉 Worker 哪些连接已经准备好读写；Worker 不需要为每个连接创建独立线程，当某个连接暂时没有数据时，就可以立即处理其他就绪连接。因此，理解 Nginx 的诞生背景后，可以先形成一个基本认识：Nginx 的核心优势，并不只是“性能高”，而是它从设计之初就围绕高并发连接、低资源占用和高效网络处理进行了架构设计。
 
@@ -50,7 +50,7 @@ Client N → Thread / Process N
 
 Nginx 官方下载页通常会把版本分为三类：**Mainline version（主线版）**、**Stable version（稳定版）**、**Legacy versions（历史版）**。
 
-![Nginx 版本类型](/images/nginx/nginx-versions.png)
+![Nginx 版本类型](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-versions.png)
 
 这三个版本可以这样理解：
 
@@ -347,7 +347,7 @@ Nginx 在实际项目中最常见的应用场景，主要集中在 **Web 服务�
 
 生产中常见做法是：用户先访问 CDN，如果缓存未命中，再回源到 Nginx 静态资源集群。Nginx 负责读取服务器本地目录、对象存储挂载目录或构建产物目录，并返回图片、CSS、JavaScript、字体等静态文件。
 
-![Nginx 静态资源服务生产场景](/images/nginx/nginx-scenario-static-resources.drawio.png)
+![Nginx 静态资源服务生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-static-resources.drawio.png)
 
 这个场景适合电商活动页、官网、下载站、前端构建产物发布等业务。核心关注点是缓存策略、文件目录规划、压缩、日志和热点资源承载能力。
 
@@ -355,7 +355,7 @@ Nginx 在实际项目中最常见的应用场景，主要集中在 **Web 服务�
 
 Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比如企业后台系统里，前端项目构建后生成 `index.html`、`assets/` 等静态文件，由 Nginx 提供访问；涉及后端数据的 `/api` 请求，再反向代理到内部 API 服务。
 
-![Nginx Web 服务生产场景](/images/nginx/nginx-scenario-web-service.drawio.png)
+![Nginx Web 服务生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-web-service.drawio.png)
 
 这个场景非常常见：前端页面由 Nginx 返回，后端接口由 Java、Go、Node.js 等应用处理。这样可以把“页面入口”和“业务 API”分开管理。
 
@@ -363,7 +363,7 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 反向代理是 Nginx 最典型的使用方式之一。公网只暴露 Nginx，真实业务服务部署在内网。用户访问域名时，请求先到 Nginx，再由 Nginx 根据域名、路径或规则转发到后端服务。
 
-![Nginx 反向代理生产场景](/images/nginx/nginx-scenario-reverse-proxy.drawio.png)
+![Nginx 反向代理生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-reverse-proxy.drawio.png)
 
 这样做的好处是后端服务不需要直接暴露在公网，业务服务地址也可以隐藏起来。后续做灰度发布、路径转发、统一日志、访问控制也会更方便。
 
@@ -371,7 +371,7 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 当一个服务部署多个实例时，可以让 Nginx 作为七层负载均衡入口。Nginx 通过 `upstream` 把请求分发到多个后端实例，例如订单服务、商品服务、用户服务等。
 
-![Nginx 负载均衡生产场景](/images/nginx/nginx-scenario-load-balancing.drawio.png)
+![Nginx 负载均衡生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-load-balancing.drawio.png)
 
 生产中常见策略包括轮询、权重、`ip_hash` 等。负载均衡的目标不是只把请求“分出去”，还要让后端实例扩容、缩容、故障摘除和流量分配更容易管理。
 
@@ -379,7 +379,7 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 在 HTTPS 场景中，Nginx 常用于 TLS 终止。浏览器和 Nginx 之间使用 HTTPS，Nginx 负责证书、私钥、TLS 握手、HTTP/2、安全响应头等；Nginx 到内网服务之间可以继续使用 HTTP 或 HTTPS。
 
-![Nginx HTTPS 生产场景](/images/nginx/nginx-scenario-https.drawio.png)
+![Nginx HTTPS 生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-https.drawio.png)
 
 这种方式可以把证书管理集中到入口层，减少每个业务服务都处理证书和 TLS 配置的复杂度。生产环境还会配合 HSTS、证书自动续期、强加密套件和安全响应头一起使用。
 
@@ -387,7 +387,7 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 在微服务或多系统环境中，Nginx 也常作为统一入口。移动端、Web 前端、第三方系统都先访问 Nginx，再由 Nginx 根据路径、域名或 Header 转发到不同服务。
 
-![Nginx 网关入口生产场景](/images/nginx/nginx-scenario-api-gateway.drawio.png)
+![Nginx 网关入口生产场景](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-scenario-api-gateway.drawio.png)
 
 这个场景下，Nginx 通常会承担路由、限流、鉴权前置、访问日志、跨域处理、黑白名单等职责。它不一定替代专业 API Gateway，但可以作为很多中小型系统的统一入口层。
 
@@ -396,7 +396,7 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 下面这张图描述的是最小静态页面访问流程：从执行 `nginx` 命令启动 Master，到 Worker 处理浏览器请求，再到读取 `/html/index.html` 并返回响应。
 
-![Nginx 基本运行原理](/images/nginx/nginx-basic-request-flow.drawio.png)
+![Nginx 基本运行原理](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-basic-request-flow.drawio.png)
 
 
 

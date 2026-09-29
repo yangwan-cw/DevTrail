@@ -1,7 +1,14 @@
 import { defineClientConfig } from "vuepress/client";
+import { defineSearchConfig } from "@vuepress/plugin-slimsearch/client";
 import { Teleport, h, onBeforeUnmount, onMounted, ref } from "vue";
 import AiFloatingButton from "./components/AiFloatingButton";
+import { splitSearchQuery } from "./search";
 import TocToolbar from "./components/TocToolbar";
+
+defineSearchConfig({
+  combineWith: "and",
+  querySplitter: splitSearchQuery,
+});
 
 export default defineClientConfig({
   rootComponents: [TocToolbar, AiFloatingButton],

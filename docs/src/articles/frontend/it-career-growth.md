@@ -16,7 +16,7 @@ title: 前端-IT职业规划与技术成长
 
 如果一个技术领域仍在持续发展，就会不断出现新的问题、新的工具、新的岗位和新的机会。反过来，如果一个领域长期停滞甚至萎缩，即使个人能力不错，也可能逐渐遇到机会变少、岗位收缩、薪资增长缓慢的问题。
 
-![技术领域生命力判断](/images/frontend/industry-choice.drawio.png)
+![技术领域生命力判断](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-industry-choice.drawio.png)
 
 判断一个技术领域是否具有生命力，可以从几个角度观察：
 
@@ -35,7 +35,7 @@ title: 前端-IT职业规划与技术成长
 
 程序员早期的成长路线通常比较一致：从不会写，到能写；从依赖别人，到能独立完成需求；从只会实现功能，到能设计模块和解决复杂问题。
 
-![程序员职业发展路线](/images/frontend/career-route.drawio.png)
+![程序员职业发展路线](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-career-route.drawio.png)
 
 通常可以粗略分成：
 
@@ -80,7 +80,7 @@ title: 前端-IT职业规划与技术成长
 
 很多人评价程序员时只看年限，比如“工作三年”“工作五年”。但真正重要的是：这几年里你解决过什么问题，承担过什么复杂度，是否形成了可迁移的能力。
 
-![程序员不同阶段能力](/images/frontend/stage-capability.drawio.png)
+![程序员不同阶段能力](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-stage-capability.drawio.png)
 
 ### 初级程序员
 
@@ -228,7 +228,7 @@ title: 前端-IT职业规划与技术成长
 
 > 工作 5 年，并不一定拥有 5 年技术经验。
 
-![工作年限与真实经验](/images/frontend/experience-growth.drawio.png)
+![工作年限与真实经验](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-experience-growth.drawio.png)
 
 如果每天长期重复：
 
@@ -293,7 +293,7 @@ title: 前端-IT职业规划与技术成长
 
 技术学习不应该只靠刷视频，也不应该只靠搜索引擎。不同学习资料有不同价值，关键是要知道它们分别适合解决什么问题。
 
-![技术学习方式](/images/frontend/learning-methods.drawio.png)
+![技术学习方式](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-learning-methods.drawio.png)
 
 技术学习可以分成四种主要方式：
 
@@ -386,7 +386,7 @@ title: 前端-IT职业规划与技术成长
 
 前端能力可以按照下面这条路线逐步建立。它不是要求一次学完，而是帮助判断自己当前的能力缺口。
 
-![前端推荐技术体系](/images/frontend/frontend-system.drawio.png)
+![前端推荐技术体系](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-frontend-frontend-system.drawio.png)
 
 对于前端来说，最容易被忽略的是浏览器、网络和工程化。很多问题表面上是框架问题，本质上是浏览器渲染、状态管理、模块依赖、构建配置、缓存策略或网络链路问题。所以前端成长不能只围绕页面开发。页面开发是入口，但真正拉开差距的是：
 
