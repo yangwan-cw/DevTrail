@@ -1,6 +1,7 @@
 import { hopeTheme } from "vuepress-theme-hope";
 
 import navbar from "./navbar.js";
+import { tokenizeSearchText } from "./search.js";
 import sidebar from "./sidebar.js";
 
 export default hopeTheme({
@@ -10,7 +11,7 @@ export default hopeTheme({
     name: "DevTrail",
   },
 
-  logo: "/logo.svg",
+  logo: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/devtrail-logo.svg",
 
   docsDir: "src",
 
@@ -59,6 +60,9 @@ export default hopeTheme({
     },
     slimsearch: {
       indexContent: true,
+      indexOptions: {
+        tokenize: tokenizeSearchText,
+      },
       locales: {
         "/": {
           placeholder: "搜索内容",

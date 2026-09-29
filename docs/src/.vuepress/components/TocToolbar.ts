@@ -72,7 +72,7 @@ const renderQr = (panel: PanelKey) => {
   if (panel === "chat")
     return h("img", {
       class: "devtrail-toc-toolbar-popover__image",
-      src: "/images/chat/wechat-group.jpg",
+      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-chat-wechat-group.jpg",
       alt: "流浪法师交流群二维码",
       loading: "lazy",
     });
@@ -80,7 +80,7 @@ const renderQr = (panel: PanelKey) => {
   if (panel === "download")
     return h("img", {
       class: "devtrail-toc-toolbar-popover__image",
-      src: "/images/download/wechat-official-account.jpg",
+      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-download-wechat-official-account.jpg",
       alt: "Java全栈知识体系公众号二维码",
       loading: "lazy",
     });
@@ -88,7 +88,7 @@ const renderQr = (panel: PanelKey) => {
   if (panel === "support")
     return h("img", {
       class: "devtrail-toc-toolbar-popover__image",
-      src: "/images/support/reward-code.jpg",
+      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-support-reward-code.jpg",
       alt: "炀婉的赞赏码",
       loading: "lazy",
     });

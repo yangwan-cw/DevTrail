@@ -16,22 +16,35 @@
   padding-inline: clamp(1.5rem, 5vw, 5.625rem);
 }
 
+// 关于页恢复主题默认正文宽度，不影响其他页面的桌面宽布局。
+.devtrail-about-page {
+  --content-width: 780px;
+  --wide-content-width: 980px;
+}
+
+@media (min-width: 1920px) {
+  .devtrail-about-page {
+    --content-width: var(--wide-content-width);
+  }
+}
+
 .devtrail-hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 4vw, 3.75rem);
   box-sizing: border-box;
-  width: min(100%, 1260px);
+  width: min(100%, 900px);
   min-height: clamp(500px, 52vh, 560px);
   margin-inline: auto;
   padding: 0.75rem 0 1rem;
   overflow: visible;
-  text-align: left;
+  text-align: center;
 }
 
 .devtrail-hero__content {
-  max-width: 38rem;
+  max-width: 46rem;
+  margin-inline: auto;
 }
 
 .devtrail-hero__eyebrow {
@@ -59,7 +72,7 @@
 
 .devtrail-hero__description {
   max-width: 33rem;
-  margin: 1rem 0 0;
+  margin: 1rem auto 0;
   color: var(--vp-c-text-mute);
   font-size: 1.08rem;
   line-height: 1.75;
@@ -68,6 +81,7 @@
 .devtrail-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.9rem;
   margin-top: 1.5rem;
 }
@@ -382,7 +396,7 @@
     gap: 1.75rem;
     min-height: auto;
     padding: 2.5rem 0 2.25rem;
-    text-align: left;
+    text-align: center;
   }
 
   .devtrail-hero__content {

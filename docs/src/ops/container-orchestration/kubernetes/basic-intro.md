@@ -4,7 +4,7 @@ title: K8s-基础与前言
 
 # K8s 基础指南
 
-![image-20260801162450152](/images/kubernetes/image-20260801162450152.png)
+![image-20260801162450152](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-kubernetes-image-20260801162450152.png)
 
 ## 前言
 

@@ -3,11 +3,12 @@ title: 关于
 index: false
 icon: info
 toc: false
+containerClass: devtrail-about-page
 ---
 
 <div align="center">
 
-  <img src="/logo.svg" alt="Logo" width="120" height="120" />
+  <img src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/devtrail-logo.svg" alt="Logo" width="120" height="120" />
 
   # 你好，我是 Yangwan
 

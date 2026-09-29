@@ -8,7 +8,7 @@ containerClass: devtrail-home-page
 <section class="devtrail-hero">
   <div class="devtrail-hero__content">
     <h1>
-      <span>路漫漫其修远兮，</span>
+      <span>路漫漫其修远兮</span>
       <span>吾将上下而求索</span>
     </h1>
     <p class="devtrail-hero__description">
@@ -33,10 +33,12 @@ containerClass: devtrail-home-page
       </a>
     </div>
   </div>
+  <!--
   <div class="devtrail-hero__visual" aria-hidden="true">
-    <img class="devtrail-hero__image devtrail-hero__image--light" src="/assets/banner/image.png" alt="">
-    <img class="devtrail-hero__image devtrail-hero__image--dark" src="/assets/banner/image-dark.png" alt="">
+    <img class="devtrail-hero__image devtrail-hero__image--light" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/assets-banner-image.png" alt="">
+    <img class="devtrail-hero__image devtrail-hero__image--dark" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/assets-banner-image-dark.png" alt="">
   </div>
+  -->
 </section>
 
 <section class="devtrail-section">
