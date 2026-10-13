@@ -968,7 +968,6 @@ export default sidebar({
             collapsible: true,
             expanded: true,
             children: [
-                "system-basics/linux",
                 "system-basics/linux-docker-log-disk-cleanup",
                 "system-basics/linux-time-sync",
             ],
@@ -986,7 +985,6 @@ export default sidebar({
             collapsible: true,
             expanded: true,
             children: [
-                "container-orchestration/docker",
             ],
         },
         {

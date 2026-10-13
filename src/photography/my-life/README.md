@@ -5,16 +5,12 @@ toc: false
 sidebar: false
 prev: false
 next: false
+containerClass: devtrail-photo-page
+photoSwipe: ".photo-album__preview > img"
 ---
 
-# 我的生活记录
+<script setup>
+import PhotoAlbum from '../../.vuepress/components/PhotoAlbum.vue'
+</script>
 
-用照片留住那些普通，却不想忘记的日子。
-
-这里记录路上的风景、城市的街角、和朋友相聚的时刻，也记录大福和日常生活里的小小快乐。
-
-不一定要去很远的地方，也不一定要拍得多好。看到喜欢的光，遇到有趣的事，就按下快门，再写几句当时的感受。
-
-## 相册
-
-第一组照片，等下次带着相机出门回来再放上来。
+<PhotoAlbum />
