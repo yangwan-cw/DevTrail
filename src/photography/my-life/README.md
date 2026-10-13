@@ -6,6 +6,7 @@ sidebar: false
 prev: false
 next: false
 containerClass: devtrail-photo-page
+photoSwipe: ".photo-album__preview > img"
 ---
 
 <script setup>

@@ -54,6 +54,12 @@ export default hopeTheme({
   },
 
   plugins: {
+    // 相册及正文图片使用现有 PhotoSwipe 灯箱，预览时不直接跳转原图。
+    photoSwipe: {
+      download: false,
+      fullscreen: true,
+      scrollToClose: false,
+    },
     copyCode: true,
     icon: {
       prefix: "lucide:",

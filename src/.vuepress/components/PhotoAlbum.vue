@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue';
+import xinjiangPhotos from '../data/xinjiang-photos.json';
+import seasidePhotos from '../data/seaside-photos.json';
 
 type Photo = {
   src: string;
   alt: string;
   caption?: string;
+  description?: string;
   date?: string;
   location?: string;
   category: string;
@@ -13,27 +16,17 @@ type Photo = {
 };
 
 
-const photos: Photo[] = [
-  {
-    src: 'https://images.unsplash.com/photo-1586251923081-e43d79e4be74?auto=format&fit=crop&w=1000&q=85',
-    alt: '夕阳下坐在石板路上的猫',
-    caption: '夕阳里的小家伙',
-    category: '日常',
-    author: 'Daniel Radu',
-    sourceUrl: 'https://unsplash.com/photos/cat-walks-on-cobblestone-street-at-sunset-DpzkGcrgZbs'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1418985227304-f32df7d84e39?auto=format&fit=crop&w=1000&q=85',
-    alt: '暮色中的城市与湖泊',
-    caption: '城市慢慢亮起来',
-    category: '城市',
-    author: 'Alberto Restifo',
-    sourceUrl: 'https://unsplash.com/photos/photo-of-city-during-nighttime-HYA9Ak06qR8'
-  },
-];
+// 照片资料独立保存，拍摄日期待补充。
+const photos: Photo[] = [...xinjiangPhotos, ...seasidePhotos];
 const selectedCategory = ref('全部');
 const categories = computed(() => ['全部', ...new Set(photos.map(photo => photo.category))]);
 const visiblePhotos = computed(() => selectedCategory.value === '全部' ? photos : photos.filter(photo => photo.category === selectedCategory.value));
+// 鼠标点击图片由主题 PhotoSwipe 接管；键盘激活按钮时转发到图片。
+function previewPhoto(event: MouseEvent) {
+  const button = event.currentTarget as HTMLButtonElement;
+  const image = button.querySelector('img');
+  if (event.target !== image) image?.click();
+}
 </script>
 
 <template>
@@ -63,27 +56,25 @@ const visiblePhotos = computed(() => selectedCategory.value === '全部' ? photo
           <h2 id="album-title">生活里的片刻</h2></div>
         <span class="photo-album__count">{{ photos.length }} 张照片</span>
       </div>
-      <p class="photo-album__demo-note">以下为 Unsplash 示例照片，用于预览相册布局。</p>
-      <div v-if="categories.length > 2" class="photo-album__filters" aria-label="照片分类">
+      <div v-if="categories.length > 1" class="photo-album__filters" aria-label="照片分类">
         <button v-for="category in categories" :key="category" type="button"
                 :aria-pressed="selectedCategory === category" @click="selectedCategory = category">{{ category }}
         </button>
       </div>
       <div v-if="photos.length" class="photo-album__grid">
         <figure v-for="photo in visiblePhotos" :key="photo.src" class="photo-album__photo">
-          <a :href="photo.src" target="_blank" rel="noopener noreferrer" :aria-label="`查看原图：${photo.alt}`"><img
-              :src="photo.src" :alt="photo.alt" loading="lazy" decoding="async"></a>
-          <figcaption><h3>{{ photo.caption || photo.alt }}</h3>
-            <p v-if="photo.date || photo.location">
+          <button type="button" class="photo-album__preview" :aria-label="`放大查看：${photo.alt}`" @click="previewPhoto"><img
+              :src="photo.src" :alt="photo.alt" loading="lazy" decoding="async"></button>
+          <figcaption>
+            <h3>{{ photo.caption || photo.alt }}</h3>
+            <p v-if="photo.description" class="photo-album__photo-description">{{ photo.description }}</p>
+            <div class="photo-album__meta">
               <time v-if="photo.date" :datetime="photo.date">{{ photo.date }}</time>
-              <span v-if="photo.date && photo.location"> · </span>{{ photo.location }}
-            </p>
-            <span class="photo-album__tag">{{ photo.category }}</span><a v-if="photo.sourceUrl"
-                                                                         class="photo-album__source"
-                                                                         :href="photo.sourceUrl" target="_blank"
-                                                                         rel="noopener noreferrer">{{
-                photo.author || '图片来源'
-              }} · Unsplash ↗</a></figcaption>
+              <span v-if="photo.location">{{ photo.location }}</span>
+              <span v-if="photo.category !== photo.location" class="photo-album__tag">{{ photo.category }}</span>
+            </div>
+            <a v-if="photo.sourceUrl" class="photo-album__source" :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.author || '图片来源' }} ↗</a>
+          </figcaption>
         </figure>
       </div>
       <div v-else class="photo-album__empty">

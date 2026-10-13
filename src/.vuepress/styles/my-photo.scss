@@ -180,10 +180,12 @@
   }
 
   &__photo {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
   }
 
-  &__photo > a {
+  &__preview {
     display: block;
     overflow: hidden;
     border-radius: 12px;
@@ -197,17 +199,21 @@
     transition: transform .2s;
   }
 
-  &__photo a:hover img {
+  &__preview:hover img {
     transform: scale(1.03);
   }
 
   &__photo figcaption {
-    padding: 14px 0 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0 0;
     text-align: left;
   }
 
   &__photo h3 {
-    margin: 0 0 5px;
+    margin: 0;
     font-size: 16px;
     line-height: 1.6;
   }
@@ -349,3 +355,17 @@
   font-size: 11px;
   text-decoration: none;
 }
+
+// 图片按钮保留原照片布局，支持键盘聚焦和点击预览。
+.photo-album__preview { width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+
+// 标题、描述和元信息共用左边线；地点与分类相同时仅显示一次。
+.photo-album__photo .photo-album__photo-description {
+  min-height: 3.6em;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: left;
+}
+.photo-album__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; color: var(--photo-muted); font-size: 12px; line-height: 1.6; }
+.photo-album__meta > .photo-album__tag:first-child { padding-left: 0; background: transparent; }
