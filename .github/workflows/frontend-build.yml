@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "src/**"
+      - "deploy/frontend/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "deploy/frontend/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -67,6 +69,12 @@ jobs:
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || 22 }}
           DEPLOY_TARGET_DIR: ${{ secrets.DEPLOY_TARGET_DIR }}
         run: |
+          for deploy_file in dist.tar.gz deploy/frontend/Dockerfile deploy/frontend/docker-compose.yml deploy/frontend/nginx.conf; do
+            if [ ! -f "$deploy_file" ]; then
+              echo "::error::Missing deployment file: $deploy_file"
+              exit 1
+            fi
+          done
           mkdir -p ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/devtrail_deploy_key
           chmod 600 ~/.ssh/devtrail_deploy_key
@@ -81,7 +89,7 @@ jobs:
               dist.tar.gz \
               deploy/frontend/Dockerfile \
               deploy/frontend/docker-compose.yml \
-              .deploy/frontend/nginx.conf \
+              deploy/frontend/nginx.conf \
               "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_TARGET_DIR/"
 
       - name: Run deploy command
