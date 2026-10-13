@@ -2,6 +2,7 @@
 import {computed, ref} from 'vue';
 import xinjiangPhotos from '../data/xinjiang-photos.json';
 import seasidePhotos from '../data/seaside-photos.json';
+import foodPhotos from '../data/food-photos.json';
 
 type Photo = {
   src: string;
@@ -17,7 +18,7 @@ type Photo = {
 
 
 // 照片资料独立保存，拍摄日期待补充。
-const photos: Photo[] = [...xinjiangPhotos, ...seasidePhotos];
+const photos: Photo[] = [...xinjiangPhotos, ...seasidePhotos, ...foodPhotos];
 const selectedCategory = ref('全部');
 const categories = computed(() => ['全部', ...new Set(photos.map(photo => photo.category))]);
 const visiblePhotos = computed(() => selectedCategory.value === '全部' ? photos : photos.filter(photo => photo.category === selectedCategory.value));
