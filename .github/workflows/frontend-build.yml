@@ -79,9 +79,9 @@ jobs:
               --info=progress2 \
               -e "ssh -i ~/.ssh/devtrail_deploy_key -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
               dist.tar.gz \
-              ../deploy/frontend/Dockerfile \
-              ../deploy/frontend/docker-compose.yml \
-              ../deploy/frontend/nginx.conf \
+              deploy/frontend/Dockerfile \
+              deploy/frontend/docker-compose.yml \
+              .deploy/frontend/nginx.conf \
               "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_TARGET_DIR/"
 
       - name: Run deploy command
