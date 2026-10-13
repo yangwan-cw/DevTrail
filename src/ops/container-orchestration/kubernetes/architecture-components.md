@@ -24,7 +24,7 @@ Borg 的局限性：
 
 Borg 采用主从架构（Master-Slave），主要组件包括：
 
-##### 1. BorgMaster（主节点）
+##### BorgMaster（主节点）
 
 BorgMaster 是集群的大脑，负责：
 
@@ -44,7 +44,7 @@ BorgMaster 组件：
 
 \- Borglet Monitor：监控各个 Borglet 的状态
 
-##### 2. Borglet（工作节点代理）
+##### Borglet（工作节点代理）
 
 Borglet 运行在每个工作节点上，负责：
 
@@ -56,7 +56,7 @@ Borglet 运行在每个工作节点上，负责：
 
 \- 状态上报：向 BorgMaster 报告节点状态
 
-##### 3. 任务（Job）和任务实例（Task）
+##### 任务（Job）和任务实例（Task）
 
 \- Job：一个作业，包含多个任务实例
 
@@ -128,7 +128,7 @@ K8s 是基于 Borg 的经验开发的开源容器编排平台，采用了类似�
 
 K8s 采用控制平面（Control Plane）和工作节点（Worker Node）的架构：
 
-###### 1. 控制平面（Control Plane / Master 节点）
+###### 控制平面（Control Plane / Master 节点）
 
 控制平面是集群的大脑，包含以下核心组件：
 
@@ -162,7 +162,7 @@ cloud-controller-manager（云控制器管理器，可选）
 - 与云服务提供商交互
 - 管理云资源（负载均衡器、存储卷等）
 
-###### 2. 工作节点（Worker Node）
+###### 工作节点（Worker Node）
 
 工作节点是实际运行容器的工作机器：
 
@@ -219,7 +219,7 @@ kube-proxy（网络代理）
 
 ## 核心组件
 
-### 一、命令行工具
+### 命令行工具
 
 Kubctl
 
@@ -242,11 +242,11 @@ Dashboard 除了官方携带以外还有各大社区，开源组织的工具，�
 5. K9s
 6. KubeSphere
 
-### 二、kube-apiserver
+### kube-apiserver
 
 kube-apiserver 是 Kubernetes 的“唯一入口 + 中央枢纽” 所有组件、所有操作，都必须通过它。
 
-### 三、kube-controller-manager & cloude-controller-manager
+### kube-controller-manager & cloude-controller-manager
 
 控制器管理器负责控制运行控制器进程，每一个控制器都是一个进程。其中包含下方控制器。其核心的场景是让集群的“实际状态”不断逼近“期望状态”
 
@@ -257,11 +257,11 @@ kube-apiserver 是 Kubernetes 的“唯一入口 + 中央枢纽” 所有组件�
 
 那么 cloude-controller-manager 是干嘛用的，其实是三方提供的控制器api管理工具
 
-### 四、kube-scheduler
+### kube-scheduler
 
 kube-scheduler 是 Kubernetes 的“调度器”，负责决定：一个 Pod 应该运行在哪个 Node 上。事实上他不做实际上的工作，kube-scheduler 实际上是结合 etcd + 算法讲 pod 分发下去
 
-### 五、Etcd
+### Etcd
 
 #### 官方定义（通俗版）
 
@@ -291,7 +291,7 @@ Kubernetes 中几乎所有“对象”都会存到 etcd：
 
 etcd = Kubernetes 的唯一可信数据源（Single Source of Truth）
 
-### 六、kubelet 在 Kubernetes 里的角色
+### kubelet 在 Kubernetes 里的角色
 
 定位一句话
 
@@ -304,7 +304,7 @@ etcd = Kubernetes 的唯一可信数据源（Single Source of Truth）
   - Volume
   - 网络（通过 CNI）
 
-### 七、kube-proxy 的角色定位
+### kube-proxy 的角色定位
 
 - 运行在 每个 Node 上
 - 直接处理 Node 网络流量
@@ -315,7 +315,7 @@ etcd = Kubernetes 的唯一可信数据源（Single Source of Truth）
 
 > scheduler 决定 Pod 放哪，kube-proxy 决定访问 Pod 的流量怎么走
 
-### 八、Kubernetes Service 的角色
+### Kubernetes Service 的角色
 
 > Service 是 Kubernetes 提供的一种抽象，用来将一组 Pod 暴露成一个稳定的网络访问入口。
 
@@ -325,7 +325,7 @@ etcd = Kubernetes 的唯一可信数据源（Single Source of Truth）
 
 实现技术：iptables
 
-### 九、prod
+### prod
 
 > Pod 是 Kubernetes 的最小部署单位，是一组一个或多个容器的集合，它们共享网络、存储和生命周期。
 

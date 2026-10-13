@@ -15,7 +15,7 @@ icon: container
 | 节点 2 | `rabbitmq2` | `rabbit@rabbitmq2` | `15673` | `5673` |
 | 节点 3 | `rabbitmq3` | `rabbit@rabbitmq3` | `15674` | `5674` |
 
-## 一、准备目录
+## 准备目录
 
 ```bash
 mkdir -p /opt/app/rabbitmq-cluster
@@ -28,7 +28,7 @@ cd /opt/app/rabbitmq-cluster
 mkdir -p data/rabbitmq1 data/rabbitmq2 data/rabbitmq3
 ```
 
-## 二、准备 Erlang Cookie
+## 准备 Erlang Cookie
 
 RabbitMQ 集群中所有节点必须使用相同的 Erlang Cookie。这里用一个固定字符串演示，生产环境请换成更随机、更复杂的值。
 
@@ -37,7 +37,7 @@ echo "RABBITMQ_CLUSTER_COOKIE_DEMO_2026" > .erlang.cookie
 chmod 600 .erlang.cookie
 ```
 
-## 三、编写 docker-compose.yml
+## 编写 docker-compose.yml
 
 创建 `docker-compose.yml`：
 
@@ -102,7 +102,7 @@ networks:
 
 这里使用 `rabbitmq:management` 镜像，是为了默认带上管理后台插件。学习阶段这样最方便。
 
-## 四、启动容器
+## 启动容器
 
 ```bash
 docker compose up -d
@@ -135,7 +135,7 @@ http://服务器IP:15674
 密码：admin123
 ```
 
-## 五、把 rabbitmq2、rabbitmq3 加入 rabbitmq1 集群
+## 把 rabbitmq2、rabbitmq3 加入 rabbitmq1 集群
 
 先进入 `rabbitmq2`：
 
@@ -175,7 +175,7 @@ exit
 
 :::
 
-## 六、验证集群
+## 验证集群
 
 在任意节点执行：
 
@@ -193,7 +193,7 @@ rabbit@rabbitmq3
 
 也可以进入管理后台，在 `Overview` 页面查看集群节点。
 
-## 七、创建 Quorum Queue 策略
+## 创建 Quorum Queue 策略
 
 RabbitMQ 集群本身只表示多个节点组成一个集群。要让队列消息具备高可用副本能力，推荐使用 Quorum Queue。
 
@@ -219,7 +219,7 @@ ha.stock.deduct
 docker exec -it rabbitmq1 rabbitmqctl list_policies
 ```
 
-## 八、测试发送和消费
+## 测试发送和消费
 
 进入管理后台：
 
@@ -241,7 +241,7 @@ ha.order.created
 docker exec -it rabbitmq1 rabbitmqctl list_queues name type state messages
 ```
 
-## 九、故障测试
+## 故障测试
 
 停止一个节点：
 
@@ -269,7 +269,7 @@ docker exec -it rabbitmq1 rabbitmqctl cluster_status
 
 如果使用的是 Quorum Queue，可以进一步观察队列 Leader 和副本状态。
 
-## 十、常用管理命令
+## 常用管理命令
 
 ```bash
 # 查看集群状态
@@ -291,7 +291,7 @@ docker exec -it rabbitmq1 rabbitmqctl list_queues
 docker exec -it rabbitmq1 rabbitmqctl list_connections
 ```
 
-## 十一、清理环境
+## 清理环境
 
 停止并删除容器：
 
@@ -306,7 +306,7 @@ docker compose down
 sudo rm -rf data
 ```
 
-## 十二、注意事项
+## 注意事项
 
 - 单机 Docker Compose 三节点适合学习，不等于真正生产高可用。
 - 生产环境应该把节点分散到不同服务器、不同磁盘、不同故障域。

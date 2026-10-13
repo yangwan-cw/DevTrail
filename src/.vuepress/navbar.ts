@@ -4,7 +4,7 @@ export default navbar([
   {
     text: "知识库",
     icon: "book",
-    link: "/articles/figma/b-end-design/what-is-b-end.html",
+    link: "/articles/frontend/it-career-growth.html",
     activeMatch: "^/articles/",
   },
   {

@@ -93,7 +93,7 @@ Nginx 的安装方式有很多种，常见方式如下：
 
 下面以 Linux 服务器为例，演示从源码编译安装 Nginx。示例版本使用当前 Stable 分支的 `1.30.4`，实际安装时可以到 [Nginx 官方下载页](https://nginx.org/en/download.html) 确认最新版本。
 
-#### 1. 准备编译依赖
+#### 准备编译依赖
 
 源码编译不是直接下载一个二进制文件运行，而是需要本机先具备编译工具链和相关开发库。
 
@@ -118,7 +118,7 @@ sudo dnf install -y gcc gcc-c++ make pcre pcre-devel zlib zlib-devel openssl ope
 - `openssl`：用于支持 HTTPS / TLS
 - `wget`：用于下载源码包
 
-#### 2. 下载并解压 Nginx 源码
+#### 下载并解压 Nginx 源码
 
 ```bash
 cd /usr/local/src
@@ -133,7 +133,7 @@ cd nginx-1.30.4
 sudo mkdir -p /usr/local/src
 ```
 
-#### 3. 配置编译参数
+#### 配置编译参数
 
 进入源码目录后，先执行 `./configure`。这一步不是编译，而是检查系统环境，并生成后续编译需要的 `Makefile`。
 
@@ -166,7 +166,7 @@ sudo ./configure \
 
 如果 `./configure` 报错，通常是缺少依赖。根据错误信息补装对应的 `-dev` 或 `-devel` 包后，再重新执行 `./configure`。
 
-#### 4. 编译并安装
+#### 编译并安装
 
 ```bash
 sudo make
@@ -187,7 +187,7 @@ sudo make install
 
 `-v` 只显示版本号，`-V` 会显示版本号、编译器信息和完整的 `configure arguments`。
 
-#### 5. 启动 Nginx
+#### 启动 Nginx
 
 启动：
 
@@ -209,7 +209,7 @@ curl http://127.0.0.1
 
 正常情况下会看到 Nginx 默认欢迎页面的 HTML 内容。
 
-#### 6. 常用管理命令
+#### 常用管理命令
 
 源码安装后，默认不会自动注册为系统服务，因此可以先直接使用 Nginx 自带命令管理：
 
@@ -229,7 +229,7 @@ sudo /usr/local/nginx/sbin/nginx -s quit
 
 `stop` 是快速停止，`quit` 是优雅退出。生产环境更推荐 `quit`，因为它会尽量等待已有请求处理完成。
 
-#### 7. 配置 systemd 服务
+#### 配置 systemd 服务
 
 为了让 Nginx 可以使用 `systemctl` 管理，可以创建一个 systemd 服务文件：
 
@@ -276,7 +276,7 @@ sudo systemctl reload nginx
 sudo systemctl status nginx
 ```
 
-#### 8. 安装后的目录结构
+#### 安装后的目录结构
 
 按照上面的 `--prefix=/usr/local/nginx` 安装后，常见目录如下：
 

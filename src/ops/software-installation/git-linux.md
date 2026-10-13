@@ -22,7 +22,7 @@ git --version
 
 ## 方式二：源码编译安装（推荐，可控版本）
 
-### 1. 安装编译依赖
+### 安装编译依赖
 
 ```bash
 sudo apt update
@@ -37,7 +37,7 @@ sudo apt install -y \
   tar
 ```
 
-### 2. 下载源码
+### 下载源码
 
 ```bash
 GIT_VERSION=2.44.0
@@ -46,7 +46,7 @@ tar -zxf git-${GIT_VERSION}.tar.gz
 cd git-${GIT_VERSION}
 ```
 
-### 3. 编译安装到指定目录
+### 编译安装到指定目录
 
 ```bash
 sudo mkdir -p /opt/app/git
@@ -55,7 +55,7 @@ make -j$(nproc)
 sudo make install
 ```
 
-### 4. 配置环境变量
+### 配置环境变量
 
 编辑 `~/.bashrc` 或 `/etc/profile`：
 

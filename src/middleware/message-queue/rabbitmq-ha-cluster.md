@@ -15,7 +15,7 @@ icon: network
 
 RabbitMQ 官方建议生产集群使用奇数个节点，常见起点就是 3 节点。需要注意的是：RabbitMQ 集群会复制用户、虚拟主机、交换机、绑定等元数据，但普通队列的消息并不会自动复制到所有节点。生产中的消息高可用，通常要使用 **Quorum Queue**。
 
-## 一、准备 Linux 节点
+## 准备 Linux 节点
 
 三台机器都需要安装 RabbitMQ 和 Erlang。可以参考前面的单机安装文档：
 
@@ -58,7 +58,7 @@ ping mq2
 ping mq3
 ```
 
-## 二、开放集群端口
+## 开放集群端口
 
 RabbitMQ 集群节点之间需要互相通信。至少需要保证下面端口在三台机器之间互通：
 
@@ -81,7 +81,7 @@ sudo firewall-cmd --reload
 
 如果是云服务器，还需要在安全组中放通这些端口。生产环境不要把 `4369` 和 `25672` 暴露到公网，只允许集群内网访问。
 
-## 三、统一 Erlang Cookie
+## 统一 Erlang Cookie
 
 RabbitMQ 节点之间通过 Erlang Cookie 判断彼此是否可信。要组成集群，所有节点的 Cookie 必须完全一致。
 
@@ -124,7 +124,7 @@ sudo chmod 600 /var/lib/rabbitmq/.erlang.cookie
 sudo systemctl restart rabbitmq-server
 ```
 
-## 四、启动三台 RabbitMQ
+## 启动三台 RabbitMQ
 
 三台机器都启动 RabbitMQ：
 
@@ -141,7 +141,7 @@ sudo rabbitmq-plugins enable rabbitmq_management
 sudo systemctl restart rabbitmq-server
 ```
 
-## 五、把 mq2、mq3 加入 mq1 集群
+## 把 mq2、mq3 加入 mq1 集群
 
 在 `mq2` 上执行：
 
@@ -176,7 +176,7 @@ sudo rabbitmqctl start_app
 
 :::
 
-## 六、验证集群状态
+## 验证集群状态
 
 在任意节点执行：
 
@@ -206,7 +206,7 @@ http://192.168.44.103:15672
 
 登录后在 `Overview` 页面可以看到集群节点列表。
 
-## 七、创建管理用户
+## 创建管理用户
 
 如果还没有管理用户，可以在任意节点创建：
 
@@ -222,7 +222,7 @@ sudo rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
 sudo rabbitmqctl delete_user guest
 ```
 
-## 八、配置高可用队列
+## 配置高可用队列
 
 RabbitMQ 集群本身不等于消息高可用。集群只是让多个节点组成一个整体，普通队列默认仍然有自己的主节点。要让队列消息具备副本能力，推荐使用 **Quorum Queue**。
 
@@ -259,7 +259,7 @@ Quorum Queue 的特点是：
 - 更适合生产环境的高可用消息队列
 - 通常建议至少 3 个 RabbitMQ 节点
 
-## 九、客户端连接方式
+## 客户端连接方式
 
 业务应用不要只连接单个 RabbitMQ 节点，否则这个节点故障时，客户端仍然会中断。常见做法有两种：
 
@@ -289,7 +289,7 @@ mq1 / mq2 / mq3
 
 管理后台 `15672` 也可以放在负载均衡后面，但生产中更常见的是只给运维内网访问。
 
-## 十、故障验证
+## 故障验证
 
 可以在 `mq2` 上停止 RabbitMQ：
 
@@ -313,7 +313,7 @@ sudo systemctl start rabbitmq-server
 
 节点恢复后会重新加入集群。
 
-## 十一、常见问题
+## 常见问题
 
 ### 节点无法加入集群
 
@@ -341,7 +341,7 @@ RabbitMQ 节点名由 `rabbit@主机名` 组成，所以主机名必须稳定且
 
 这是正常现象。RabbitMQ 集群会复制元数据，但普通队列的消息不会自动复制到所有节点。生产环境需要使用 Quorum Queue，或者明确理解普通队列在节点故障时的行为。
 
-## 十二、最终结构
+## 最终结构
 
 完成后，一个典型的 RabbitMQ 高可用集群结构如下：
 

@@ -125,7 +125,7 @@ title: K8s-资源对象
 
 ### 资源命名空间型
 
-#### 1. Pod
+#### Pod
 
 - 作用：Kubernetes 最小调度单元，封装一个或多个容器，提供共享网络、存储和生命周期。
 - 使用场景：
@@ -134,7 +134,7 @@ title: K8s-资源对象
 
 底层有一个 pause 容器处理，数据卷共享
 
-#### 2. 副本（Replicas）
+#### 副本（Replicas）
 
 - 作用：指定 Pod 的副本数量，保证高可用和负载均衡。
 - 使用场景：
@@ -143,14 +143,14 @@ title: K8s-资源对象
 
 ### 工作负载型 / 控制器
 
-#### 1. ReplicationController
+#### ReplicationController
 
 - 作用：保证指定数量的 Pod 副本持续运行。
 - 使用场景：
   - 早期的 Pod 副本管理
   - 现在多用 ReplicaSet 取代
 
-#### 2. ReplicaSet (RS)
+#### ReplicaSet (RS)
 
 - 作用：保证指定数量的 Pod 副本运行，通过 Label 和 Selector 选择 Pod。
 - 使用场景：
@@ -210,7 +210,7 @@ title: K8s-资源对象
 
 ### 服务发现
 
-#### 1. Service
+#### Service
 
 - 作用：为 Pod 提供稳定访问入口，支持 ClusterIP、NodePort、LoadBalancer。
 - 使用场景：
@@ -218,7 +218,7 @@ title: K8s-资源对象
   - 前端访问后端服务
   - Pod 动态变化时仍然保持访问稳定
 
-#### 2. Ingress
+#### Ingress
 
 - 作用：HTTP/HTTPS 流量入口，提供域名和路径路由，支持 TLS。
 - 使用场景：
@@ -228,7 +228,7 @@ title: K8s-资源对象
 
 ### 配置存储
 
-#### 1. Volume
+#### Volume
 
 - 作用：为 Pod 提供持久化存储，Pod 内的容器共享数据。
 - 使用场景：
@@ -236,7 +236,7 @@ title: K8s-资源对象
   - 文件共享
   - 日志或缓存存储
 
-#### 2. CSI（Container Storage Interface）
+#### CSI（Container Storage Interface）
 
 - 作用：统一接口挂载外部存储系统。
 - 使用场景：
@@ -253,7 +253,7 @@ title: K8s-资源对象
   - 环境变量注入
   - 动态修改配置无需重建镜像
 
-#### 2. Secret
+#### Secret
 
 - 作用：存储敏感信息，如密码、token、证书。
 - 使用场景：
@@ -270,14 +270,14 @@ title: K8s-资源对象
 
 ### 其他
 
-#### 1. Role
+#### Role
 
 - 作用：定义 Namespace 内的权限规则。
 - 使用场景：
   - 授权开发人员或服务账户管理某个 Namespace 的资源
   - 限制操作范围，例如只允许 CRUD Pod
 
-#### 2. RoleBinding
+#### RoleBinding
 
 - 作用：把 Role 绑定到用户或 ServiceAccount。
 - 使用场景：

@@ -12,7 +12,7 @@ title: AuthX 统一异常处理机制
 
 :::
 
-## 1. 整体异常处理流程
+## 整体异常处理流程
 
 整体流程如下：
 
@@ -44,7 +44,7 @@ GlobalExceptionHandler 统一捕获
 
 Controller 不写大量 `try-catch`。Controller 只负责参数接收和调用业务服务，异常全部交给 `GlobalExceptionHandler`。
 
-## 2. 推荐目录结构
+## 推荐目录结构
 
 推荐保持简单，不做过度抽象：
 
@@ -80,7 +80,7 @@ com.xxx.authx
 
 当前单体项目可以直接这样放。未来拆分微服务时，`common` 包可以抽成公共依赖。
 
-## 3. ApiResult
+## ApiResult
 
 ```java
 package com.xxx.authx.common.api;
@@ -149,7 +149,7 @@ public class ApiResult<T> {
 }
 ```
 
-## 4. ErrorCode
+## ErrorCode
 
 ```java
 package com.xxx.authx.common.error;
@@ -173,7 +173,7 @@ public interface ErrorCode {
 }
 ```
 
-## 5. 各模块 ErrorCode 示例
+## 各模块 ErrorCode 示例
 
 ### CommonErrorCode
 
@@ -370,7 +370,7 @@ public enum SystemErrorCode implements ErrorCode {
 }
 ```
 
-## 6. BusinessException
+## BusinessException
 
 ```java
 package com.xxx.authx.common.exception;
@@ -407,7 +407,7 @@ public class BusinessException extends RuntimeException {
 }
 ```
 
-## 7. GlobalExceptionHandler 完整代码
+## GlobalExceptionHandler 完整代码
 
 ```java
 package com.xxx.authx.common.exception;
@@ -750,7 +750,7 @@ public class GlobalExceptionHandler {
 }
 ```
 
-## 8. 参数校验异常处理
+## 参数校验异常处理
 
 参数校验分两类：
 
@@ -804,7 +804,7 @@ public class ValidationError {
 
 当前中小型项目建议先返回第一个错误，简单、直接、前端处理成本低。
 
-## 9. Sa-Token 异常处理
+## Sa-Token 异常处理
 
 Sa-Token 异常不要全部返回同一个“未登录”。
 
@@ -826,7 +826,7 @@ Sa-Token 异常不要全部返回同一个“未登录”。
 | `NotRoleException` | `ROLE_REQUIRED` | `403` |
 | `DisableServiceException` | `AUTH_USER_DISABLED` | `403` |
 
-## 10. 数据库异常处理
+## 数据库异常处理
 
 需要处理：
 
@@ -856,7 +856,7 @@ constraint xxx
 
 详细异常使用 `log.error(...)` 记录到服务端日志。
 
-## 11. Redis / 外部服务异常处理
+## Redis / 外部服务异常处理
 
 Redis 异常：
 
@@ -904,7 +904,7 @@ Connection refused
 Redis timeout
 ```
 
-## 12. 未知异常兜底
+## 未知异常兜底
 
 必须保留最终兜底：
 
@@ -935,7 +935,7 @@ Redis timeout
 
 不要把 `e.getMessage()` 作为系统异常的前端 message。
 
-## 13. TraceIdFilter
+## TraceIdFilter
 
 ### TraceIdUtils
 
@@ -1024,7 +1024,7 @@ public class TraceIdFilter extends OncePerRequestFilter {
 <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level traceId=%X{traceId} %logger{36} - %msg%n</pattern>
 ```
 
-## 14. Controller 示例
+## Controller 示例
 
 ```java
 package com.xxx.authx.auth.controller;
@@ -1069,7 +1069,7 @@ try {
 }
 ```
 
-## 15. Service 抛异常示例
+## Service 抛异常示例
 
 ```java
 package com.xxx.authx.auth.service;
@@ -1164,7 +1164,7 @@ public class LoginRequest {
 }
 ```
 
-## 16. 最终一次完整请求的异常流转示例
+## 最终一次完整请求的异常流转示例
 
 以登录失败为例：
 
@@ -1219,7 +1219,7 @@ login failed: password invalid, userId=10001, traceId=01K5QJ8E7F3M2X
 
 这样既保证了用户体验统一，也避免泄露内部细节。
 
-## 17. HTTP Status 实现方式选择
+## HTTP Status 实现方式选择
 
 推荐使用：
 
@@ -1236,7 +1236,7 @@ ResponseEntity<ApiResult<Void>>
 
 `@ResponseStatus` 更适合固定异常固定状态码，但 AuthX 需要根据错误码类别、Sa-Token 状态、数据库异常、外部服务异常动态返回状态码，因此选择 `ResponseEntity`。
 
-## 18. 日志要求
+## 日志要求
 
 建议日志级别：
 
@@ -1269,7 +1269,7 @@ ResponseEntity<ApiResult<Void>>
 - 数据库连接密码
 - 内网敏感地址
 
-## 19. 404 配置说明
+## 404 配置说明
 
 如果希望 `NoHandlerFoundException` 进入全局异常处理器，Spring Boot 需要开启对应配置。
 

@@ -6,7 +6,7 @@ title: AuthX 统一错误码规范
 
 这份规范用于 AuthX 项目的统一错误码设计。目标是当前单体项目可以直接使用，未来拆分为多个微服务时也不需要推翻重来。
 
-## 1. 错误码总体设计说明
+## 错误码总体设计说明
 
 AuthX 采用**分段式结构化错误码**：
 
@@ -47,7 +47,7 @@ NNN  = 具体错误编号
 - 不直接暴露敏感内部异常
 - 支持日志和链路排查
 
-## 2. 错误码格式定义
+## 错误码格式定义
 
 错误码固定为 7 位字符串：
 
@@ -133,7 +133,7 @@ SSCCNNN
 }
 ```
 
-## 3. 服务编号表
+## 服务编号表
 
 | 服务编号 | 服务名 | 说明 |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ SSCCNNN
 
 服务编号需要统一管理，不允许重复。当前单体项目也按服务边界分配编号，未来拆分微服务时可以直接复用。
 
-## 4. 错误类别表
+## 错误类别表
 
 | 错误类别 | 名称 | 说明 |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ SSCCNNN
 | `06` | 数据错误 | 数据不存在、数据冲突、数据状态错误 |
 | `07` | 外部服务错误 | 第三方服务、外部接口调用失败 |
 
-## 5. 第一版完整错误码清单
+## 第一版完整错误码清单
 
 ### 通用错误
 
@@ -205,7 +205,7 @@ SSCCNNN
 | --- | --- | --- | --- |
 | `0505001` | 系统错误 | 审计日志写入失败 | 系统繁忙，请稍后重试 |
 
-## 6. HTTP Status 映射关系
+## HTTP Status 映射关系
 
 业务错误码与 HTTP Status 分开，不要所有请求都返回 HTTP 200。
 
@@ -225,7 +225,7 @@ SSCCNNN
 | 系统异常 | `500` | `0105001` |
 | 外部服务异常 | `502` 或 `503` | `xx07xxx` |
 
-## 7. Java 类结构
+## Java 类结构
 
 推荐目录结构：
 
@@ -249,7 +249,7 @@ com.authx.common
 
 当前单体项目可以先放在 `common` 模块或基础包下。未来拆分微服务时，可以抽成 `authx-common-web` 或 `authx-common-core` 依赖包。
 
-## 8. ErrorCode 接口
+## ErrorCode 接口
 
 ```java
 package com.authx.common.error;
@@ -277,7 +277,7 @@ public interface ErrorCode {
 }
 ```
 
-## 9. 各模块枚举示例
+## 各模块枚举示例
 
 ### CommonErrorCode
 
@@ -456,7 +456,7 @@ public enum SystemErrorCode implements ErrorCode {
 }
 ```
 
-## 10. BusinessException
+## BusinessException
 
 ```java
 package com.authx.common.exception;
@@ -513,7 +513,7 @@ throw new BusinessException(
 );
 ```
 
-## 11. ApiResult
+## ApiResult
 
 ```java
 package com.authx.common.response;
@@ -581,7 +581,7 @@ public class ApiResult<T> {
 }
 ```
 
-## 12. GlobalExceptionHandler
+## GlobalExceptionHandler
 
 ### HTTP Status 映射工具
 
@@ -825,7 +825,7 @@ public class GlobalExceptionHandler {
 }
 ```
 
-## 13. 安全要求
+## 安全要求
 
 错误信息必须区分“对外提示”和“内部日志”。
 
@@ -863,7 +863,7 @@ Duplicate entry xxx for key xxx
 
 详细异常只记录到日志中，并通过 `traceId` 串联排查。
 
-## 14. 落地建议
+## 落地建议
 
 当前单体阶段：
 

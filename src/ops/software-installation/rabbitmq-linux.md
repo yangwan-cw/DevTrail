@@ -14,13 +14,13 @@ icon: messages-square
 
 RabbitMQ 依赖 Erlang，需先安装匹配版本。
 
-### 1. 添加 Erlang 仓库
+### 添加 Erlang 仓库
 
 ```bash
 curl -1sLf 'https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-erlang/setup.deb.sh' | sudo -E bash
 ```
 
-### 2. 安装 Erlang
+### 安装 Erlang
 
 ```bash
 sudo apt update
@@ -53,20 +53,20 @@ erl -version
 
 ## 安装 RabbitMQ
 
-### 1. 添加 RabbitMQ 仓库
+### 添加 RabbitMQ 仓库
 
 ```bash
 curl -1sLf 'https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-server/setup.deb.sh' | sudo -E bash
 ```
 
-### 2. 安装
+### 安装
 
 ```bash
 sudo apt update
 sudo apt install -y rabbitmq-server
 ```
 
-### 3. 启动服务
+### 启动服务
 
 ```bash
 sudo systemctl enable rabbitmq-server

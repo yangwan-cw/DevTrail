@@ -6,7 +6,7 @@ title: Ansible
 
 这篇记录如何在 Mac 上安装 Ansible，并通过 SSH 免密登录统一控制多台 Linux 服务器。
 
-## 一、Mac 安装 Ansible
+## Mac 安装 Ansible
 
 如果你使用 Homebrew：
 
@@ -20,9 +20,9 @@ brew install ansible
 ansible --version
 ```
 
-## 二、配置 SSH 免密登录
+## 配置 SSH 免密登录
 
-### 1. Mac 生成密钥
+### Mac 生成密钥
 
 ```bash
 ssh-keygen
@@ -35,7 +35,7 @@ ssh-keygen
 ~/.ssh/id_rsa.pub
 ```
 
-### 2. 复制公钥到服务器
+### 复制公钥到服务器
 
 例如：
 
@@ -53,7 +53,7 @@ ssh ubuntu@10.211.55.10
 
 六台机器都需要执行同样的配置。
 
-## 三、配置 Ansible 主机清单
+## 配置 Ansible 主机清单
 
 创建目录：
 
@@ -83,7 +83,7 @@ worker
 ansible_user=ubuntu
 ```
 
-## 四、测试连接
+## 测试连接
 
 执行：
 
@@ -105,7 +105,7 @@ slave3  | SUCCESS
 
 这说明 Mac 已经可以控制全部机器。
 
-## 五、同时执行命令
+## 同时执行命令
 
 查看系统版本：
 
@@ -131,7 +131,7 @@ ansible all -i inventory.ini \
   -a "containerd --version"
 ```
 
-## 六、批量安装软件
+## 批量安装软件
 
 例如，六台机器同时安装 `curl`：
 
@@ -150,7 +150,7 @@ ansible all -i inventory.ini \
 
 表示使用 `sudo` 提权。
 
-## 七、每台机器配置 sudo 免密
+## 每台机器配置 sudo 免密
 
 登录其中一台机器，例如 `master1`：
 

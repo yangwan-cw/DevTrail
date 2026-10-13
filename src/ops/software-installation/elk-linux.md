@@ -9,15 +9,15 @@ icon: chart-no-axes-combined
 
 ## 目录
 
-- [1. ELK Stack 简介](#1-elk-stack-简介)
-- [2. Docker 部署 ELK](#2-docker-部署-elk)
-- [3. Spring Boot 接入 ELK](#3-spring-boot-接入-elk)
-- [4. 日志查询与分析](#4-日志查询与分析)
-- [5. 常见问题](#5-常见问题)
+- [ELK Stack 简介](#elk-stack-简介)
+- [Docker 部署 ELK](#docker-部署-elk)
+- [Spring Boot 接入 ELK](#spring-boot-接入-elk)
+- [日志查询与分析](#日志查询与分析)
+- [常见问题](#常见问题)
 
 ---
 
-## 1. ELK Stack 简介
+## ELK Stack 简介
 
 ### 什么是 ELK
 
@@ -63,9 +63,9 @@ graph LR
 
 ---
 
-## 2. Docker 部署 ELK
+## Docker 部署 ELK
 
-### 2.1 环境准备
+### 环境准备
 
 **系统要求**：
 - Ubuntu 22.04
@@ -94,7 +94,7 @@ echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-### 2.2 创建项目目录
+### 创建项目目录
 
 ```bash
 mkdir -p ~/elk-stack
@@ -110,7 +110,7 @@ mkdir -p kibana/config
 sudo chmod -R 777 elasticsearch/data
 ```
 
-### 2.3 创建 Docker Compose 配置
+### 创建 Docker Compose 配置
 
 创建 `docker-compose.yml` 文件：
 
@@ -184,7 +184,7 @@ volumes:
  elasticsearch-data:
 ```
 
-### 2.4 配置 Logstash
+### 配置 Logstash
 
 **创建 `logstash/config/logstash.yml`**：
 
@@ -236,7 +236,7 @@ output {
 }
 ```
 
-### 2.5 启动 ELK Stack
+### 启动 ELK Stack
 
 ```bash
 # 启动所有服务
@@ -254,7 +254,7 @@ docker-compose logs -f logstash
 docker-compose logs -f kibana
 ```
 
-### 2.6 验证服务
+### 验证服务
 
 **检查 Elasticsearch**：
 
@@ -287,9 +287,9 @@ echo '{"message":"test log","level":"INFO"}' | nc localhost 5000
 
 ---
 
-## 3. Spring Boot 接入 ELK
+## Spring Boot 接入 ELK
 
-### 3.1 添加依赖
+### 添加依赖
 
 在 `pom.xml` 中添加 Logstash 依赖：
 
@@ -310,7 +310,7 @@ echo '{"message":"test log","level":"INFO"}' | nc localhost 5000
 </dependencies>
 ```
 
-### 3.2 配置 Logback
+### 配置 Logback
 
 创建 `src/main/resources/logback-spring.xml`：
 
@@ -380,7 +380,7 @@ echo '{"message":"test log","level":"INFO"}' | nc localhost 5000
 </configuration>
 ```
 
-### 3.3 application.yml 配置
+### application.yml 配置
 
 ```yaml
 spring:
@@ -395,7 +395,7 @@ logging:
  name: logs/application.log
 ```
 
-### 3.4 使用示例
+### 使用示例
 
 **Controller 示例**：
 
@@ -495,7 +495,7 @@ public class OrderService {
 }
 ```
 
-### 3.5 启动应用
+### 启动应用
 
 ```bash
 # 打包
@@ -520,9 +520,9 @@ docker-compose logs -f logstash
 
 ---
 
-## 4. 日志查询与分析
+## 日志查询与分析
 
-### 4.1 配置 Kibana
+### 配置 Kibana
 
 **访问 Kibana**：
 
@@ -536,7 +536,7 @@ docker-compose logs -f logstash
 4. 选择时间字段：`@timestamp`
 5. 点击 `Create index pattern`
 
-### 4.2 查看日志
+### 查看日志
 
 **进入 Discover 页面**：
 
@@ -563,7 +563,7 @@ app_name: "my-springboot-app"
 @timestamp: [2024-01-01 TO 2024-01-31]
 ```
 
-### 4.3 创建可视化图表
+### 创建可视化图表
 
 **错误统计图**：
 
@@ -581,7 +581,7 @@ app_name: "my-springboot-app"
 2. Slice by：`level.keyword`
 3. 保存
 
-### 4.4 创建 Dashboard
+### 创建 Dashboard
 
 1. 点击左侧菜单 `Dashboard` → `Create dashboard`
 2. 点击 `Add` 添加刚才创建的图表
@@ -590,9 +590,9 @@ app_name: "my-springboot-app"
 
 ---
 
-## 5. 常见问题
+## 常见问题
 
-### 5.1 Elasticsearch 启动失败
+### Elasticsearch 启动失败
 
 **问题**：容器启动后立即退出
 
@@ -605,7 +605,7 @@ sudo sysctl -w vm.max_map_count=262144
 echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
 ```
 
-### 5.2 Logstash 无法连接 Elasticsearch
+### Logstash 无法连接 Elasticsearch
 
 **问题**：Logstash 日志显示连接失败
 
@@ -620,7 +620,7 @@ sleep 30
 docker-compose up -d logstash kibana
 ```
 
-### 5.3 Spring Boot 无法连接 Logstash
+### Spring Boot 无法连接 Logstash
 
 **问题**：应用日志显示连接超时
 
@@ -656,7 +656,7 @@ docker-compose logs -f logstash
 </appender>
 ```
 
-### 5.4 日志在 Kibana 中看不到
+### 日志在 Kibana 中看不到
 
 **检查步骤**：
 
@@ -677,7 +677,7 @@ docker exec logstash cat /usr/share/logstash/pipeline/logstash.conf
 2. 时间范围选择不对
 3. 日志还未到达 Elasticsearch
 
-### 5.5 日志丢失问题
+### 日志丢失问题
 
 **问题**：部分日志没有记录
 
@@ -694,7 +694,7 @@ docker exec logstash cat /usr/share/logstash/pipeline/logstash.conf
 </appender>
 ```
 
-### 5.6 磁盘空间不足
+### 磁盘空间不足
 
 **问题**：Elasticsearch 磁盘占用过大
 
@@ -737,9 +737,9 @@ curl -X DELETE http://localhost:9200/springboot-logs-2024.01.01
 
 ---
 
-## 6. 生产环境优化
+## 生产环境优化
 
-### 6.1 性能优化
+### 性能优化
 
 **Elasticsearch 内存调整**：
 
@@ -775,7 +775,7 @@ output {
 }
 ```
 
-### 6.2 安全配置
+### 安全配置
 
 **启用 Elasticsearch 认证**：
 
@@ -795,7 +795,7 @@ kibana:
  - ELASTICSEARCH_PASSWORD=your_password
 ```
 
-### 6.3 高可用部署
+### 高可用部署
 
 **Elasticsearch 集群**：
 
@@ -828,7 +828,7 @@ services:
 
 ---
 
-## 7. 常用命令汇总
+## 常用命令汇总
 
 ### Docker 相关
 
@@ -875,7 +875,7 @@ curl http://localhost:9200/_cat/nodes?v
 
 ---
 
-## 8. 总结
+## 总结
 
 通过本文档，你应该能够：
 

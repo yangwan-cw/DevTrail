@@ -42,9 +42,9 @@ icon: browser
 
 ---
 
-## 一、浏览器是什么
+## 浏览器是什么
 
-### 1. 浏览器的本质
+### 浏览器的本质
 
 浏览器是一种运行在操作系统上的应用程序。它负责把远程服务器提供的资源，按照 Web 标准解释成可以显示、可以交互的页面。
 
@@ -76,7 +76,7 @@ UI 容器
 
 这个公式不是浏览器源码中的严格模块划分，而是一种帮助我们建立全局认识的模型。
 
-### 2. 为什么浏览器不只是“打开网页的软件”
+### 为什么浏览器不只是“打开网页的软件”
 
 假设服务器返回以下内容：
 
@@ -101,7 +101,7 @@ UI 容器
 
 如果没有渲染引擎，HTML 只是字符串；如果没有 JavaScript 运行环境，脚本只是文本；如果没有 UI 容器，用户没有地址栏、标签页和窗口可以使用。
 
-### 3. 浏览器和普通 HTTP 客户端有什么区别
+### 浏览器和普通 HTTP 客户端有什么区别
 
 普通 HTTP 客户端，例如 `curl`、Postman 或后端服务中的 HTTP Client，核心任务是：
 
@@ -131,7 +131,7 @@ UI 容器
 | 是否自动管理 Cookie | 取决于客户端 | 按站点管理 |
 | 是否受同源策略限制 | 通常不是浏览器同源策略 | 受 SOP、CORS、CSP 等约束 |
 
-### 4. 浏览器和桌面客户端有什么区别
+### 浏览器和桌面客户端有什么区别
 
 桌面客户端通常直接调用操作系统 API，使用自己的窗口、控件和数据访问逻辑。浏览器则提供了一个统一运行平台：
 
@@ -149,9 +149,9 @@ UI 容器
 
 ---
 
-## 二、浏览器如何发展
+## 浏览器如何发展
 
-### 1. 从文档浏览到应用平台
+### 从文档浏览到应用平台
 
 早期 Web 的目标更接近“在网络上传递文档”。浏览器主要负责：
 
@@ -189,7 +189,7 @@ UI 容器
 2. JavaScript 性能、标准兼容性和安全隔离越来越重要。
 3. 浏览器内核开始形成几个主要技术路线。
 
-### 2. IE、Firefox、Chrome 的演进
+### IE、Firefox、Chrome 的演进
 
 IE 曾经长期占据桌面浏览器的主导地位，推动了 Web 的普及，但也留下了大量非标准行为和兼容性问题。这段历史说明：浏览器不仅要实现标准，还要兼容已经存在的网站。
 
@@ -202,7 +202,7 @@ Chrome 的出现带来了几个明显变化：
 - 强调快速发布和自动更新。
 - 通过 Chromium 开源项目推动大量浏览器和 WebView 产品。
 
-### 3. Chromium 是什么
+### Chromium 是什么
 
 Chromium 是一个开源浏览器项目，不等于 Google Chrome。
 
@@ -220,7 +220,7 @@ Google Chrome
 
 很多产品都使用 Chromium 或其中的一部分，例如基于 Chromium 的浏览器、Electron、部分桌面应用和嵌入式 WebView。
 
-### 4. 为什么形成 Chromium、WebKit、Gecko 等路线
+### 为什么形成 Chromium、WebKit、Gecko 等路线
 
 浏览器内核需要同时实现 HTML、CSS、DOM、网络、缓存、存储、安全、字体、图片、视频、图形和操作系统适配。它不是一个普通的 UI 库，而是一整套长期维护的系统工程。
 
@@ -234,9 +234,9 @@ Google Chrome
 
 ---
 
-## 三、浏览器内核与整体架构
+## 浏览器内核与整体架构
 
-### 1. 浏览器内核是什么
+### 浏览器内核是什么
 
 “浏览器内核”不是一个严格的单一术语。开发者通常用它指浏览器中负责理解和呈现 Web 内容的核心部分，包括：
 
@@ -252,7 +252,7 @@ JavaScript 与页面环境的连接
 
 现代浏览器已经是多个进程、多个服务和多个库协作的系统，因此“内核”更像一个方便沟通的概念。
 
-### 2. Blink、WebKit、Gecko 的关系
+### link、WebKit、Gecko 的关系
 
 ```text
 KHTML
@@ -267,7 +267,7 @@ Gecko
 
 Blink 和 WebKit 有历史关系，但现在是独立演进的两个项目。Gecko 则是 Firefox 的主要渲染引擎路线。
 
-### 3. Blink 和 V8 的职责区别
+### Blink 和 V8 的职责区别
 
 | 组件 | 它是什么 | 主要负责 |
 | --- | --- | --- |
@@ -297,7 +297,7 @@ Blink 提供 document 对象和 DOM 操作
 DOM 发生变化，渲染流程重新计算
 ```
 
-### 4. Chrome 的多进程架构
+### Chrome 的多进程架构
 
 ```text
 Chrome
@@ -347,7 +347,7 @@ Chrome
 
 负责与图形系统和 GPU 协作，可能参与图层合成、纹理处理、视频解码和最终画面提交。
 
-### 5. 为什么采用多进程架构
+### 为什么采用多进程架构
 
 ```text
 稳定性：一个页面崩溃，不应该让整个浏览器一起退出
@@ -356,7 +356,7 @@ Chrome
 可维护性：高风险或复杂能力可以拆成独立服务
 ```
 
-### 6. Process 和 Thread 的区别
+### Process 和 Thread 的区别
 
 | 对比 | Process 进程 | Thread 线程 |
 | --- | --- | --- |
@@ -369,7 +369,7 @@ Chrome
 
 ---
 
-## 四、输入 URL 后发生了什么
+## 输入 URL 后发生了什么
 
 下面从用户输入：
 
@@ -379,7 +379,7 @@ https://example.com
 
 开始，把一次页面导航拆开。
 
-### 1. 全流程总览
+### 全流程总览
 
 ```text
 用户输入 URL
@@ -427,7 +427,7 @@ Composite
 
 这条链路不是严格的“一次只做完一步再做下一步”。现代浏览器会并行下载资源、复用连接、增量解析和分阶段绘制，所以真实过程通常是交错进行的。
 
-### 2. URL 解析
+### URL 解析
 
 浏览器首先判断输入内容是什么：完整 URL、缺少协议的域名、搜索关键词，或者带有路径、查询参数和锚点的地址。
 
@@ -441,7 +441,7 @@ https://example.com:443/docs/index.html?lang=zh#browser
 
 `#browser` 这样的 Fragment 通常不会发送给服务器，它主要用于客户端定位页面中的锚点或由 JavaScript 读取。
 
-### 3. DNS 查询
+### DNS 查询
 
 域名是给人看的，网络连接需要 IP 地址。DNS 查询可能经过多层缓存：
 
@@ -464,7 +464,7 @@ https://example.com:443/docs/index.html?lang=zh#browser
 - CDN 会根据网络位置返回更合适的节点。
 - DNS 缓存过期后，访问延迟可能再次出现。
 
-### 4. TCP、QUIC 和连接建立
+### TCP、QUIC 和连接建立
 
 HTTP/1.1 和 HTTP/2 通常建立在 TCP 之上。TCP 通过三次握手建立可靠连接：
 
@@ -486,7 +486,7 @@ HTTP/3
 
 QUIC 的重要特点是减少连接建立等待、支持连接迁移，以及让多个请求流之间相对独立。
 
-### 5. TLS 握手
+### TLS 握手
 
 HTTPS = HTTP over TLS。TLS 主要解决三件事：
 
@@ -508,7 +508,7 @@ HTTPS = HTTP over TLS。TLS 主要解决三件事：
 
 HTTPS 不能修复服务器自身的业务漏洞，也不能防止所有 XSS 或 CSRF。它主要保护浏览器到 TLS 终点之间的数据传输。
 
-### 6. 发送 HTTP 请求
+### 发送 HTTP 请求
 
 ```http
 GET / HTTP/2
@@ -530,7 +530,7 @@ Cookie: session_id=...
 
 浏览器不会允许页面 JavaScript 随意设置所有请求头，例如 `Host`、`Cookie` 和部分连接相关头由浏览器控制。
 
-### 7. 服务端响应
+### 服务端响应
 
 ```http
 HTTP/2 200
@@ -554,7 +554,7 @@ Set-Cookie: session_id=abc; Secure; HttpOnly; SameSite=Lax
 | `401/403` | 未认证/无权限 | 可能跳转登录或显示错误 |
 | `500` | 服务端错误 | 展示错误响应 |
 
-### 8. HTML 下载和子资源发现
+### HTML 下载和子资源发现
 
 HTML 通常是边下载边解析，而不是必须完整下载之后才开始处理。
 
@@ -577,7 +577,7 @@ document.html
 
 浏览器通常还有一个预加载扫描器，在 HTML 解析器之外快速扫描即将到来的标签，提前发现 CSS、JavaScript、图片、字体等资源。
 
-### 9. 浏览器缓存
+### 浏览器缓存
 
 典型判断过程：
 
@@ -622,7 +622,7 @@ Expires: Wed, 30 Sep 2026 10:00:00 GMT
 
 具体命中哪一级由浏览器、资源类型、大小、当前页面状态和缓存策略共同决定。
 
-### 10. Connection Keep-Alive、HTTP/2 和 HTTP/3
+### Connection Keep-Alive、HTTP/2 和 HTTP/3
 
 HTTP/1.1 默认倾向于复用 TCP 连接，后续资源可以继续使用已有连接，减少重复握手成本。
 
@@ -632,9 +632,9 @@ HTTP/2 增加二进制帧、多路复用和头部压缩，多个资源可以在�
 
 ---
 
-## 五、浏览器网络模型
+## 浏览器网络模型
 
-### 1. 浏览器中的请求如何发出去
+### 浏览器中的请求如何发出去
 
 ```text
 页面 JavaScript / HTML 元素
@@ -658,7 +658,7 @@ DNS、连接池、TLS、HTTP、缓存、代理
 | `script` | JavaScript 资源 | 会执行脚本 | 资源加载和执行有特殊规则 |
 | `link` | CSS、预加载、图标等 | 取决于资源类型 | 常用于样式和资源提示 |
 
-### 2. 请求头、Cookie 和 Token 什么时候加入
+### 请求头、Cookie 和 Token 什么时候加入
 
 请求发送前，浏览器会综合目标 URL、资源类型、当前页面 origin、`mode`、`credentials`、Cookie 规则、缓存状态和 Service Worker。
 
@@ -680,7 +680,7 @@ fetch("/api/orders", {
 
 Token 不是浏览器自动理解的认证机制。浏览器只是把允许设置的请求头交给网络层，服务器再解释它。
 
-### 3. Same-Origin Policy
+### Same-Origin Policy
 
 一个源通常由协议、主机和端口组成：
 
@@ -697,7 +697,7 @@ https://app.example.com:443
 
 同源策略主要保护“一个源的页面数据不被另一个源随意读取”。它不是“浏览器不能发跨域请求”，而是限制跨源资源的读取和交互方式。
 
-### 4. CORS 和 Preflight OPTIONS
+### CORS 和 Preflight OPTIONS
 
 服务器通过响应头授权跨源读取：
 
@@ -731,7 +731,7 @@ Access-Control-Request-Headers: authorization,content-type
 
 Postman 能请求成功，不代表浏览器一定能让页面读取响应，因为 Postman 通常不执行浏览器同源策略。
 
-### 5. Cookie、Session 和 Token
+### Cookie、Session 和 Token
 
 ```text
 Cookie：浏览器保存和自动携带数据的机制
@@ -746,7 +746,7 @@ Token：客户端向服务端证明身份的一种凭证
 服务器 Session: abc123 -> user_id=42
 ```
 
-### 6. 浏览器存储
+### 浏览器存储
 
 | 存储 | 生命周期和特点 | 适合场景 |
 | --- | --- | --- |
@@ -758,7 +758,7 @@ Token：客户端向服务端证明身份的一种凭证
 
 不要把 `localStorage` 当成安全存储。页面中的 XSS 一旦能够执行 JavaScript，通常也可能读取它。
 
-### 7. Service Worker
+### Service Worker
 
 Service Worker 可以拦截和处理符合作用域的网络请求：
 
@@ -777,7 +777,7 @@ Service Worker fetch 事件
 
 ![子资源加载与缓存判断](/images/frontend/browser/resource-loading-cache.png)
 
-### 8. 各种缓存不要混为一谈
+### 各种缓存不要混为一谈
 
 ```text
 DNS 缓存
@@ -800,9 +800,9 @@ Cache Storage
 
 ---
 
-## 六、HTML 解析与 DOM
+## HTML 解析与 DOM
 
-### 1. HTML Parser 是什么
+### HTML Parser 是什么
 
 HTML Parser 是浏览器把 HTML 字节流转换成 DOM 结构的解析器。
 
@@ -818,7 +818,7 @@ DOM Tree
 
 HTML 解析不是简单的正则表达式匹配。HTML 标准定义了复杂的解析规则，包括错误恢复、未闭合标签处理、表格结构修复和脚本执行时机。
 
-### 2. Tokenization
+### Tokenization
 
 ```html
 <p class="intro">Hello</p>
@@ -835,7 +835,7 @@ EndTag: p
 
 Tokenization 阶段负责识别文本、开始标签、结束标签、注释、DOCTYPE 和属性。
 
-### 3. DOM Tree 如何生成
+### DOM Tree 如何生成
 
 ```text
 Document
@@ -848,7 +848,7 @@ Document
 
 浏览器还会为省略的 `html`、`head`、`body` 等结构补齐节点。因此你在源代码中没有写出的节点，DOM 中也可能存在。
 
-### 4. DOM、Node、Element、Document
+### DOM、Node、Element、Document
 
 DOM 是浏览器为文档建立的对象模型，把 HTML 表示成由节点组成的树，让 JavaScript 可以读取和修改页面。
 
@@ -879,7 +879,7 @@ console.log(node.nodeType);
 
 `firstChild` 可能是文本节点，而 `firstElementChild` 才保证返回元素节点。
 
-### 5. DOM 操作为什么可能影响性能
+### DOM 操作为什么可能影响性能
 
 DOM 操作本身不一定慢，问题通常在于它可能触发后续的样式计算、布局、绘制和合成。
 
@@ -930,9 +930,9 @@ console.log(box.offsetHeight);
 
 ---
 
-## 七、CSS 与 CSSOM
+## CSS 与 CSSOM
 
-### 1. CSS 如何加载和解析
+### CSS 如何加载和解析
 
 浏览器发现：
 
@@ -954,7 +954,7 @@ CSSOM
 
 CSSOM 是 CSS Object Model，表示浏览器解析后的样式规则结构。
 
-### 2. CSSOM 与 Computed Style
+### CSSOM 与 Computed Style
 
 浏览器需要把 CSS 规则与 DOM 中的元素匹配，最终得到每个元素的计算样式：
 
@@ -971,7 +971,7 @@ padding-top: 16px
 
 CSSOM 不是简单保存原始 CSS 文本，而是包含选择器、属性、值以及继承关系等信息，供浏览器进行样式匹配和计算。
 
-### 3. CSS 为什么可能阻塞渲染
+### CSS 为什么可能阻塞渲染
 
 浏览器需要知道元素最终的样式，才能正确计算布局和绘制。因此外部 CSS 往往会阻塞首次渲染。
 
@@ -983,7 +983,7 @@ CSSOM 不是简单保存原始 CSS 文本，而是包含选择器、属性、值
 
 这就是为什么把大量 CSS 放在关键路径上，可能延迟首屏。
 
-### 4. DOM + CSSOM 如何生成 Render Tree
+### DOM + CSSOM 如何生成 Render Tree
 
 ```text
 DOM Tree
@@ -1020,7 +1020,7 @@ opacity: 0
 
 ---
 
-## 八、浏览器渲染机制
+## 浏览器渲染机制
 
 页面渲染可以简化成下面这条流水线：
 
@@ -1048,11 +1048,11 @@ Composite
 
 ![浏览器渲染流水线与常见触发范围](/images/frontend/browser/rendering-pipeline.png)
 
-### 1. Style Calculation
+### Style Calculation
 
 Style Calculation 是样式计算阶段。浏览器会匹配选择器、处理继承、解析相对单位、计算伪类和伪元素，得到元素的 Computed Style。
 
-### 2. Layout / Reflow
+### Layout / Reflow
 
 Layout，也常被叫作 Reflow，负责回答：
 
@@ -1064,7 +1064,7 @@ Layout，也常被叫作 Reflow，负责回答：
 
 只要一个变化可能影响几何信息，就可能触发布局。`width`、`height`、`margin`、`padding`、`font-size`、`display` 和文本内容变化都可能造成布局变化。
 
-### 3. Paint
+### Paint
 
 Paint 是把已经确定位置和样式的对象记录成绘制指令：
 
@@ -1085,7 +1085,7 @@ Style Calculation -> Paint -> Raster -> Composite
 
 但“通常”不是“永远”。复杂滤镜、阴影、混合模式、层级关系和浏览器实现可能让实际成本不同。
 
-### 4. Layer
+### Layer
 
 浏览器会把部分内容提升到独立图层，让这些内容可以独立绘制或移动，避免每次变化都重新绘制整个页面。
 
@@ -1099,7 +1099,7 @@ Style Calculation -> Paint -> Raster -> Composite
 
 并不是每一个 DOM 元素都对应一个独立图层。图层太多也会增加内存和合成成本。
 
-### 5. Raster
+### Raster
 
 Raster 是把绘制指令转换成位图或纹理的过程。它可能由 CPU、GPU 或二者协作完成，取决于平台、内容和浏览器实现。
 
@@ -1110,7 +1110,7 @@ Raster 生成“像素数据”
 
 大图片、复杂阴影、滤镜和大量文本都可能让 Raster 成为性能瓶颈。
 
-### 6. Composite
+### Composite
 
 Composite 是把不同图层按照层级、位置、透明度和变换组合起来，形成最终画面。
 
@@ -1128,7 +1128,7 @@ Composite
 
 这通常比重新布局、重新绘制更省主线程工作。
 
-### 7. GPU 加速
+### GPU 加速
 
 GPU 擅长并行处理图像、纹理和几何变换。浏览器会把适合的绘制或合成任务交给 GPU，但 GPU 加速不是一个可以通过“加一个属性”无条件获得的开关。
 
@@ -1139,7 +1139,7 @@ transform: translateZ(0)
 
 强行创建大量图层可能导致 GPU 内存增加、图层上传成本增加、合成阶段变慢和移动设备耗电增加。
 
-### 8. Reflow、Repaint、Composite 对比
+### Reflow、Repaint、Composite 对比
 
 | 操作 | 可能触发 | 原因 |
 | --- | --- | --- |
@@ -1153,7 +1153,7 @@ transform: translateZ(0)
 
 这是一种常见路径，不是浏览器永远固定的实现承诺。
 
-### 9. 用代码理解三种更新
+### 用代码理解三种更新
 
 ```js
 // 可能触发 Layout，因为宽度影响几何尺寸
@@ -1170,13 +1170,13 @@ box.style.transform = "translateX(100px)";
 
 ---
 
-## 九、JavaScript 执行机制
+## JavaScript 执行机制
 
-### 1. V8 是什么
+### V8 是什么
 
 V8 是 Chrome 和 Chromium 使用的 JavaScript 引擎，也被 Node.js 等环境采用。它负责解析 JavaScript、构建抽象语法树、生成字节码、执行代码、JIT 优化、管理 JS 堆和垃圾回收。
 
-### 2. JavaScript Engine 和 Rendering Engine
+### JavaScript Engine 和 Rendering Engine
 
 | 对比 | JavaScript Engine | Rendering Engine |
 | --- | --- | --- |
@@ -1187,7 +1187,7 @@ V8 是 Chrome 和 Chromium 使用的 JavaScript 引擎，也被 Node.js 等环�
 
 V8 可以在没有浏览器的环境运行 JavaScript，例如 Node.js；但 `document`、`window`、`fetch` 并不是 V8 自动带来的，它们由宿主环境提供。
 
-### 3. JS 解析、AST 和字节码
+### JS 解析、AST 和字节码
 
 ```js
 const total = price * count;
@@ -1207,7 +1207,7 @@ AST（抽象语法树）
 
 AST 是代码结构的树形表示。编译器、Babel、ESLint 和格式化工具都可能使用类似的语法树。
 
-### 4. JIT
+### JIT
 
 JIT，Just-In-Time Compilation，即时编译。V8 会先让代码较快开始执行，再观察哪些函数和路径执行频繁，把热点代码优化成更高效的机器代码。
 
@@ -1225,7 +1225,7 @@ JIT，Just-In-Time Compilation，即时编译。V8 会先让代码较快开始�
 
 如果后续发现之前的类型假设不成立，V8 可能反优化，回到更通用的执行路径。
 
-### 5. Call Stack、Heap 和 Garbage Collection
+### Call Stack、Heap 和 Garbage Collection
 
 调用栈记录当前正在执行的函数：
 
@@ -1251,7 +1251,7 @@ data = null;
 
 常见导致内存持续增长的原因包括事件监听器没有移除、定时器一直持有对象引用、全局数组不断追加数据、闭包意外保留大对象和无上限缓存。
 
-### 6. JavaScript 为什么是单线程模型
+### JavaScript 为什么是单线程模型
 
 页面主线程采用单线程 JS 执行模型，主要是为了让 DOM 操作更容易保持一致。如果多个线程同时修改同一个 DOM 树，就需要大量锁和同步规则。
 
@@ -1268,9 +1268,9 @@ data = null;
 
 ---
 
-## 十、Event Loop
+## Event Loop
 
-### 1. 几个核心角色
+### 几个核心角色
 
 ```text
 Call Stack
@@ -1309,7 +1309,7 @@ Event Loop
 
 ![Event Loop、宏任务、微任务与渲染](/images/frontend/browser/event-loop.png)
 
-### 2. setTimeout、Promise 和 async/await
+### setTimeout、Promise 和 async/await
 
 ```js
 console.log("1");
@@ -1361,7 +1361,7 @@ B
 
 执行到 `await` 后，函数后半段会在 Promise 微任务中继续。
 
-### 3. requestAnimationFrame
+### requestAnimationFrame
 
 `requestAnimationFrame` 用于请求浏览器在下一次绘制前调用回调：
 
@@ -1390,7 +1390,7 @@ requestAnimationFrame(move);
         屏幕刷新
 ```
 
-### 4. 微任务和 Worker
+### 微任务和 Worker
 
 如果不断生成微任务，浏览器可能一直清空 Microtask Queue，迟迟没有机会处理下一轮用户事件和渲染：
 
@@ -1417,9 +1417,9 @@ worker.onmessage = (event) => {
 
 ---
 
-## 十一、BOM
+## BOM
 
-### 1. BOM 是什么
+### BOM 是什么
 
 BOM，Browser Object Model，是浏览器对象模型。它描述的是“浏览器窗口和环境”，而不是页面文档本身。
 
@@ -1433,7 +1433,7 @@ BOM
     例如窗口、地址、历史、屏幕、网络和存储
 ```
 
-### 2. window
+### window
 
 `window` 表示当前浏览器窗口或页面环境，是许多浏览器 API 的全局入口：
 
@@ -1446,7 +1446,7 @@ window.document;
 
 在浏览器普通脚本中，全局变量和 `window` 可能存在关联，但 ES Module、严格模式和不同执行环境会让细节有所不同。
 
-### 3. location
+### location
 
 `location` 表示当前页面地址：
 
@@ -1460,7 +1460,7 @@ location.hash;
 
 修改 `location.href` 通常会触发导航。修改 `location.hash` 通常只改变片段并触发相应的历史和事件行为，不一定重新请求整个文档。
 
-### 4. history
+### history
 
 `history` 管理浏览历史：
 
@@ -1471,7 +1471,7 @@ history.replaceState({ page: 2 }, "", "/page/2");
 
 单页应用常用 History API 改变地址而不重新加载文档，再通过路由系统更新页面。
 
-### 5. navigator
+### navigator
 
 `navigator` 提供浏览器和设备环境信息：
 
@@ -1484,7 +1484,7 @@ navigator.hardwareConcurrency;
 
 不要过度依赖 User-Agent 判断能力。能力检测通常比浏览器名称检测更可靠。
 
-### 6. screen
+### screen
 
 `screen` 描述设备屏幕的一些信息：
 
@@ -1497,7 +1497,7 @@ screen.availHeight;
 
 它和 `window.innerWidth` 不同。`window.innerWidth` 更接近当前页面视口，`screen` 更接近物理显示区域。
 
-### 7. performance
+### performance
 
 `performance` 提供高精度时间和性能测量能力：
 
@@ -1510,7 +1510,7 @@ performance.measure("work", "start");
 
 浏览器的 Performance 面板和页面中的 Performance API 可以配合使用。
 
-### 8. localStorage 和 sessionStorage
+### localStorage 和 sessionStorage
 
 它们常被归在 BOM 相关能力中，也常被称作 Web Storage：
 
@@ -1523,9 +1523,9 @@ sessionStorage.setItem("draft", "hello");
 
 ---
 
-## 十二、用户交互
+## 用户交互
 
-### 1. 鼠标、键盘和触摸事件
+### 鼠标、键盘和触摸事件
 
 ```text
 鼠标：click、mousedown、mouseup、mousemove、mouseenter
@@ -1534,7 +1534,7 @@ sessionStorage.setItem("draft", "hello");
 表单：input、change、submit、focus、blur
 ```
 
-### 2. Pointer Event
+### Pointer Event
 
 Pointer Event 试图用统一模型描述鼠标、触摸笔和触控笔：
 
@@ -1546,7 +1546,7 @@ button.addEventListener("pointerdown", (event) => {
 
 对于需要同时支持鼠标和触摸的拖拽、绘图、手势组件，Pointer Event 往往比分别监听 Mouse Event 和 Touch Event 更容易维护。
 
-### 3. Capture、Target 和 Bubbling
+### Capture、Target 和 Bubbling
 
 事件传播可以简化为：
 
@@ -1588,7 +1588,7 @@ button.addEventListener("click", () => {
 
 点击按钮时，捕获监听器先执行，目标监听器执行后，事件再向上冒泡。
 
-### 4. preventDefault 和 stopPropagation
+### preventDefault 和 stopPropagation
 
 ```js
 link.addEventListener("click", (event) => {
@@ -1608,7 +1608,7 @@ child.addEventListener("click", (event) => {
 | `stopPropagation()` | 阻止事件继续捕获或冒泡 |
 | `stopImmediatePropagation()` | 连同同一元素上的后续监听器也停止 |
 
-### 5. 事件委托
+### 事件委托
 
 ```js
 list.addEventListener("click", (event) => {
@@ -1622,9 +1622,9 @@ list.addEventListener("click", (event) => {
 
 ---
 
-## 十三、页面生命周期
+## 页面生命周期
 
-### 1. 页面加载的关键事件
+### 页面加载的关键事件
 
 ```text
 开始导航
@@ -1660,7 +1660,7 @@ window.addEventListener("load", () => {
 
 现代应用不应把所有初始化都延迟到 `load`，否则可能让用户等待图片、广告和非关键资源。
 
-### 2. beforeunload、unload、pagehide
+### beforeunload、unload、pagehide
 
 `beforeunload` 可以用于在页面离开前提示用户保存未完成的编辑，但浏览器对提示有严格限制，不能自定义任意弹窗内容。
 
@@ -1674,7 +1674,7 @@ window.addEventListener("pagehide", (event) => {
 });
 ```
 
-### 3. visibilitychange
+### visibilitychange
 
 ```js
 document.addEventListener("visibilitychange", () => {
@@ -1688,7 +1688,7 @@ document.addEventListener("visibilitychange", () => {
 
 它适合暂停动画、视频、轮询和非必要计算。页面切到后台时，定时器可能被节流，不要假设它仍以可见页面的频率执行。
 
-### 4. pageshow 和 pagehide
+### pageshow 和 pagehide
 
 页面首次显示和从 BFCache 恢复时都可能触发 `pageshow`：
 
@@ -1700,7 +1700,7 @@ window.addEventListener("pageshow", (event) => {
 });
 ```
 
-### 5. BFCache
+### BFCache
 
 BFCache，Back/Forward Cache，是浏览器保存整个页面快照的机制。用户后退或前进时，浏览器可能直接恢复之前的页面，而不是重新请求、解析和执行一遍。
 
@@ -1718,17 +1718,17 @@ BFCache，Back/Forward Cache，是浏览器保存整个页面快照的机制。�
 
 ---
 
-## 十四、浏览器安全机制
+## 浏览器安全机制
 
-### 1. Same-Origin Policy
+### Same-Origin Policy
 
 同源策略限制跨源页面读取彼此的数据，是浏览器隔离不同网站的基础。
 
-### 2. CORS
+### CORS
 
 CORS 是服务器通过响应头授权跨源读取。它不是前端 JavaScript 的开关，前端无法仅靠 `mode: "no-cors"` 获得可读的跨域响应。
 
-### 3. CSP
+### CSP
 
 CSP，Content Security Policy，通过响应头限制页面可以加载和执行什么内容：
 
@@ -1740,7 +1740,7 @@ Content-Security-Policy:
 
 CSP 可以降低 XSS 的影响，但配置不当也会阻止合法脚本、内联样式和第三方资源。
 
-### 4. XSS
+### XSS
 
 XSS 是攻击者让恶意脚本在受害者页面上下文中执行。
 
@@ -1752,7 +1752,7 @@ XSS 是攻击者让恶意脚本在受害者页面上下文中执行。
 - 配置 CSP。
 - 重要 Cookie 使用 `HttpOnly`。
 
-### 5. CSRF
+### CSRF
 
 CSRF 利用浏览器会自动携带 Cookie 的特点，诱导用户向目标站点发起非预期请求。
 
@@ -1763,7 +1763,7 @@ CSRF 利用浏览器会自动携带 Cookie 的特点，诱导用户向目标站�
 - 校验 `Origin` 或 `Referer`。
 - 对敏感操作使用合适的身份确认。
 
-### 6. HTTPS 和 Sandbox
+### HTTPS 和 Sandbox
 
 HTTPS 通过 TLS 保护传输安全，并让浏览器可以验证证书和域名。登录、支付、会话和个人数据不应使用明文 HTTP。
 
@@ -1775,7 +1775,7 @@ HTTPS 通过 TLS 保护传输安全，并让浏览器可以验证证书和域名
 
 Sandbox 的具体能力由允许项组合决定，不能简单理解成“打开后完全安全”。
 
-### 7. Cookie 的 SameSite、HttpOnly、Secure
+### Cookie 的 SameSite、HttpOnly、Secure
 
 ```http
 Set-Cookie: session_id=abc;
@@ -1794,9 +1794,9 @@ Set-Cookie: session_id=abc;
 
 ---
 
-## 十五、浏览器性能
+## 浏览器性能
 
-### 1. Critical Rendering Path
+### Critical Rendering Path
 
 关键渲染路径是浏览器从获取资源到把首屏内容显示出来的过程：
 
@@ -1822,7 +1822,7 @@ Composite
 
 性能优化的核心问题是：哪些资源和任务阻塞了用户看到主要内容？
 
-### 2. 常见性能指标
+### 常见性能指标
 
 | 指标 | 含义 | 开发者关心什么 |
 | --- | --- | --- |
@@ -1835,7 +1835,7 @@ Composite
 
 这些指标需要结合真实用户数据和实验室数据解释，不应只盯着单个数字。
 
-### 3. requestAnimationFrame
+### requestAnimationFrame
 
 连续视觉更新应优先使用 `requestAnimationFrame`：
 
@@ -1851,7 +1851,7 @@ requestAnimationFrame(render);
 
 同时要避免在每一帧做大量 DOM 查询、布局读取和复杂计算。
 
-### 4. Lazy Loading、Code Splitting
+### Lazy Loading、Code Splitting
 
 懒加载是“等资源接近需要时再加载”：
 
@@ -1869,7 +1869,7 @@ const AdminPage = () => import("./AdminPage.js");
 
 它可以减少首屏下载和解析成本，但也可能增加后续路由切换请求，应结合缓存和访问概率设计。
 
-### 5. Preload、Prefetch 和 Preconnect
+### Preload、Prefetch 和 Preconnect
 
 ```html
 <!-- 当前页面很快需要的高优先级资源 -->
@@ -1895,7 +1895,7 @@ preconnect
 
 资源提示不是越多越好，关键是告诉浏览器真正重要的依赖关系。
 
-### 6. CDN
+### CDN
 
 CDN 通过分布式节点把静态资源放到更接近用户的位置，降低网络距离和源站压力：
 
@@ -1909,7 +1909,7 @@ CDN 通过分布式节点把静态资源放到更接近用户的位置，降低�
 
 CDN 仍需要正确的缓存头、版本化文件名、压缩和 HTTPS 配置。
 
-### 7. 实际开发中的性能检查顺序
+### 实际开发中的性能检查顺序
 
 ```text
 1. 先看 TTFB 和资源瀑布图
@@ -1924,7 +1924,7 @@ CDN 仍需要正确的缓存头、版本化文件名、压缩和 HTTPS 配置。
 
 ---
 
-## 十六、Chrome DevTools
+## Chrome DevTools
 
 Chrome DevTools 是理解浏览器运行过程的主要工具。每个面板解决的问题不同。
 
@@ -1939,11 +1939,11 @@ Chrome DevTools 是理解浏览器运行过程的主要工具。每个面板解�
 | Application | Cookie、Storage、Cache、Service Worker | 登录状态、离线缓存、PWA 问题 |
 | Lighthouse | 性能、可访问性、最佳实践和 SEO 审计 | 页面整体质量和优化建议 |
 
-### 1. Elements
+### Elements
 
 Elements 面板展示当前 DOM，而不只是服务器返回的原始 HTML。JavaScript 修改后的节点、计算样式和事件监听器都可以在这里观察。
 
-### 2. Console
+### Console
 
 Console 适合快速验证：
 
@@ -1954,15 +1954,15 @@ performance.getEntriesByType("resource");
 
 但不要把 Console 中临时改的样式当成代码已经修改。
 
-### 3. Sources
+### Sources
 
 Sources 可以设置断点、条件断点和事件断点。排查“点击没有反应”时，可以从事件监听器、调用栈和断点开始。
 
-### 4. Network
+### Network
 
 重点看 Request URL、方法、Status Code、Request Headers、Response Headers、Timing、Initiator、Size、缓存命中情况，以及是否发生预检 OPTIONS。
 
-### 5. Performance
+### Performance
 
 录制一次页面操作后，可以看到：
 
@@ -1977,7 +1977,7 @@ Composite Layers
 帧和交互响应
 ```
 
-### 6. Memory、Application、Lighthouse
+### Memory、Application、Lighthouse
 
 Memory 可以通过 Heap Snapshot 查找仍被引用的对象，比较多次快照来定位疑似泄漏。
 
@@ -1987,7 +1987,7 @@ Lighthouse 会从性能、可访问性、最佳实践和 SEO 等方向给出审�
 
 ---
 
-## 十七、把所有知识串起来
+## 把所有知识串起来
 
 现在重新看一次 `https://example.com`：
 

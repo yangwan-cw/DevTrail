@@ -65,6 +65,18 @@ export default sidebar({
     ],
     "/articles/": [
         {
+            text: "前端",
+            prefix: "frontend/",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "it-career-growth",
+                {text: "前端-重新认识", link: "rediscover-frontend"},
+                {text: "前端-我准备怎样重新学习前端", link: "relearn-frontend"},
+                {text: "前端-浏览器知识", link: "browser"},
+            ],
+        },
+        {
             text: "Figma",
             prefix: "figma/",
             collapsible: true,
@@ -80,25 +92,12 @@ export default sidebar({
             ],
         },
         {
-            text: "前端",
-            prefix: "frontend/",
-            collapsible: true,
-            expanded: true,
-            children: [
-                "it-career-growth",
-                {text: "前端-重新认识", link: "rediscover-frontend"},
-                {text: "前端-我准备怎样重新学习前端", link: "relearn-frontend"},
-                {text: "前端-浏览器知识", link: "browser"},
-            ],
-        },
-        {
             text: "微服务实践",
             prefix: "microservices-practice/",
             collapsible: true,
             expanded: true,
             children: [
                 "",
-
                 {text: "Spring Boot 基础", link: "chapter-02-spring-boot-basics"},
                 {text: "微服务的拆分与编写", link: "chapter-03-service-splitting"},
                 {text: "Spring Cloud Alibaba 介绍", link: "chapter-04-spring-cloud-alibaba"},
@@ -972,6 +971,14 @@ export default sidebar({
                 "system-basics/linux",
                 "system-basics/linux-docker-log-disk-cleanup",
                 "system-basics/linux-time-sync",
+            ],
+        },
+        {
+            text: "Windows",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "system-basics/windows-smb-storage-mount",
             ],
         },
         {

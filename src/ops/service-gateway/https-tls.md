@@ -19,7 +19,7 @@ icon: lock
 HTTP 自动跳转 HTTPS
 ```
 
-## 一、先理解 HTTPS、SSL 和 TLS
+## 先理解 HTTPS、SSL 和 TLS
 
 ### HTTPS 是什么
 
@@ -59,9 +59,9 @@ TLS 负责在客户端和服务器之间建立受保护的通信连接。现在�
 
 > 实际部署时最常见的组合是：`fullchain.pem` + `privkey.pem`。不同证书平台生成的文件名可能不同，关键是确认哪个是完整证书链，哪个是私钥。
 
-## 二、为什么网站需要 HTTPS
+## 为什么网站需要 HTTPS
 
-### 1. 防止传输内容被窃听
+### 防止传输内容被窃听
 
 没有 HTTPS 时，用户和网站之间传输的是明文 HTTP。处在同一网络中的攻击者、恶意 Wi-Fi、被入侵的网关，都可能看到请求内容。
 
@@ -82,27 +82,27 @@ flowchart LR
     B -.-> E["即使被监听，也难以直接读取明文"]
 ```
 
-### 2. 防止内容被篡改
+### 防止内容被篡改
 
 如果网站使用 HTTP，攻击者可能修改响应内容，例如插入恶意 JavaScript、跳转页面或替换下载文件。TLS 会对通信内容进行完整性校验，篡改后的数据不能正常通过验证。
 
-### 3. 验证网站身份
+### 验证网站身份
 
 HTTPS 不只是“加密”，还会让浏览器校验证书中的域名。例如访问 `https://inspirex.top` 时，证书应该包含 `inspirex.top` 或匹配它的通配符域名。
 
 如果证书签发给其他域名、已经过期、签发机构不受信任，浏览器就会显示证书警告。
 
-### 4. 保护登录态和 Cookie
+### 保护登录态和 Cookie
 
 登录密码、Session Cookie、JWT、支付信息和后台操作都不应该通过明文 HTTP 传输。HTTPS 还可以配合 Cookie 的 `Secure`、`HttpOnly`、`SameSite` 属性，降低会话被窃取和跨站攻击的风险。
 
-### 5. 满足浏览器和现代 Web 能力要求
+### 满足浏览器和现代 Web 能力要求
 
 现代浏览器会逐渐把 HTTP 网站标记为“不安全”。部分浏览器 API、Service Worker、HTTP/2、HTTP/3、地理位置和推送能力，也通常要求安全上下文（HTTPS）。
 
 > HTTPS 不是万能的：它不能修复 SQL 注入、弱密码、越权、XSS 或服务器漏洞。它主要保护“浏览器到 HTTPS 终点”这一段链路。
 
-## 三、HTTPS 的完整访问链路
+## HTTPS 的完整访问链路
 
 ```mermaid
 flowchart LR
@@ -130,9 +130,9 @@ Docker 容器中的应用
 
 这里的 `http://127.0.0.1:8088` 是服务器内部回环地址，外部用户无法直接访问。Nginx 负责把公网 HTTPS 请求代理给内部应用。
 
-## 四、上线 HTTPS 前要准备什么
+## 上线 HTTPS 前要准备什么
 
-### 1. 域名解析到服务器
+### 域名解析到服务器
 
 在 DNS 服务商处添加记录：
 
@@ -149,7 +149,7 @@ dig +short inspirex.top
 dig +short www.inspirex.top
 ```
 
-### 2. 放行 80 和 443 端口
+### 放行 80 和 443 端口
 
 证书申请通常需要通过 80 端口完成 HTTP-01 验证；网站正式访问需要 443 端口。
 
@@ -167,7 +167,7 @@ sudo ufw status
 
 云服务器还要在安全组中放行 TCP `80` 和 `443`。只在服务器防火墙放行，而忘记云平台安全组，是常见问题。
 
-### 3. 确认后端服务可用
+### 确认后端服务可用
 
 在配置 HTTPS 前，先确认应用本身能访问：
 
@@ -177,7 +177,7 @@ curl -I http://127.0.0.1:8088
 
 如果这里已经失败，应先解决 Docker 容器、端口映射、应用监听地址或应用自身的问题。
 
-## 五、方案一：宝塔面板配置 HTTPS
+## 方案一：宝塔面板配置 HTTPS
 
 如果服务器已经安装宝塔并由宝塔管理 Nginx，推荐继续使用宝塔现有的 Nginx，不要再额外安装第二套 Nginx。
 
@@ -225,11 +225,11 @@ ssl_certificate_key /www/server/panel/vhost/cert/inspirex.top/privkey.pem;
 - 不要同时让宝塔 Nginx 和手工安装的 Nginx 争抢 80 / 443；
 - 修改配置后仍然要检查站点是否能正常反向代理到后端。
 
-## 六、方案二：Nginx + Let's Encrypt + Certbot
+## 方案二：Nginx + Let's Encrypt + Certbot
 
 如果使用系统 Nginx，可以通过 Certbot 自动申请和配置证书。
 
-### 1. 安装 Certbot
+### 安装 Certbot
 
 Ubuntu / Debian：
 
@@ -238,7 +238,7 @@ sudo apt update
 sudo apt install certbot python3-certbot-nginx
 ```
 
-### 2. 申请并配置证书
+### 申请并配置证书
 
 单域名：
 
@@ -268,7 +268,7 @@ Certbot 通常会完成：
 配置自动续期
 ```
 
-### 3. 测试自动续期
+### 测试自动续期
 
 ```bash
 sudo certbot renew --dry-run
@@ -280,7 +280,7 @@ sudo certbot renew --dry-run
 systemctl list-timers | grep -i certbot
 ```
 
-### 4. 不让 Certbot 自动改配置
+### 不让 Certbot 自动改配置
 
 如果你希望自己维护 Nginx 配置，也可以只申请证书：
 
@@ -297,7 +297,7 @@ sudo certbot certonly --nginx \
 /etc/letsencrypt/live/inspirex.top/privkey.pem
 ```
 
-## 七、Nginx 最典型配置
+## Nginx 最典型配置
 
 下面是“80 跳转到 443，443 反向代理到 Docker 应用”的完整示例：
 
@@ -358,7 +358,7 @@ proxy_set_header X-Forwarded-Proto $scheme;
 
 后端框架还需要开启对应的“信任代理”配置，否则它可能不采信这个请求头。
 
-## 八、Nginx 配置生效流程
+## Nginx 配置生效流程
 
 修改配置后不要直接重启，先测试语法：
 
@@ -393,9 +393,9 @@ sudo journalctl -u nginx -n 100 --no-pager
 sudo tail -n 100 /var/log/nginx/error.log
 ```
 
-## 九、如何验证 HTTPS 已经生效
+## 如何验证 HTTPS 已经生效
 
-### 1. 浏览器检查
+### 浏览器检查
 
 访问：
 
@@ -411,7 +411,7 @@ https://inspirex.top
 - 页面是否存在 Mixed Content（混合内容）；
 - 登录、Cookie、回调地址是否正常。
 
-### 2. 检查 HTTP 是否跳转
+### 检查 HTTP 是否跳转
 
 ```bash
 curl -I http://inspirex.top
@@ -424,13 +424,13 @@ HTTP/1.1 301 Moved Permanently
 Location: https://inspirex.top/
 ```
 
-### 3. 检查 HTTPS 响应
+### 检查 HTTPS 响应
 
 ```bash
 curl -I https://inspirex.top
 ```
 
-### 4. 检查证书内容
+### 检查证书内容
 
 ```bash
 openssl s_client \
@@ -448,7 +448,7 @@ echo | openssl s_client \
   | openssl x509 -noout -dates -subject -issuer -ext subjectAltName
 ```
 
-## 十、常见问题排查
+## 常见问题排查
 
 ### 浏览器仍然显示“不安全”
 
@@ -551,7 +551,7 @@ https://inspirex.top/static/app.js
 
 同时检查前端环境变量、数据库中保存的绝对地址、Markdown 内容和第三方资源地址。
 
-## 十一、HTTPS 安全加固
+## HTTPS 安全加固
 
 基础 HTTPS 能用之后，可以逐步增加以下配置：
 
@@ -591,7 +591,7 @@ server {
 
 不要一开始就盲目加入 `preload`。HSTS 配置失误后，浏览器可能在一段时间内拒绝使用 HTTP 访问。
 
-## 十二、应该选择哪条路线
+## 应该选择哪条路线
 
 | 场景 | 推荐方案 |
 | --- | --- |
@@ -609,7 +609,7 @@ server {
 
 不建议在同一台服务器上再安装第二套 Nginx，避免 80 / 443 端口冲突、配置入口分散和证书续期混乱。
 
-## 十三、最终检查清单
+## 最终检查清单
 
 - [ ] 域名 A / AAAA 记录已经指向正确服务器
 - [ ] 云安全组放行 TCP 80 和 443
