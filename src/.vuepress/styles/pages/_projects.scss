@@ -1,0 +1,58 @@
+// 项目实战：分类布局、项目卡片及响应式样式。
+@use "../components/work-cards";
+
+// 项目实战首页：按项目版图展示可点击卡片。
+.devtrail-project-page .theme-hope-content > h2 {
+  margin-top: 2.5rem;
+}
+
+.devtrail-projects__category {
+  margin-top: 2rem;
+}
+
+.devtrail-projects__category h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+// 平台与系统使用作品展示卡片。
+@include work-cards.styles(".devtrail-projects");
+
+.devtrail-projects {
+  --devtrail-work-accent: #1765ff;
+  --devtrail-work-muted: var(--vp-c-text-mute);
+  --devtrail-work-border: var(--vp-c-border);
+}
+
+.devtrail-projects * {
+  box-sizing: border-box;
+}
+
+.devtrail-projects .devtrail-projects__eyebrow {
+  margin: 0 0 8px;
+  color: var(--devtrail-work-muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.devtrail-projects .devtrail-work-heading h3 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+.devtrail-projects .devtrail-work-card {
+  background: var(--vp-c-bg);
+}
+
+.devtrail-projects .devtrail-work-card__body h4 {
+  margin: 7px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.devtrail-projects .devtrail-work-card__body > a:focus-visible {
+  outline: 3px solid #85b5ff;
+  outline-offset: 4px;
+}

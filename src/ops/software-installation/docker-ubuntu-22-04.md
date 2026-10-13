@@ -5,7 +5,7 @@ icon: container
 
 # Ubunut 22.04 安装 Docker 24.0.x
 
-大家好，我是烊婉。本文是一份环境安装指南，带你在 **Ubuntu 22.04 LTS** 上安装与配置 **Docker 24.0.x**。
+本文介绍如何在 **Ubuntu 22.04 LTS** 上安装与配置 **Docker 24.0.x**。
 
 ## 前置条件
 

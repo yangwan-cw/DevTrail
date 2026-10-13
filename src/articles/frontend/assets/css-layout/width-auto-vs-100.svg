@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">width auto 与 width 100% 的区别</title>
+  <desc id="desc">同为300像素宽的父容器，width auto 的块元素会把 padding 和 border 纳入可用宽度计算，边框盒贴合父级。content-box 下 width 100% 先取满300像素内容区，再额外增加内边距与边框，导致溢出。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #26332f; }
+    .heading { font-size: 29px; font-weight: 700; }
+    .sub { font-size: 22px; font-weight: 650; }
+    .label { font-size: 18px; }
+    .note { font-size: 18px; fill: #52635b; }
+  </style>
+  <rect width="1200" height="520" rx="24" fill="#fff"/>
+  <text x="60" y="60" class="heading">普通块元素：auto 会适应可用宽度，100% 是明确的百分比尺寸</text>
+  <text x="90" y="120" class="sub">width: auto</text>
+  <text x="650" y="120" class="sub">width: 100% · content-box</text>
+  <rect x="90" y="160" width="450" height="210" rx="12" fill="#e8f2fb" stroke="#4a8bd8" stroke-width="3"/>
+  <text x="315" y="196" text-anchor="middle" class="label">父内容区 300px</text>
+  <rect x="90" y="240" width="450" height="84" rx="8" fill="#e5f3eb" stroke="#287653" stroke-width="3"/>
+  <rect x="123" y="255" width="384" height="54" rx="4" fill="#dcebf8"/>
+  <text x="315" y="289" text-anchor="middle" class="label">内容 256px + padding/border 44px</text>
+  <text x="315" y="410" text-anchor="middle" class="note">边框盒刚好 300px</text>
+  <rect x="650" y="160" width="450" height="210" rx="12" fill="#e8f2fb" stroke="#4a8bd8" stroke-width="3"/>
+  <text x="875" y="196" text-anchor="middle" class="label">父内容区 300px</text>
+  <rect x="650" y="240" width="516" height="84" rx="8" fill="#f8e9e4" fill-opacity=".8" stroke="#d45135" stroke-width="3"/>
+  <rect x="650" y="255" width="450" height="54" rx="4" fill="#dcebf8"/>
+  <text x="875" y="289" text-anchor="middle" class="label">内容区本身已宽 300px</text>
+  <text x="875" y="410" text-anchor="middle" class="note">边框盒 344px，超出 44px</text>
+  <line x1="590" y1="150" x2="590" y2="450" stroke="#d7ded9" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="90" y="475" class="note">auto：在可用空间中一起计算内容、padding 和 border</text>
+  <text x="650" y="475" class="note">100%：先取满父级内容区，再额外加 padding 和 border</text>
+</svg>

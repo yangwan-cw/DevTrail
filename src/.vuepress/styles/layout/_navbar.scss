@@ -1,0 +1,112 @@
+// 顶部导航栏：覆盖 VuePress Hope 默认布局，让品牌和导航链接整体左对齐。
+
+.vp-navbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+// 左侧区域承载 Brand 和 Links，占据剩余空间，避免导航链接居中。
+.vp-navbar-start {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+// 中间区域当前不放内容，只保留最小宽度，防止影响左对齐。
+.vp-navbar-center {
+  flex: 0 0 auto;
+}
+
+// 右侧区域保留搜索、主题切换、GitHub 等工具入口。
+.vp-navbar-end {
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.vp-navbar-end .slimsearch-button,
+.vp-navbar-end .vp-appearance-button,
+.vp-navbar-end .devtrail-github-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  padding: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.vp-navbar-end .slimsearch-button:hover,
+.vp-navbar-end .vp-appearance-button:hover,
+.vp-navbar-end .devtrail-github-link:hover {
+  color: var(--vp-c-accent);
+  background: transparent;
+  text-decoration: none;
+}
+
+.vp-navbar-end .slimsearch-button .search-icon,
+.vp-navbar-end .vp-appearance-button .icon,
+.vp-navbar-end .devtrail-github-link__icon {
+  width: 1.18rem;
+  height: 1.18rem;
+}
+
+// 品牌和导航链接之间增加固定间距，避免贴得太紧。
+.vp-navbar .vp-nav-links {
+  margin-inline-start: 1.5rem !important;
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 0 0.5rem;
+  color: var(--vp-c-text);
+  line-height: 1;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link::before {
+  display: none !important;
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link:hover {
+  color: var(--vp-c-text);
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link.route-link-active {
+  border-color: #eef0f4;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 1px 1px rgb(15 23 42 / 10%);
+}
+
+.vp-navbar .vp-nav-links .vp-nav-item > .auto-link.route-link-active .vp-icon {
+  color: #111827;
+}
+
+.vp-navbar-end .slimsearch-button {
+  margin-inline: 0;
+  gap: 0;
+}
+
+.vp-navbar-end .slimsearch-placeholder {
+  display: none;
+}
+
+.vp-navbar-end .slimsearch-key-hints {
+  display: none;
+}

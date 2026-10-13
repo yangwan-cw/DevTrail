@@ -8,12 +8,6 @@ export default navbar([
     activeMatch: "^/articles/",
   },
   {
-    text: "学习路线",
-    icon: "route",
-    link: "/roadmap/typescript.html",
-    activeMatch: "^/roadmap/",
-  },
-  {
     text: "算法与数据结构",
     icon: "binary",
     link: "/algorithms/",
@@ -21,7 +15,7 @@ export default navbar([
   {
     text: "项目实战",
     icon: "rocket",
-    link: "/projects/platform-system/flowx.html",
+    link: "/projects/",
     activeMatch: "^/projects/",
   },
   {

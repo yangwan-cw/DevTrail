@@ -16,7 +16,7 @@ containerClass: devtrail-home-page
       山高水长，慢慢走，也慢慢抵达。
     </p>
     <div class="devtrail-hero__actions">
-      <a class="devtrail-button devtrail-button--primary" href="/roadmap/">
+      <a class="devtrail-button devtrail-button--primary" href="/articles/">
         <span>继续前行</span>
         <svg class="devtrail-button__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14"></path>
@@ -33,41 +33,14 @@ containerClass: devtrail-home-page
       </a>
     </div>
   </div>
-  <!--
-  <div class="devtrail-hero__visual" aria-hidden="true">
-    <img class="devtrail-hero__image devtrail-hero__image--light" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/assets-banner-image.png" alt="">
-    <img class="devtrail-hero__image devtrail-hero__image--dark" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/assets-banner-image-dark.png" alt="">
-  </div>
-  -->
 </section>
 
 <section class="devtrail-section">
   <div class="devtrail-section__header">
     <h2>择一程而往</h2>
-    <p>从路线、文章或项目出发，沿着当下最需要的方向前进。</p>
+    <p>从文章或项目出发，沿着当下最需要的方向前进。</p>
   </div>
   <div class="devtrail-grid">
-    <a class="devtrail-card devtrail-card--roadmap" href="/roadmap/">
-      <div class="devtrail-card__top">
-        <span class="devtrail-card__logo">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"></path>
-            <path d="M9 3v15"></path>
-            <path d="M15 6v15"></path>
-          </svg>
-        </span>
-        <span class="devtrail-card__label">学习路线</span>
-      </div>
-      <strong>把远方拆成今天能走的一步</strong>
-      <p>从基础到进阶，把知识排成一条真正走得下去的路。</p>
-      <span class="devtrail-card__more">
-        查看全部
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12h14"></path>
-          <path d="m12 5 7 7-7 7"></path>
-        </svg>
-      </span>
-    </a>
     <a class="devtrail-card devtrail-card--articles" href="/articles/">
       <div class="devtrail-card__top">
         <span class="devtrail-card__logo">

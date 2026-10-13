@@ -1,22 +1,17 @@
-// 全局样式入口。页面样式按栏目管理，组件样式按功能管理。
+// VuePress 自动加载此入口；顺序保持主题覆盖关系。
+@use "./layout/navbar";
+@use "./components/github-link";
+@use "./components/responsive-navbar";
+@use "./base/content";
 
-// 全站布局与正文。
-@use "./nav";
-@use "./content";
+@use "./pages/home";
+@use "./pages/about";
+@use "./pages/projects";
+@use "./components/photo-album";
 
-// 页面专属样式。
-@use "./home";
-@use "./about";
-@use "./project";
-@use "./life";
-
-// 阅读布局与交互组件。
-@use "./sidebar";
-@use "./toc";
-@use "./layout-full";
-@use "./toc-toolbar";
-@use "./ai-floating";
-@use "./footer";
-
-// 我的相册
-@use "./my-photo";
+@use "./layout/sidebar";
+@use "./layout/toc";
+@use "./layout/document";
+@use "./components/toc-toolbar";
+@use "./components/ai-assistant";
+@use "./layout/footer";

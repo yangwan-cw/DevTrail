@@ -18,7 +18,7 @@ export default hopeTheme({
   navbar,
 
   navbarLayout: {
-    start: ["Brand", "Links"],
+    start: ["Brand", "ResponsiveNavbarLinks"],
     center: [],
     end: ["Search", "Outlook", "GithubLink"],
   },
@@ -39,6 +39,7 @@ export default hopeTheme({
     editLink: "编辑此页",
   },
 
+
   markdown: {
     align: true,
     attrs: true,
@@ -51,6 +52,7 @@ export default hopeTheme({
     mermaid: true,
     tabs: true,
     tasklist: true,
+    sandpack: true,
   },
 
   plugins: {
@@ -76,4 +78,4 @@ export default hopeTheme({
       },
     },
   },
-});
+}, { custom: true });

@@ -7,7 +7,7 @@ export default defineUserConfig({
 
   lang: "zh-CN",
   title: "DevTrail",
-  description: "开发者学习路线与项目实战内容站",
+  description: "开发者知识库与项目实战内容站",
 
   theme,
 });

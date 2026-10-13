@@ -6,31 +6,31 @@ toc: false
 containerClass: devtrail-about-page
 ---
 
-<div class="about-portfolio">
-<header class="about-header">
-<img alt="戴眼镜的卡通头像" class="about-avatar" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/avatar.png">
-<p class="about-eyebrow">IT · BUILD · SHARE</p>
+<div class="devtrail-about">
+<header class="devtrail-about__header">
+<img alt="戴眼镜的卡通头像" class="devtrail-about__avatar" src="https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/avatar.png">
+<p class="devtrail-about__eyebrow">IT · BUILD · SHARE</p>
 <h1>欢迎来到超人的个人主页</h1>
-<p class="about-intro">把热爱写进代码，把想法变成现实。<br>一名还在成长路上的 Java 后端开发工程师。</p>
-<div class="about-facts">
+<p class="devtrail-about__intro">把热爱写进代码，把想法变成现实。<br>一名还在成长路上的 Java 后端开发工程师。</p>
+<div class="devtrail-about__facts">
 <div><b>深圳</b><small>所在城市</small></div>
 <div><b>后端开发</b><small>职业方向</small></div>
 <div><b>2+ 年</b><small>开发经验</small></div>
 <div><b>持续学习</b><small>C · Java · 底层技术</small></div>
 </div>
-<div class="about-links">
-<a href="https://github.com/yangwan-cw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-<a href="https://laoyujianli.com/share/W8Xfza" target="_blank" rel="noopener noreferrer">我的简历 ↗</a>
-<a href="https://juejin.cn/user/2999123453422813" target="_blank" rel="noopener noreferrer">掘金 ↗</a>
+<div class="devtrail-about__links">
+<a href="https://github.com/yangwan-cw" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://laoyujianli.com/share/W8Xfza" target="_blank" rel="noopener noreferrer">我的简历</a>
+<a href="https://juejin.cn/user/2999123453422813" target="_blank" rel="noopener noreferrer">掘金</a>
 </div>
 </header>
-<div class="about-body">
-<section class="about-section about-code">
+<div class="devtrail-about__body">
+<section class="devtrail-about__section devtrail-about__code">
 <div>
-<p class="about-eyebrow">CODE · CREATE · GROW</p>
+<p class="devtrail-about__eyebrow">CODE · CREATE · GROW</p>
 <h2>代码改变世界，创新驱动未来</h2>
-<p class="about-muted">Code Changes the World, Innovation Drives the Future</p>
-<div class="about-badges">
+<p class="devtrail-about__muted">Code Changes the World, Innovation Drives the Future</p>
+<div class="devtrail-about__badges">
 <img src="https://img.shields.io/github/followers/yangwan-cw?style=flat-square&amp;label=Followers&amp;color=1765ff" alt="GitHub followers">
 <img src="https://img.shields.io/github/stars/yangwan-cw?style=flat-square&amp;label=Stars&amp;color=1765ff" alt="GitHub stars">
 <img src="https://img.shields.io/badge/dynamic/json?url=https://api.github.com/users/yangwan-cw&amp;query=$.public_repos&amp;style=flat-square&amp;label=Repositories&amp;color=1765ff&amp;logo=github" alt="GitHub repositories">
@@ -47,36 +47,36 @@ int main() {
 ```
 
 </section>
-<section class="about-section about-works">
-<div class="about-works-heading">
-<div><p class="about-eyebrow">SELECTED WORKS</p><h2>作品展示</h2></div>
+<section class="devtrail-about__section devtrail-about__works">
+<div class="devtrail-work-heading">
+<div><p class="devtrail-about__eyebrow">SELECTED WORKS</p><h2>作品展示</h2></div>
 <a href="/projects/">全部项目 →</a>
 </div>
-<div class="about-work-grid">
-<article class="about-work-card">
-<div class="about-work-cover about-work-cover--flow" aria-hidden="true"><span class="about-work-caption">WORKFLOW ENGINE</span><div class="about-work-flow"><span>触发</span><i>→</i><span>执行</span><i>→</i><span>完成</span></div><b>FlowX</b></div>
-<div class="about-work-body"><h3>FlowX · 流程编排引擎</h3><p>通过可视化节点编排，将系统能力组合成业务流程。</p><div class="about-work-tags"><span>流程引擎</span><span>可视化编排</span><span>业务系统</span></div><a href="/projects/platform-system/flowx.html">查看项目 <span aria-hidden="true">→</span></a></div>
+<div class="devtrail-work-grid">
+<article class="devtrail-work-card">
+<div class="devtrail-work-card__cover devtrail-about__work-cover--flow" aria-hidden="true"><span class="devtrail-work-card__caption">WORKFLOW ENGINE</span><div class="devtrail-work-card__flow"><span>触发</span><i>→</i><span>执行</span><i>→</i><span>完成</span></div><b>FlowX</b></div>
+<div class="devtrail-work-card__body"><h3>FlowX · 流程编排引擎</h3><p>通过可视化节点编排，将系统能力组合成业务流程。</p><div class="devtrail-work-card__tags"><span>流程引擎</span><span>可视化编排</span><span>业务系统</span></div><a href="/projects/platform-system/flowx.html">查看项目 <span aria-hidden="true">→</span></a></div>
 </article>
-<article class="about-work-card">
-<div class="about-work-cover about-work-cover--rag" aria-hidden="true"><span class="about-work-caption">KNOWLEDGE &amp; AI</span><div class="about-work-flow"><span>文档</span><i>→</i><span>检索</span><i>→</i><span>问答</span></div><b>RAG</b></div>
-<div class="about-work-body"><h3>RAG · 智能知识库</h3><p>连接文档检索与大模型问答，让分散的知识可查询、可引用。</p><div class="about-work-tags"><span>知识管理</span><span>向量检索</span><span>大模型</span></div><a href="/projects/platform-system/rag-knowledge-base.html">查看项目 <span aria-hidden="true">→</span></a></div>
+<article class="devtrail-work-card">
+<div class="devtrail-work-card__cover devtrail-about__work-cover--rag" aria-hidden="true"><span class="devtrail-work-card__caption">KNOWLEDGE &amp; AI</span><div class="devtrail-work-card__flow"><span>文档</span><i>→</i><span>检索</span><i>→</i><span>问答</span></div><b>RAG</b></div>
+<div class="devtrail-work-card__body"><h3>RAG · 智能知识库</h3><p>连接文档检索与大模型问答，让分散的知识可查询、可引用。</p><div class="devtrail-work-card__tags"><span>知识管理</span><span>向量检索</span><span>大模型</span></div><a href="/projects/platform-system/rag-knowledge-base.html">查看项目 <span aria-hidden="true">→</span></a></div>
 </article>
-<article class="about-work-card">
-<div class="about-work-cover about-work-cover--code" aria-hidden="true"><span class="about-work-caption">ONLINE CODE RUNNER</span><div class="about-work-terminal"><span>&gt; run hello.java</span><span>Hello World!</span></div><b>CodeBox</b></div>
-<div class="about-work-body"><h3>CodeBox · 在线代码执行器</h3><p>在浏览器中提交代码、查看运行结果，探索隔离执行与环境管理。</p><div class="about-work-tags"><span>代码执行</span><span>沙箱隔离</span><span>开发工具</span></div><a href="/projects/platform-system/codebox.html">查看项目 <span aria-hidden="true">→</span></a></div>
+<article class="devtrail-work-card">
+<div class="devtrail-work-card__cover devtrail-about__work-cover--code" aria-hidden="true"><span class="devtrail-work-card__caption">ONLINE CODE RUNNER</span><div class="devtrail-work-card__terminal"><span>&gt; run hello.java</span><span>Hello World!</span></div><b>CodeBox</b></div>
+<div class="devtrail-work-card__body"><h3>CodeBox · 在线代码执行器</h3><p>在浏览器中提交代码、查看运行结果，探索隔离执行与环境管理。</p><div class="devtrail-work-card__tags"><span>代码执行</span><span>沙箱隔离</span><span>开发工具</span></div><a href="/projects/platform-system/codebox.html">查看项目 <span aria-hidden="true">→</span></a></div>
 </article>
 </div>
 </section>
-<section class="about-section about-activity">
-<p class="about-eyebrow">A LITTLE EVERY DAY</p>
+<section class="devtrail-about__section devtrail-about__activity">
+<p class="devtrail-about__eyebrow">A LITTLE EVERY DAY</p>
 <h2>把热爱，写进每一天</h2>
-<div class="about-activity-panel">
+<div class="devtrail-about__activity-panel">
 <img src="https://github-immortality.vercel.app/api?username=yangwan-cw" alt="yangwan-cw 的 GitHub 开发活动" loading="lazy">
 </div>
 </section>
 
-<section class="about-section">
-<p class="about-eyebrow">ABOUT ME</p>
+<section class="devtrail-about__section">
+<p class="devtrail-about__eyebrow">ABOUT ME</p>
 
 ## 关于我 | About Me
 
@@ -111,8 +111,8 @@ int main() {
 
 </section>
 
-<section class="about-section about-ai">
-<p class="about-eyebrow">THINKING WITH AI</p>
+<section class="devtrail-about__section devtrail-about__ai">
+<p class="devtrail-about__eyebrow">THINKING WITH AI</p>
 
 ## 关于 AI
 
@@ -126,8 +126,8 @@ AI 是一把双刃剑，它能够帮助我们快速解决问题、学习新知�
 
 </section>
 
-<section class="about-section about-pet">
-<p class="about-eyebrow">LIFE WITH DAFU</p>
+<section class="devtrail-about__section devtrail-about__pet">
+<p class="devtrail-about__eyebrow">LIFE WITH DAFU</p>
 
 ## 我的宠物
 
@@ -146,5 +146,5 @@ AI 是一把双刃剑，它能够帮助我们快速解决问题、学习新知�
 
 </section>
 </div>
-<footer class="about-footer">IT · BUILD · SHARE — 走好当下，持续创造。</footer>
+<footer class="devtrail-about__footer">IT · BUILD · SHARE — 走好当下，持续创造。</footer>
 </div>

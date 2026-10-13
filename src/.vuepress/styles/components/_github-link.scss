@@ -1,0 +1,21 @@
+// 顶部 GitHub 链接。
+.devtrail-github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.devtrail-github-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}
+
+.devtrail-github-link__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}

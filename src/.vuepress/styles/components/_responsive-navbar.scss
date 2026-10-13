@@ -1,0 +1,48 @@
+// 导航占用品牌与右侧工具之间的剩余空间，栏目由实际测量结果收纳。
+.vp-navbar-start {
+  min-width: 0;
+}
+
+.vp-navbar-start > .vp-brand {
+  flex-shrink: 0;
+}
+
+.vp-navbar .devtrail-responsive-nav {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-inline-end: 1rem !important;
+
+  > .vp-nav-item {
+    flex: 0 0 auto;
+    // 固定首尾间距，使隐藏测量与实际展示的宽度一致。
+    margin-inline: 0.25rem;
+  }
+}
+
+.devtrail-nav-probe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+
+  > .vp-nav-item {
+    flex: 0 0 auto;
+    margin-inline: 0.25rem;
+  }
+}
+
+.devtrail-nav-more .vp-dropdown {
+  inset-inline: auto 0;
+  max-height: calc(100dvh - var(--navbar-height) - 1rem);
+  overflow-y: auto;
+}
+
+// 与主题手机断点保持一致，完整栏目由原生移动导航提供。
+@media (max-width: 719px) {
+  .vp-navbar .devtrail-responsive-nav {
+    display: none;
+  }
+}

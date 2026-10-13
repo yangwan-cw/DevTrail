@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">content-box 下 width 100% 可能溢出</title>
+  <desc id="desc">父容器宽300像素，子元素 width 100% 后内容区为300像素，再加40像素内边距和4像素边框，边框盒为344像素，溢出44像素。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #26332f; }
+    .heading { font-size: 28px; font-weight: 700; }
+    .label { font-size: 21px; font-weight: 650; }
+    .note { font-size: 19px; fill: #52635b; }
+    .math { font-size: 22px; font-weight: 650; }
+  </style>
+  <rect width="1200" height="460" rx="24" fill="#fff"/>
+  <text x="60" y="62" class="heading">content-box：100% 指内容区，不是整个边框盒</text>
+  <rect x="120" y="155" width="600" height="170" rx="12" fill="#e8f2fb" stroke="#4a8bd8" stroke-width="3"/>
+  <text x="420" y="195" text-anchor="middle" class="label">父容器内容区：300px</text>
+  <rect x="120" y="225" width="688" height="76" rx="8" fill="#f8e9e4" fill-opacity=".72" stroke="#d45135" stroke-width="3"/>
+  <rect x="120" y="238" width="600" height="50" rx="3" fill="#dcebf8"/>
+  <text x="420" y="270" text-anchor="middle" class="label">子内容区 width: 100% = 300px</text>
+  <path d="M720 216v94" stroke="#d45135" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M720 338h88" stroke="#d45135" stroke-width="3"/>
+  <path d="m798 330 10 8-10 8" fill="none" stroke="#d45135" stroke-width="3"/>
+  <text x="748" y="365" class="label" fill="#b43d28">多出 44px</text>
+  <line x1="120" y1="390" x2="808" y2="390" stroke="#d45135" stroke-width="2"/>
+  <path d="m120 390 10-7m-10 7 10 7m678-7-10-7m10 7-10 7" fill="none" stroke="#d45135" stroke-width="2"/>
+  <text x="464" y="425" text-anchor="middle" class="math">300 + (20 × 2) + (2 × 2) = 344px</text>
+  <text x="850" y="190" class="note">左右 padding：20px × 2</text>
+  <text x="850" y="224" class="note">左右 border：2px × 2</text>
+  <text x="850" y="274" class="note">边框盒总宽：344px</text>
+  <text x="850" y="310" class="note">父内容区宽：300px</text>
+</svg>

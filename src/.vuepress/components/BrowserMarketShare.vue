@@ -12,14 +12,14 @@ const chartDocument = `<!doctype html>
 </script>
 
 <template>
-  <section class="browser-market-share" aria-label="全球浏览器市场份额图表">
-    <div class="browser-market-share__scroll">
+  <section class="devtrail-browser-market-share" aria-label="全球浏览器市场份额图表">
+    <div class="devtrail-browser-market-share__scroll">
       <iframe
           title="StatCounter 全球浏览器市场份额，2026 年 9 月"
           :srcdoc="chartDocument"
           sandbox="allow-scripts"
           loading="lazy"
-          class="browser-market-share__frame"
+          class="devtrail-browser-market-share__frame"
       ></iframe>
     </div>
     <p>数据来源：<a href="https://gs.statcounter.com/browser-market-share#monthly-202609-202609-bar" target="_blank"
@@ -29,18 +29,18 @@ const chartDocument = `<!doctype html>
 </template>
 
 <style scoped>
-.browser-market-share {
+.devtrail-browser-market-share {
   margin: 1.5rem 0;
 }
 
-.browser-market-share__scroll {
+.devtrail-browser-market-share__scroll {
   overflow-x: auto;
   border: 1px solid var(--vp-c-border);
   border-radius: 12px;
   background: #fff;
 }
 
-.browser-market-share__frame {
+.devtrail-browser-market-share__frame {
   display: block;
   width: 600px;
   height: 420px;
@@ -48,7 +48,7 @@ const chartDocument = `<!doctype html>
   border: 0;
 }
 
-.browser-market-share p {
+.devtrail-browser-market-share p {
   margin: 0.75rem 0 0;
   color: var(--vp-c-text-mute);
   font-size: 0.85rem;

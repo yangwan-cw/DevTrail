@@ -50,12 +50,12 @@ Tim Berners-Lee 在 CERN 开发了第一个浏览器 WorldWideWeb，它同时具
 | HTML | 描述网页内容与结构 |
 | HTTP | 定义客户端和服务器之间的请求与响应规则 |
 
-1993 年：Mosaic 推动 Web 普及
-NCSA 团队发布 Mosaic 浏览器。它提供了更容易使用的图形界面，推动图文网页走向大众，让浏览 Web 不再只是少数技术人员的活动。
-
 1990 年代中后期：第一次浏览器大战
 微软的 Internet Explorer 与网景的 Netscape Navigator 展开竞争。微软借助 Windows 的分发优势扩大用户规模，IE 逐渐占据主导地位，网景则失去了领先位置。
 这一阶段，浏览器之间的竞争也带来了兼容性问题：同一个页面，在不同浏览器中可能呈现不同的效果。
+
+1993 年：Mosaic 推动 Web 普及
+NCSA 团队发布 Mosaic 浏览器。它提供了更容易使用的图形界面，推动图文网页走向大众，让浏览 Web 不再只是少数技术人员的活动。
 
 1998—2003 年：Mozilla 与 WebKit 的发展
 1998 年，网景开放浏览器套件源代码，Mozilla 项目由此诞生。2003 年，Mozilla 基金会成立，继续推动包括 Gecko 在内的开源浏览器技术发展。Mozilla
@@ -84,6 +84,7 @@ Chromium 项目从 WebKit 分支发展出 Blink，继续演进自己的渲染引
 
 <BrowserMarketShare />
 
+Chrome 主要占有浏览器大部分市场的份额，Chrome 也确实好用，我在使用浏览器更换挺多比如Edge，Firefox等。最终还是回到Chrome的怀抱。
 
 ## 浏览器是什么
 
@@ -155,26 +156,15 @@ flowchart TD
     S -.-> F
     S -.-> J
 ```
+所以浏览器需要做更多事情，如操作系统，计算机图形学，编程语言，安全等等。更加的复杂
 
-
-| 对比项 | 普通 HTTP 客户端 | 浏览器 |
-| --- | --- | --- |
-| 主要目标 | 获取和提交数据 | 展示和交互 |
-| 是否解析 HTML | 通常不解析 | 会建立 DOM |
-| 是否执行 JavaScript | 通常不会 | 会在沙箱中执行 |
-| 是否绘制页面 | 不会 | 会 |
-| 是否自动管理 Cookie | 取决于客户端 | 按站点管理 |
-| 是否受同源策略限制 | 通常不是浏览器同源策略 | 受 SOP、CORS、CSP 等约束 |
 
 ### 浏览器和桌面客户端有什么区别
 
 桌面客户端通常直接调用操作系统 API，使用自己的窗口、控件和数据访问逻辑。浏览器则提供了一个统一运行平台：
-
-```text
-同一份 HTML/CSS/JavaScript
-    -> 可以在 Windows、macOS、Linux、Android、iOS 上运行
-    -> 由不同平台的浏览器负责适配窗口、输入设备和图形系统
-```
+1. 同一份 HTML/CSS/JavaScript
+2. 可以在 Windows、macOS、Linux、Android、iOS 上运行
+3. 由不同平台的浏览器负责适配窗口、输入设备和图形系统
 
 这也是 Web 的重要价值：开发者不用为每一个操作系统重新编写整个界面，只需要遵守浏览器理解的 Web 标准。
 
@@ -200,104 +190,122 @@ DOM / CSSOM
 布局
 绘制
 JavaScript 与页面环境的连接
+网络处理
 ```
 
 现代浏览器已经是多个进程、多个服务和多个库协作的系统，因此“内核”更像一个方便沟通的概念。
 
-### link、WebKit、Gecko 的关系
+### Blink、WebKit、Gecko 的关系
+Blink、WebKit 和 Gecko 是三条主要的浏览器引擎技术路线。其中，WebKit 起源于 KHTML；2013 年，Chromium 项目从 WebKit 分支发展出 Blink，此后两者独立演进。Gecko 则是 Mozilla 开发的浏览器引擎，主要用于 Firefox。 Blink 和 WebKit 有历史关系，但现在是独立演进的两个项目。Gecko 则是 Firefox 的主要渲染引擎路线。
 
-```text
-KHTML
-  └── WebKit
-        ├── Safari 等苹果平台浏览器
-        └── Chromium 早期版本
-              └── Blink（2013 年从 WebKit 分支出来）
 
-Gecko
-  └── Firefox
-```
+| 引擎 | 历史关系 | 当前使用它的主要桌面浏览器 |
+|---|---|---|
+| WebKit | 起源于 KHTML | Safari |
+| Blink | 从 WebKit 分支发展而来 | Chrome、Edge、Opera、Brave、Vivaldi |
+| Gecko | Mozilla 开发的另一条技术路线 | Firefox |
 
-Blink 和 WebKit 有历史关系，但现在是独立演进的两个项目。Gecko 则是 Firefox 的主要渲染引擎路线。
+以上对应桌面端；同一浏览器的移动端版本可能使用不同引擎。
+
 
 ### Blink 和 V8 的职责区别
+在 Chromium 中，Blink 负责网页结构、样式与渲染等能力，V8 负责执行 JavaScript。两者分工不同，通过绑定层协作。
 
 | 组件 | 它是什么 | 主要负责 |
-| --- | --- | --- |
-| Blink | Chromium 的渲染引擎 | HTML、CSS、DOM、布局、绘制、事件和 Web 平台逻辑 |
-| V8 | Google 的 JavaScript 引擎 | 解析、编译和执行 JavaScript，管理 JS 堆和垃圾回收 |
+|---|---|---|
+| Blink | Chromium 的渲染引擎 | HTML、CSS、DOM、样式计算、布局，以及绘制等 Web 平台能力 |
+| V8 | JavaScript 引擎 | 解析、编译和执行 JavaScript，管理 JavaScript 堆与垃圾回收 |
 
-可以用一个比喻：
-
-```text
-Blink 像“网页操作系统”
-    负责页面结构、样式、布局、事件和各种 Web API 的协调
-
-V8 像“JavaScript 处理器”
-    负责把 JavaScript 代码变成可以执行的机器指令
+例如，下面这段代码修改页面中的文字：
+```JavaScript
+const element = document.querySelector("#app");
+element.textContent = "你好，浏览器";
 ```
+执行时，V8 处理 JavaScript 代码；访问 document、调用 querySelector() 和修改 textContent 时，通过绑定层调用 Blink 提供的 DOM 能力。DOM 更新后，浏览器根据变化决定需要进行哪些样式、布局或绘制工作。
 
-V8 并不知道如何把 `<div>` 绘制成矩形。Blink 也不会自己执行 JavaScript 语言代码。二者通过绑定层协作：
 
-```text
-JavaScript:
-    document.querySelector("#app")
-        ↓
-V8 执行 JS 表达式
-        ↓
-Blink 提供 document 对象和 DOM 操作
-        ↓
-DOM 发生变化，渲染流程重新计算
-```
+### 浏览器内核的区别
+不同的浏览器内核可能有不同的解析和渲染规则。 同样的代码在不同浏览器中可能显示效果不同。 浏览器适配是为了确保网页在多个浏览器中显示一致的效果。 现有工具可以帮助我们进行浏览器适配
 
 ### Chrome 的多进程架构
 
-```text
-Chrome
-├── Browser Process
-│   ├── 标签页和窗口管理
-│   ├── 地址栏、历史记录、权限
-│   └── 进程协调与浏览器级别状态
-├── Renderer Process
-│   ├── Blink
-│   ├── V8
-│   ├── DOM / CSSOM
-│   ├── 页面事件
-│   └── 页面渲染
-├── Network Service / Network Process
-│   ├── DNS
-│   ├── TCP / QUIC
-│   ├── TLS
-│   ├── HTTP
-│   └── 网络缓存
-├── GPU Process
-│   └── 图形命令、合成和 GPU 资源管理
-└── Utility Processes
-    └── 音频、视频、数据解码等隔离服务
-```
+打开 Chrome 后，操作系统里通常会出现多个 Chrome 进程。这是因为 Chrome 把浏览器界面、网页内容、网络通信和图形处理等工作分开执行。
+这样做主要是为了隔离故障和限制权限：某个网页出现问题时，可以降低它影响整个浏览器的可能性；处理网页内容的进程也不需要拥有任意访问本地文件等权限。代价是增加内存开销和进程间通信成本
 
-图：Chrome 多进程架构
+理解这套架构，可以先看几个主要角色：
 
-![Chrome 多进程架构](/images/frontend/browser/chromium-process-architecture.png)
+| 角色 | 主要职责 | 可以怎样理解 |
+|---|---|---|
+| **Browser Process：浏览器进程** | 管理浏览器界面、导航，以及其他进程 | 管理整个浏览器 |
+| **Renderer Process：渲染进程** | 处理网页内容，运行 Blink 和 V8 | 让具体网页运行起来 |
+| **Network Service：网络服务** | 处理网络请求、连接等工作 | 获取网页需要的资源 |
+| **GPU Process：GPU 进程** | 承接图形相关工作，与图形系统协作 | 参与把画面呈现到屏幕上 |
+| **Utility Processes：工具进程** | 承载需要隔离的辅助服务 | 把部分工作放到独立环境中 |
 
-实际版本会持续演进。网络服务在不同版本和配置下可能运行在独立进程或浏览器相关进程中，渲染进程也不一定严格等于一个标签页。重点是理解职责边界。
 
-#### Browser Process
+Chromium 将浏览器界面、网页处理、网络通信和图形显示等工作分配给不同进程，通过进程间通信协作完成网页加载与交互。
 
-负责创建和销毁标签页、管理窗口和地址栏、处理历史记录、下载、权限、扩展，并协调其他进程。
+#### 浏览器进程
 
-#### Renderer Process
+浏览器进程负责管理窗口、标签页、地址栏等界面，并组织网页导航、协调其他进程。
 
-负责具体页面内容：解析 HTML/CSS，维护 DOM/CSSOM，执行页面 JavaScript，计算布局、绘制和合成，并处理页面事件。
+例如，在地址栏输入网址后，浏览器进程负责组织这次导航，网页内容则交给相应的渲染进程处理。浏览器进程与渲染进程通过 Mojo 等进程间通信机制交换信息。
 
-启用站点隔离后，不同站点通常会尽量使用不同的渲染进程，减少一个站点被攻破后直接读取另一个站点页面数据的风险。
+#### 渲染进程
 
-#### Network Service / Network Process
+渲染进程负责处理网页内容，其中：
 
-负责 DNS、连接复用、代理、证书、TCP、TLS、QUIC、HTTP、请求调度和网络缓存。
+- **Blink**：处理 HTML、CSS、DOM、样式计算和布局等工作。
+- **V8**：执行 JavaScript。
+- **主线程、合成线程等**：分担页面处理与呈现工作。
 
-#### GPU Process
+因此，页面渲染并不是由一个线程从头到尾独立完成的。
 
-负责与图形系统和 GPU 协作，可能参与图层合成、纹理处理、视频解码和最终画面提交。
+**渲染进程不等于标签页。** 一个页面中的跨站 iframe 可能使用另一个渲染进程；在某些情况下，不同标签页也可能共享渲染进程。
+
+#### 网络服务
+
+网络服务负责 HTTP、连接、套接字等底层网络能力。网页获取资源时，渲染进程通过受控接口使用网络服务。
+
+需要区分两个概念：
+
+- **Network Service**：负责网络通信的功能模块。
+- **进程**：承载该模块的运行环境。
+
+网络服务可以运行在专用的工具进程中，也可以根据平台和配置运行在浏览器进程内部，因此不能将它理解为始终独立存在的“网络进程”。
+
+#### GPU 进程
+
+GPU 进程参与图形处理、显示合成及内容提交显示。
+
+渲染进程生成页面的绘制与合成相关信息，GPU 进程中的图形处理和显示合成组件进一步参与组合与显示。
+
+GPU 进程不负责解析 HTML，也不承担全部渲染工作。页面呈现需要渲染进程、GPU 进程和操作系统图形系统共同协作。
+
+#### 工具进程
+
+工具进程（Utility Process）用于承载辅助服务，将部分工作隔离到独立进程中。
+
+网络服务就是可能运行在工具进程中的服务之一。因此，“网络服务”和“工具进程”描述的是不同层次：前者是功能模块，后者是进程类型，两者可以重叠。
+
+#### 打开网页时如何协作
+
+以打开 DevTrail 为例：
+
+1. **浏览器进程**接收地址栏操作，组织页面导航。
+2. **网络服务**获取 HTML 及其他网络资源。
+3. **渲染进程**解析页面、执行脚本，计算样式和布局，生成绘制信息。
+4. **渲染进程与 GPU 进程**协作完成画面的合成与显示。
+5. 用户点击、输入或滚动时，相关进程继续交换消息并更新页面。
+
+这是一条帮助理解的概念主线。实际运行中，资源加载、脚本执行和页面渲染会交错进行，并非严格按顺序逐步完成。
+
+#### 参考资料
+
+- **Chromium：Multi-process Architecture**：多进程设计、进程通信、沙箱与渲染进程分配。
+- **Chromium：Network Service README**：网络服务的职责及运行位置。
+- **Chrome Developers：RenderingNG architecture**：渲染线程、进程与显示合成的分工。
+- **Chrome Developers：Inside look at modern web browser，Part 1**：多进程架构入门介绍，发布较早，阅读时需要结合后续架构演进。
 
 ### 为什么采用多进程架构
 
@@ -416,15 +424,81 @@ https://example.com:443/docs/index.html?lang=zh#browser
 - CDN 会根据网络位置返回更合适的节点。
 - DNS 缓存过期后，访问延迟可能再次出现。
 
-### TCP、QUIC 和连接建立
+### TCP、QUIC 和连接建立与断开
 
 HTTP/1.1 和 HTTP/2 通常建立在 TCP 之上。TCP 通过三次握手建立可靠连接：
 
-```text
-客户端 -> SYN       -> 服务器
-客户端 <- SYN+ACK   <- 服务器
-客户端 -> ACK       -> 服务器
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant S as 服务端
+
+    Note over C,S: TCP 三次握手：建立连接
+
+    C->>S: ① SYN，seq=x
+    S->>C: ② SYN + ACK，seq=y，ack=x+1
+    C->>S: ③ ACK，ack=y+1
+
+    Note over C,S: TCP 连接建立，开始传输数据
+
+    C->>S: 应用数据
+    S->>C: ACK
+    S->>C: 应用数据
+    C->>S: ACK
+
+    Note over C,S: TCP 四次挥手：断开连接
+
+    C->>S: ① FIN，seq=u
+    S->>C: ② ACK，ack=u+1
+    Note right of S: 服务端处理剩余数据
+    S->>C: ③ FIN，seq=v
+    C->>S: ④ ACK，ack=v+1
+
+    Note left of C: 进入 TIME_WAIT
+    Note over C,S: TCP 连接关闭
+
+
 ```
+三次握手分别表示：
+1. 客户端 → 服务端：SYN
+   客户端请求建立连接，并发送自己的初始序列号 seq=x。
+2. 服务端 → 客户端：SYN + ACK
+   服务端确认收到客户端请求：
+   ack = x + 1
+
+   同时发送自己的初始序列号 seq=y。
+3. 客户端 → 服务端：ACK
+   客户端确认收到服务端响应：
+   ack = y + 1
+   完成后，双方都确认了两件事：
+- 自己可以发送数据；
+- 对方可以接收数据。
+为什么需要三次？如果只有两次，服务端无法确认客户端是否收到了自己的响应。第三次 ACK 让服务端知道双向通信正常。
+常见状态变化：
+  客户端：CLOSED → SYN_SENT → ESTABLISHED
+  服务端：LISTEN → SYN_RECEIVED → ESTABLISHED
+
+可以使用下面的命令观察 TCP 握手：
+sudo tcpdump -i any -nn 'tcp port 8080'
+
+你会看到类似：
+客户端 > 服务端 [S]
+服务端 > 客户端 [S.]
+客户端 > 服务端 [.]
+
+常常在面试中有看到四次挥手的概念，四次挥手指的是： 断开链接的操作。之所以有四次是因为 TCP 是全双工。两个方向都需要关闭
+```mermaid
+sequenceDiagram
+    participant A as 主动关闭方
+    participant B as 被动关闭方
+
+    A->>B: FIN：我没有数据要发了
+    B->>A: ACK：知道了
+    B->>A: FIN：我的数据也处理完了
+    A->>B: ACK：知道了
+    Note over A,B: TCP 连接关闭
+```
+其中第三步，是服务端在处理还没有传递的数据。
 
 HTTP/3 建立在 QUIC 之上，QUIC 使用 UDP 作为底层传输，并在协议内部实现可靠传输、TLS 和多路复用：
 
@@ -440,22 +514,31 @@ QUIC 的重要特点是减少连接建立等待、支持连接迁移，以及让
 
 ### TLS 握手
 
-HTTPS = HTTP over TLS。TLS 主要解决三件事：
+HTTPS = HTTP over TLS。TLS 主要解决的主要三件事：
 
 1. 机密性：传输内容被加密。
 2. 完整性：内容在传输中不能被悄悄修改。
 3. 身份认证：浏览器校验服务器证书和域名。
 
-```text
-客户端：我支持这些 TLS 版本和密码套件
-      ↓
-服务器：选择参数，并发送证书
-      ↓
-客户端：验证证书是否可信、是否匹配当前域名
-      ↓
-双方：协商会话密钥
-      ↓
-后续 HTTP 数据使用会话密钥加密
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant S as 服务端
+
+    Note over C,S: TCP 三次握手完成
+
+    C->>S: ClientHello：支持的 TLS 版本、密码套件、随机数
+    S->>C: ServerHello：选定 TLS 参数并发送证书
+    Note left of C: 验证证书颁发机构、有效期和域名
+    C->>S: 发送密钥协商参数
+    Note over C,S: 双方计算出相同的会话密钥
+    C->>S: Finished：握手验证信息
+    S->>C: Finished：握手验证信息
+
+    Note over C,S: TLS 安全通道建立
+
+    C->>S: 加密的 HTTP 请求
+    S->>C: 加密的 HTTP 响应
 ```
 
 HTTPS 不能修复服务器自身的业务漏洞，也不能防止所有 XSS 或 CSRF。它主要保护浏览器到 TLS 终点之间的数据传输。
@@ -481,7 +564,6 @@ Cookie: session_id=...
 - Service Worker 拦截并修改或生成的响应。
 
 浏览器不会允许页面 JavaScript 随意设置所有请求头，例如 `Host`、`Cookie` 和部分连接相关头由浏览器控制。
-
 ### 服务端响应
 
 ```http
@@ -493,6 +575,8 @@ Set-Cookie: session_id=abc; Secure; HttpOnly; SameSite=Lax
 ```
 
 浏览器会根据响应头决定是否使用缓存、保存 Cookie、解压响应体、允许跨域脚本读取结果，以及把响应交给哪一种资源解析器。
+
+请求头以及响应题其他参数：https://www.iana.org/assignments/http-fields?utm_source=chatgpt.com
 
 常见状态码：
 
@@ -754,6 +838,16 @@ Cache Storage
 
 ## HTML 解析与 DOM
 
+### HTML 解析对象成DOM 源码
+- 入门： https://browser.engineering/html.html?utm_source=chatgpt.com
+- 借鉴解析器设计：parse5： https://github.com/inikulin/parse5?utm_source=chatgpt.com
+- 真正的DOM API： https://github.com/jsdom/jsdom?utm_source=chatgpt.com
+- 官方： https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/core/html/parser/
+
+如果有实力可以研究一下 HTML 是如何转成 DOM。
+
+
+
 ### HTML Parser 是什么
 
 HTML Parser 是浏览器把 HTML 字节流转换成 DOM 结构的解析器。
@@ -833,7 +927,7 @@ console.log(node.nodeType);
 
 ### DOM 操作为什么可能影响性能
 
-DOM 操作本身不一定慢，问题通常在于它可能触发后续的样式计算、布局、绘制和合成。
+DOM 操作本身不一定慢，问题通常在于它可能触发后续的**样式计算、布局、绘制和合成**。
 
 ```js
 for (let i = 0; i < 1000; i++) {
@@ -923,17 +1017,152 @@ padding-top: 16px
 
 CSSOM 不是简单保存原始 CSS 文本，而是包含选择器、属性、值以及继承关系等信息，供浏览器进行样式匹配和计算。
 
-### CSS 为什么可能阻塞渲染
+### CSS 为什么可能阻塞渲染：用三个例子拆开看
 
-浏览器需要知道元素最终的样式，才能正确计算布局和绘制。因此外部 CSS 往往会阻塞首次渲染。
+先把两个动作分开：**解析 HTML，是把页面结构记录下来；渲染，是把内容按样式和位置画到屏幕上。结构已经记录下来，不等于用户已经看见了。**
 
-需要区分三件事：
+这里讨论最常见的情况：HTML 的 `head` 中有一个普通、启用且匹配当前屏幕环境的外部样式表。不要把结论扩大成“所有 CSS 在任何时刻都会阻止整页显示”。
 
-- CSS 通常不会让 HTML Parser 完全停止构建 DOM。
-- 浏览器在完成必要的 CSS 解析前，通常不会绘制最终页面。
-- 如果遇到阻塞性的同步 `<script>`，脚本可能需要等待已经发现的样式表，避免脚本读取到不一致的样式状态。
+#### 例子一：文字已经读到了，为什么还不显示
 
-这就是为什么把大量 CSS 放在关键路径上，可能延迟首屏。
+同一个目录准备两个文件，通过 HTTP 开发服务器访问 `index.html`：
+
+```html
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>等待样式的页面</title>
+    <link rel="stylesheet" href="./slow.css">
+  </head>
+  <body>
+    <div id="box">订单已提交</div>
+    <p id="tail">这是后面的说明文字。</p>
+  </body>
+</html>
+```
+
+```css
+/* slow.css */
+#box {
+  width: 280px;
+  padding: 16px;
+  font-size: 32px;
+  color: white;
+  background: seagreen;
+}
+```
+
+假设 HTML 很快到达，而 `slow.css` 要等 3 秒才能下载完成。这个时间只是为了方便理解，不是浏览器的固定等待时长。
+
+浏览器看到 `div`，已经知道有一段“订单已提交”。**但 CSS 还没回来，它不知道这段内容应该有多宽、字体多大、是否隐藏，以及会不会影响后面文字的位置。**
+
+如果立即使用默认样式显示，再在 CSS 回来后改成绿色大字块，用户可能先看到一版没有样式的内容，随后看到它变大、变色、换行，下面的文字也跟着移动。
+
+浏览器并不是“没有 CSS 就不会画字”。它有默认样式；等待的目的，是在这类首次渲染场景下，尽量避免把尚未应用必要样式的版本先展示给用户。
+
+```text
+HTML 到达
+   ├─ 发现 slow.css → 发起下载 ─────────→ 下载并处理完成
+   │                                          │
+   └─ 继续解析 div、p → DOM 可以先建立          │
+                                              ↓
+                                 使用样式计算布局并绘制内容
+```
+
+**这里等待的是“把页面画出来”，不是“把后面的 HTML 读下来”。** CSS 的颜色、尺寸等规则可影响整个文档，浏览器不能因为先看到了某一段文字，就假定尚未到达的样式与它无关。
+
+另外，CSS 末尾还可能有覆盖前面规则的声明。收到 CSS 文件的一部分，也不等于已经拿到了足够稳定的样式结果。
+
+#### 例子二：加入同步脚本，为什么后面的HTML也停了
+
+继续使用同一个 `slow.css`，把 HTML 改成下面这样。注意脚本没有 `async`、`defer`，是 HTML 解析过程中遇到的普通同步脚本：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>脚本为什么也要等样式</title>
+    <link rel="stylesheet" href="./slow.css">
+  </head>
+  <body>
+    <div id="box">订单已提交</div>
+
+    <script>
+      const box = document.querySelector('#box');
+      console.log('盒子的宽度：', getComputedStyle(box).width);
+      console.log('后面的段落：', document.querySelector('#tail'));
+    </script>
+
+    <p id="tail">这是后面的说明文字。</p>
+  </body>
+</html>
+```
+
+先看脚本想做什么：它要读取 `#box` 的计算样式，而 `280px` 正是尚未下载完成的 CSS 定义的。如果先执行脚本，它可能按默认样式读到另一种宽度，并据此做出错误的业务判断。
+
+所以，在这个例子中，前面发现的样式表没有准备好时，**普通同步脚本会先等待样式表；HTML Parser 又需要等这段脚本执行完，才继续解析它后面的内容。**
+
+```text
+读到 link → 请求 slow.css
+     ↓
+读到 div → 建立 #box 节点
+     ↓
+读到同步 script
+     ↓
+CSS 还没准备好 → 脚本暂不执行 → 主解析器停在这里
+     ↓
+CSS 准备好 → 执行脚本，读取宽度 280px
+     ↓
+脚本结束 → 主解析器继续 → 建立后面的 #tail 节点
+```
+
+控制台预期结果是：
+
+```text
+盒子的宽度： 280px
+后面的段落： null
+```
+
+为什么第二条是 `null`？**不是 CSS 把段落删除了，而是脚本执行到这里时，主解析器还没继续建立后面的 `p` 节点。**
+
+浏览器的预加载机制仍可能提前发现和下载后面的资源，但“资源下载了”不等于“主解析器已经把对应节点加入 DOM”。
+
+还要特别注意：浏览器不是先检查脚本有没有调用 `getComputedStyle()`，再决定是否等待。即使把示例脚本换成普通 `console.log()`，这种同步脚本仍可能被前面的阻塞脚本样式表挡住。读取样式的例子解释的是这套等待机制为什么有必要，不是触发机制的唯一条件。
+
+因此，这里有两种不同的影响：
+
+- **直接影响：** 样式表阻塞首次渲染，DOM 构建本身不必因此停下来。
+- **间接影响：** 样式表挡住同步脚本，同步脚本又挡住后续 DOM 构建。
+
+#### 例子三：打印样式为什么通常不用挡住屏幕首屏
+
+```html
+<link rel="stylesheet" href="./screen.css">
+<link rel="stylesheet" href="./print.css" media="print">
+```
+
+正常在屏幕上浏览时，`print.css` 的媒体条件不匹配当前环境，通常不会像前面的屏幕样式表那样阻塞首次屏幕渲染。浏览器仍可能下载它，**下载与阻塞渲染是两件事**。
+
+这个例子不是建议把屏幕样式伪装成打印样式来“提速”。如果首屏确实需要那些规则，却把它们推迟应用，就可能再次出现无样式闪烁和布局跳动。
+
+#### 怎样亲眼验证，而不是只背结论
+
+用浏览器开发者工具打开 Network，勾选 Disable cache，选择较慢的网络节流，再刷新上面的独立示例页面；更明显的实验可以让测试服务器只对 `slow.css` 延迟返回。
+
+1. **没有同步脚本的版本：** CSS 请求尚未完成时，可以在 Elements 中检查 `#box`、`#tail` 是否已经建立；页面内容却可能尚未首次绘制。
+2. **加入同步脚本的版本：** CSS 尚未完成时，主解析器停在脚本处，后面的 `#tail` 尚未建立；CSS 完成后，脚本输出，再继续解析。
+3. **只把样式改成 `media="print"` 的版本：** 在正常屏幕环境下，页面可以先按当前适用的样式显示，不必等待这份打印样式完成。
+
+不要用“阻止请求”代替“延迟返回”：请求直接失败后，浏览器可能结束等待，观察到的是失败处理，而不是样式仍在下载时的行为。开发者工具中的额外求值和不同浏览器的调度也可能影响观察，所以以时间线和多个证据结合判断。
+
+#### 最后用一句话记住
+
+**DOM 回答“页面里有什么”，CSS 参与回答“它们应该怎样显示”。通常可以先继续记录结构，但首次显示可能要等样式；遇到同步脚本时，还可能形成“等 CSS → 执行脚本 → 继续解析 HTML”的等待链。**
+
+这就是关键 CSS 下载慢、体积大或处理成本高时，首屏可能延迟的原因。这里的“首次显示”也不意味着页面从此不会再变化，图片、字体、后续脚本等仍可能引起更新。
 
 ### DOM + CSSOM 如何生成 Render Tree
 
@@ -2082,62 +2311,3 @@ Cookie：浏览器保存和自动携带数据的机制
 Session：服务端保存会话状态
 Token：客户端携带的认证凭证
 ```
-
-### 开发者应该掌握到什么程度
-
-#### 小白可以先掌握
-
-- 浏览器会请求资源、解析 HTML/CSS、执行 JS、绘制页面。
-- DOM 是页面结构，BOM 是浏览器环境。
-- `fetch` 是浏览器发网络请求的一种 API。
-- `Promise` 微任务通常早于 `setTimeout` 宏任务。
-- `display: none` 不参与布局。
-- CORS 是浏览器的跨域读取限制。
-- `DOMContentLoaded` 和 `load` 的区别。
-- 用 Network、Console、Elements 排查基础问题。
-
-#### 学完编程语言后回来理解
-
-- Call Stack、Heap 和垃圾回收。
-- Event Loop、Task、Microtask。
-- DOM、CSSOM 和 Render Tree。
-- Layout、Paint 和 Composite。
-- Cookie、Session、Token 和浏览器存储。
-- TCP、TLS、HTTP/2、HTTP/3。
-- 同源策略、CORS、CSP、XSS、CSRF。
-
-#### 有项目经验后深入
-
-- Chromium 多进程和站点隔离。
-- 预加载扫描器和关键渲染路径。
-- HTTP 缓存和 Service Worker 缓存的一致性。
-- 长任务、强制同步布局和帧预算。
-- 图层提升、Raster、GPU 合成。
-- BFCache 和页面生命周期。
-- 用 Performance、Memory 和 Lighthouse 定位真实瓶颈。
-
-## 结语
-
-浏览器知识的价值，不是记住更多内部名词，而是在遇到问题时有一张可靠的地图：
-
-```text
-页面打不开
-    -> 看 URL、DNS、连接、TLS 和 HTTP
-
-接口在浏览器中失败
-    -> 看 Origin、CORS、预检、Cookie 和凭证
-
-页面显示不对
-    -> 看 DOM、CSSOM、计算样式和布局
-
-页面卡顿
-    -> 看主线程、长任务、Layout、Paint、Raster 和 Composite
-
-刷新后状态消失
-    -> 看 Cookie、Storage、Service Worker 和 BFCache
-
-点击没有反应
-    -> 看事件传播、默认行为、调用栈和 JavaScript 异常
-```
-
-真正成熟的前端开发，不只是“把页面写出来”，还包括理解页面如何被浏览器加载、解释、执行、绘制和保护。框架会变化，构建工具会变化，但浏览器这套底层模型会长期影响我们写出的每一行前端代码。

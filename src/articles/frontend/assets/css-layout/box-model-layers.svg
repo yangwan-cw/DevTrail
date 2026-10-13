@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">CSS盒子的四层结构</title>
+  <desc id="desc">从外到内依次是外边距、边框、内边距和内容区。背景覆盖内容区与内边距，不覆盖边框和外边距。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #26332f; }
+    .heading { font-size: 30px; font-weight: 700; }
+    .label { font-size: 22px; font-weight: 650; }
+    .note { font-size: 20px; fill: #52635b; }
+    .small { font-size: 17px; fill: #52635b; }
+  </style>
+  <rect width="1200" height="560" rx="24" fill="#fff"/>
+  <text x="60" y="62" class="heading">一个元素的盒子，从里向外看</text>
+  <rect x="70" y="105" width="650" height="390" rx="16" fill="#fbfaf7" stroke="#b7b1a5" stroke-width="2" stroke-dasharray="9 8"/>
+  <text x="95" y="145" class="label">margin · 外边距</text>
+  <text x="95" y="174" class="small">盒子外的间隔，不属于背景区域</text>
+  <rect x="175" y="205" width="455" height="245" rx="12" fill="#fff" stroke="#65736c" stroke-width="5"/>
+  <text x="195" y="238" class="label">border · 边框</text>
+  <rect x="215" y="255" width="375" height="160" rx="9" fill="#f6e9c9" stroke="#dc8a3a" stroke-width="2"/>
+  <text x="238" y="290" class="label">padding · 内边距</text>
+  <rect x="280" y="310" width="245" height="75" rx="8" fill="#dcebf8" stroke="#4a8bd8" stroke-width="2"/>
+  <text x="402" y="356" text-anchor="middle" class="label">content · 内容区</text>
+  <path d="M760 205h45" stroke="#65736c" stroke-width="2"/>
+  <text x="830" y="198" class="label">背景</text>
+  <text x="830" y="230" class="note">覆盖 content + padding</text>
+  <text x="830" y="260" class="note">不包含 border 和 margin</text>
+  <path d="M760 335h45" stroke="#b7b1a5" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="830" y="329" class="label">空间计算</text>
+  <text x="830" y="362" class="note">margin 与 width 分开算</text>
+  <text x="830" y="392" class="note">它描述相邻盒子的间隔</text>
+  <rect x="70" y="515" width="24" height="18" rx="4" fill="#f6e9c9" stroke="#dc8a3a"/>
+  <text x="104" y="530" class="small">内边距</text>
+  <rect x="210" y="515" width="24" height="18" rx="4" fill="#dcebf8" stroke="#4a8bd8"/>
+  <text x="244" y="530" class="small">内容</text>
+</svg>
