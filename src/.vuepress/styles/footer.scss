@@ -1,0 +1,14 @@
+// 全站页脚：备案链接及对齐。
+.vp-footer-wrapper {
+  justify-content: center;
+}
+
+.devtrail-beian-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.devtrail-beian-link:hover {
+  color: var(--vp-c-accent);
+  text-decoration: none;
+}

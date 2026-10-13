@@ -1,0 +1,60 @@
+// 项目实战：分类布局、项目卡片及响应式样式。
+@use "./work-cards";
+
+// 项目实战首页：按项目版图展示可点击卡片。
+.devtrail-project-page .theme-hope-content > h2 {
+  margin-top: 2.5rem;
+}
+
+.project-category {
+  margin-top: 2rem;
+}
+
+.project-category h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+// 平台与系统使用作品展示卡片。
+@include work-cards.styles(".platform-portfolio");
+
+.platform-portfolio {
+  --about-blue: #1765ff;
+  --about-ink: var(--vp-c-text);
+  --about-muted: var(--vp-c-text-mute);
+  --about-line: var(--vp-c-border);
+}
+
+.platform-portfolio * {
+  box-sizing: border-box;
+}
+
+.platform-portfolio .platform-eyebrow {
+  margin: 0 0 8px;
+  color: var(--about-muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.platform-portfolio .about-works-heading h3 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+.platform-portfolio .about-work-card {
+  background: var(--vp-c-bg);
+}
+
+.platform-portfolio .about-work-body h4 {
+  margin: 7px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.platform-portfolio .about-work-body > a:focus-visible {
+  outline: 3px solid #85b5ff;
+  outline-offset: 4px;
+}
+

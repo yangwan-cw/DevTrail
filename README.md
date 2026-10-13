@@ -24,6 +24,17 @@ DevTrail 的含义，就是将贯穿整个开发生涯的学习轨迹、技术�
 
 ## 快速开始
 
+### 文档站
+
+在 DevTrail 根目录运行：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm docs:dev
+```
+
+生产构建使用 `pnpm docs:build`，输出目录为 `src/.vuepress/dist/`。
+
 ### 后端服务
 
 ```bash
@@ -68,17 +79,18 @@ curl -X POST http://localhost:8090/apis/execute \
 
 ```text
 DevTrail/
-  docs/                  # VuePress 文档站
+  src/                   # VuePress 文档内容与 .vuepress 配置
+  package.json           # 文档站依赖和构建命令
+  pnpm-lock.yaml         # 依赖锁文件
+  pnpm-workspace.yaml    # pnpm 构建依赖配置
+  tsconfig.json          # TypeScript 配置
   services/
     backend/             # Go 后端服务
       cmd/server/        # 后端启动入口
-      config/            # 配置文件
       internal/          # 后端私有业务代码
-      migrations/        # 数据库迁移脚本
       pkg/               # 后端可复用基础包
     sandbox/             # 代码执行沙箱相关服务
   deploy/                # 部署配置
-  scripts/               # 工程脚本
 ```
 
 ## 部署方案
