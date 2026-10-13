@@ -1,0 +1,19 @@
+// 全局样式入口。页面样式按栏目管理，组件样式按功能管理。
+
+// 全站布局与正文。
+@use "./nav";
+@use "./content";
+
+// 页面专属样式。
+@use "./home";
+@use "./about";
+@use "./project";
+@use "./life";
+
+// 阅读布局与交互组件。
+@use "./sidebar";
+@use "./toc";
+@use "./layout-full";
+@use "./toc-toolbar";
+@use "./ai-floating";
+@use "./footer";

@@ -1,0 +1,200 @@
+// 关于页与项目页共用的作品卡片，调用方指定作用域。
+@mixin styles($scope) {
+  #{$scope} .about-works-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  #{$scope} .about-works-heading h2 {
+    margin-bottom: 0;
+  }
+  
+  #{$scope} .about-works-heading > a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  
+  #{$scope} .about-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  #{$scope} .about-work-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--about-line);
+    border-radius: 16px;
+    box-shadow: 0 7px 25px #17397406;
+    transition: transform .25s, box-shadow .25s;
+  }
+  
+  #{$scope} .about-work-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px #17488712;
+  }
+  
+  #{$scope} .about-work-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 1.55;
+    padding: 20px 16px;
+    border-radius: 11px;
+    color: #2458aa;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #eaf3ff, #bfd8ff);
+  }
+  
+  #{$scope} .about-work-cover--rag {
+    color: #257d76;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #e4f6f1, #b8e6dc);
+  }
+  
+  #{$scope} .about-work-cover--code {
+    color: #6651a6;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #f0ecff, #d4c8fa);
+  }
+  
+  #{$scope} .about-work-caption {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+  
+  #{$scope} .about-work-cover > b {
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+  
+  #{$scope} .about-work-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 0;
+  }
+  
+  #{$scope} .about-work-flow span {
+    padding: 5px 9px;
+    border: 1px solid #ffffffb0;
+    border-radius: 7px;
+    background: #ffffff90;
+    font-size: 11px;
+  }
+  
+  #{$scope} .about-work-flow i {
+    font-style: normal;
+  }
+  
+  #{$scope} .about-work-terminal {
+    display: grid;
+    gap: 4px;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 7px;
+    background: #ffffff90;
+    font-family: monospace;
+    font-size: 11px;
+  }
+  
+  #{$scope} .about-work-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 10px 10px 9px;
+  }
+  
+  #{$scope} .about-work-body h3 {
+    font-size: 16px;
+    margin: 7px 0;
+    line-height: 1.6;
+  }
+  
+  #{$scope} .about-work-body p {
+    color: var(--about-muted);
+    font-size: 13px;
+    margin: 2px 0 12px;
+  }
+  
+  #{$scope} .about-work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: auto 0 17px;
+  }
+  
+  #{$scope} .about-work-tags span {
+    background: #f0f3f8;
+    color: #788292;
+    font-size: 11px;
+    border-radius: 14px;
+    padding: 3px 10px;
+  }
+  
+  #{$scope} .about-work-body > a {
+    align-self: flex-start;
+    border-radius: 22px;
+    background: var(--about-blue);
+    color: #fff;
+    padding: 8px 19px;
+    font-size: 12px;
+    text-decoration: none;
+  }
+  
+  #{$scope} .about-work-body > a span {
+    padding-left: 12px;
+  }
+  
+  #{$scope} .about-work-body > a:hover {
+    background: #074bd0;
+  }
+  
+  [data-theme="dark"] #{$scope} .about-work-tags span {
+    background: #273449;
+    color: #bbc7d8;
+  }
+  
+  @media (max-width: 900px) and (min-width: 701px) {
+    #{$scope} .about-work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 700px) {
+    #{$scope} .about-work-grid {
+      grid-template-columns: 1fr;
+    }
+    #{$scope} .about-work-cover {
+      aspect-ratio: 1.8;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    #{$scope} .about-work-card {
+      transition: none;
+    }
+    #{$scope} .about-work-card:hover {
+      transform: none;
+    }
+  }
+  
+  #{$scope} .about-work-cover--remote {
+    color: #a8622b;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #fff2e4, #f5d1ab);
+  }
+  
+  #{$scope} .about-work-cover--design {
+    color: #247c96;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #e2f6fc, #b5e2ef);
+  }
+  
+  #{$scope} .about-work-cover--web {
+    color: #526681;
+    background: radial-gradient(circle at 90% 10%, #ffffffa0, transparent 55%), linear-gradient(135deg, #edf2f8, #c8d6e7);
+  }
+}
