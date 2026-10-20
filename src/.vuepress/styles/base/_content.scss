@@ -1,0 +1,20 @@
+// 通用正文：强调文字和图片排版。页面专属样式放入对应模块。
+@use "../tokens/theme" as *;
+
+#markdown-content strong {
+  color: $theme-color;
+}
+
+#markdown-content figure {
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+#markdown-content figure > img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 560px);
+  max-height: 60vh;
+  margin-inline: auto;
+  object-fit: contain;
+}

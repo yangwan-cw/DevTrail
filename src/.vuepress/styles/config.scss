@@ -1,2 +1,2 @@
-// VuePress Hope 主题变量：这里放全站级别的主题配置。
-$theme-color: #3eaf7c;
+// VuePress Hope 自动读取的配置入口。
+@forward "./tokens/theme";

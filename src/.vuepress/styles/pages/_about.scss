@@ -1,0 +1,314 @@
+// 关于页：个人介绍、开发活动、生活故事与作品展示。
+@use "../components/work-cards";
+
+.devtrail-about-page {
+  --content-width: 1080px;
+  --wide-content-width: 1080px;
+}
+
+.devtrail-about-page .vp-page-title {
+  display: none;
+}
+
+.devtrail-about-page [vp-content] {
+  max-width: 1080px;
+  padding-top: 0;
+}
+
+.devtrail-about-page .devtrail-about {
+  --devtrail-about-blue: #1765ff;
+  --devtrail-work-accent: var(--devtrail-about-blue);
+  --devtrail-work-muted: var(--devtrail-about-muted);
+  --devtrail-work-border: var(--devtrail-about-line);
+  --devtrail-about-ink: #172030;
+  --devtrail-about-muted: #7e8797;
+  --devtrail-about-line: #e7ecf3;
+  color: var(--devtrail-about-ink);
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.devtrail-about * {
+  box-sizing: border-box;
+}
+
+.devtrail-about .devtrail-about__header {
+  text-align: center;
+  padding: 45px 24px;
+  background: radial-gradient(ellipse at 9% 20%, #e9f5ff, transparent 36%), radial-gradient(ellipse at 93% 7%, #e8f3ff, transparent 38%);
+}
+
+.devtrail-about .devtrail-about__avatar {
+  width: 158px;
+  height: 173px;
+  object-fit: cover;
+  border: 1px solid #edf1f7;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #1a4e8310;
+}
+
+.devtrail-about .devtrail-about__eyebrow {
+  color: var(--devtrail-about-muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.devtrail-about .devtrail-about__header .devtrail-about__eyebrow {
+  margin-top: 22px;
+}
+
+.devtrail-about h1 {
+  font-size: clamp(28px, 4.5vw, 46px);
+  line-height: 1.3;
+  letter-spacing: -1px;
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+
+.devtrail-about .devtrail-about__intro {
+  font-size: 16px;
+  color: var(--devtrail-about-muted);
+  margin: 14px 0 28px;
+}
+
+.devtrail-about .devtrail-about__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 710px;
+  margin: auto;
+  padding: 19px 12px;
+  background: #ffffffc9;
+  border: 1px solid var(--devtrail-about-line);
+  border-radius: 13px;
+  box-shadow: 0 8px 30px #27568b06;
+}
+
+.devtrail-about .devtrail-about__facts > div + div {
+  border-left: 1px solid var(--devtrail-about-line);
+}
+
+.devtrail-about .devtrail-about__facts b {
+  font-size: 15px;
+}
+
+.devtrail-about .devtrail-about__facts small {
+  display: block;
+  color: var(--devtrail-about-muted);
+  font-size: 12px;
+}
+
+.devtrail-about .devtrail-about__links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.devtrail-about .devtrail-about__links a {
+  // 外链箭头继承按钮文字色，保证实色按钮上的对比度。
+  --external-link-c-icon: currentColor;
+
+  border: 1px solid var(--devtrail-about-line);
+  border-radius: 22px;
+  padding: 6px 20px;
+  color: var(--devtrail-about-blue);
+  background: #fff;
+  text-decoration: none;
+}
+
+.devtrail-about .devtrail-about__links a:first-child {
+  background: var(--devtrail-about-blue);
+  color: white;
+  border-color: var(--devtrail-about-blue);
+}
+
+.devtrail-about .devtrail-about__body {
+  padding: 0 30px;
+}
+
+.devtrail-about .devtrail-about__section {
+  padding: 34px 0 28px;
+}
+
+.devtrail-about .devtrail-about__section + .devtrail-about__section {
+  border-top: 1px solid var(--devtrail-about-line);
+}
+
+.devtrail-about h2 {
+  font-size: 29px;
+  line-height: 1.4;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  letter-spacing: -.5px;
+  color: var(--devtrail-about-ink);
+}
+
+.devtrail-about h4 {
+  font-size: 16px;
+  margin-top: 0;
+}
+
+.devtrail-about p {
+  margin: 0 0 16px;
+}
+
+.devtrail-about .devtrail-about__muted {
+  color: var(--devtrail-about-muted);
+  font-size: 13px;
+}
+
+.devtrail-about .devtrail-about__code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.devtrail-about .devtrail-about__code h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.devtrail-about .devtrail-about__code div[class*="language-"] {
+  min-width: 0;
+  margin: 0;
+}
+
+.devtrail-about .devtrail-about__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.devtrail-about .devtrail-about__badges img {
+  max-width: 100%;
+}
+
+.devtrail-about .devtrail-about__activity-panel {
+  border: 1px solid var(--devtrail-about-line);
+  border-radius: 16px;
+  padding: 20px;
+  background: linear-gradient(160deg, #fff, #fafcff);
+}
+
+.devtrail-about .devtrail-about__activity-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.devtrail-about ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  list-style: none;
+  padding: 18px 24px;
+  border: 1px solid var(--devtrail-about-line);
+  border-radius: 16px;
+  background: #fafcff;
+  margin-bottom: 28px;
+}
+
+.devtrail-about li {
+  padding: 9px 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#markdown-content .devtrail-about strong {
+  color: var(--devtrail-about-ink);
+}
+
+.devtrail-about a {
+  color: var(--devtrail-about-blue);
+}
+
+.devtrail-about .devtrail-about__ai p:not(.devtrail-about__eyebrow),
+.devtrail-about .devtrail-about__pet p:not(.devtrail-about__eyebrow) {
+  max-width: 850px;
+}
+
+.devtrail-about .devtrail-about__footer {
+  border-top: 1px solid var(--devtrail-about-line);
+  margin: 0 30px;
+  padding: 23px 0;
+  font-size: 11px;
+  color: var(--devtrail-about-muted);
+}
+
+.devtrail-about a:focus-visible {
+  outline: 3px solid #85b5ff;
+  outline-offset: 4px;
+}
+
+[data-theme="dark"] .devtrail-about {
+  --devtrail-about-ink: #e5eaf3;
+  --devtrail-about-muted: #a2adbd;
+  --devtrail-about-line: #303c50;
+  background: #18202d;
+}
+
+[data-theme="dark"] .devtrail-about .devtrail-about__header {
+  background: radial-gradient(ellipse at 9% 20%, #223852, transparent 40%), radial-gradient(ellipse at 93% 7%, #20334c, transparent 40%);
+}
+
+[data-theme="dark"] .devtrail-about .devtrail-about__facts,
+[data-theme="dark"] .devtrail-about ul,
+[data-theme="dark"] .devtrail-about .devtrail-about__links a:not(:first-child),
+[data-theme="dark"] .devtrail-about .devtrail-about__activity-panel {
+  background: #1d2838;
+}
+
+@media (max-width: 700px) {
+  .devtrail-about .devtrail-about__header {
+    padding: 30px 16px;
+  }
+
+  .devtrail-about .devtrail-about__avatar {
+    width: 125px;
+    height: 137px;
+  }
+
+  .devtrail-about .devtrail-about__intro {
+    font-size: 13px;
+  }
+
+  .devtrail-about .devtrail-about__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 0;
+  }
+
+  .devtrail-about .devtrail-about__facts > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .devtrail-about .devtrail-about__body {
+    padding: 0 20px;
+  }
+
+  .devtrail-about .devtrail-about__code,
+  .devtrail-about ul {
+    grid-template-columns: 1fr;
+  }
+
+  .devtrail-about h2 {
+    font-size: 25px;
+  }
+
+  .devtrail-about .devtrail-about__activity-panel {
+    padding: 10px;
+  }
+
+  .devtrail-about .devtrail-about__footer {
+    margin: 0 20px;
+  }
+}
+
+// 关于页作品展示。
+@include work-cards.styles(".devtrail-about");

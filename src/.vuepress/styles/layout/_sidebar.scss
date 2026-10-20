@@ -1,0 +1,13 @@
+// 侧边栏分组：默认展开由 sidebar.ts 的 expanded 配置控制，这里只处理视觉箭头。
+.vp-sidebar {
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--vp-c-border) 38%, transparent);
+}
+
+.vp-sidebar-header .vp-arrow {
+  display: none;
+}
+
+// 同时隐藏由页面 frontmatter 继承的侧边栏图标。
+.vp-sidebar .vp-icon {
+  display: none !important;
+}
