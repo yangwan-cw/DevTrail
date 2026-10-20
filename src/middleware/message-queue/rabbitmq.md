@@ -5,7 +5,15 @@ icon: messages-square
 
 # RabbitMQ
 
-这里用于整理 RabbitMQ 的安装、交换机、队列、路由、确认机制和排障记录。
+RabbitMq
+
+
+## 为什么出现 MQ
+
+## MQ 的历史
+
+
+## 什么是MQ
 
 ## 部署与集群
 

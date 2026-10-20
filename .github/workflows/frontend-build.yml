@@ -49,6 +49,8 @@ jobs:
 
       - name: Build frontend
         run: pnpm docs:build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Package frontend dist
         run: tar -czf dist.tar.gz -C src/.vuepress/dist .
