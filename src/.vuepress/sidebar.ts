@@ -1367,7 +1367,29 @@ export default sidebar({
             ],
         },
     ],
-    "/algorithms/": false,
+    "/algorithms/": [
+        {
+            text: "数据结构",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "data-structures/adjacency-list",
+                "data-structures/reverse-adjacency-list",
+                "data-structures/graph",
+                "data-structures/dag",
+            ],
+        },
+        {
+            text: "算法",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "topological-sort",
+                "dfs",
+                "kahn",
+            ],
+        },
+    ],
     "/projects/": [
         {
             text: "FlowX",
