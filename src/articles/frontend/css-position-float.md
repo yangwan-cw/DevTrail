@@ -176,6 +176,50 @@ update();
 
 前两种方式的父容器边框盒高度均为 4px，第三种为 104px。外层 `.stage` 建立 BFC，是为了让局部实验不影响周围内容；它不替内部 `.gallery` 自动包住浮动。
 
+## relative 为什么不会把后面的元素推开
+
+相对定位先参与正常布局，再按偏移改变呈现位置。它原有布局占位仍保留；后续盒子不会按偏移后的新位置重新排布。
+
+绝对定位则不保留同样的正常流占位。因此“向下移动 40px”在 relative 和 absolute 下会产生不同的周围布局结果。
+
+### 实验：同样移动，普通流关系不同
+
+::: sandpack#static 正常流占位与定位偏移
+
+@file /index.html [active]
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正常流实验</title>
+<style>
+body { margin: 16px; font: 16px/1.6 sans-serif; }
+#stage { position: relative; display: flow-root; min-height: 190px; margin-top: 12px; border: 2px solid #777; }
+#first { height: 60px; background: #d9eee5; top: 40px; }
+#second { height: 60px; background: #f7e6b5; }
+output { display: block; }
+</style>
+<label>第一个元素 <select id="mode"><option>static</option><option>relative</option><option>absolute</option></select></label>
+<div id="stage"><div id="first">第一个盒子</div><div id="second">第二个盒子</div></div>
+<output id="result"></output>
+<script type="module">
+const mode = document.querySelector('#mode');
+const first = document.querySelector('#first');
+const second = document.querySelector('#second');
+function update() {
+  first.style.position = mode.value;
+  const top = document.querySelector('#stage').getBoundingClientRect().top + 2;
+  document.querySelector('#result').textContent = `第二个盒子相对内容顶部：${second.getBoundingClientRect().top - top}px`;
+}
+mode.addEventListener('change', update);
+update();
+</script></html>
+```
+
+:::
+
+static 与 relative 下，第二个盒子都在 60px 位置。relative 只是把第一个盒子向下显示，可能重叠；absolute 下第二个盒子来到 0px，因为第一个盒子不再贡献原有正常流占位。
+
 ## 子绝父相：给覆盖元素稳定的定位依据
 
 商品卡片右上角有个“新品”标签。它属于卡片，但不应该把标题向下挤。这里需要覆盖，不是环绕或横向排列。

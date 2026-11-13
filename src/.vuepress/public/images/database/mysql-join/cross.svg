@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-labelledby="title desc"><title id="title">CROSS JOIN 的合理用途：生成部门 × 状态模板</title><desc id="desc">3 个部门 × 2 种状态 = 6 种组合；模板组合不等于已有业务记录。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="460" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">CROSS JOIN 的合理用途：生成部门 × 状态模板</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">3 个部门 × 2 种状态 = 6 种组合；模板组合不等于已有业务记录。</text>
+<text x="30" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">部门</text>
+<rect x="30" y="145" width="170" height="152" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="145" width="170" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">department</text>
+<rect x="31" y="183" width="168" height="37" fill="#fff"/>
+<text x="40" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<rect x="31" y="221" width="168" height="37" fill="#fff"/>
+<text x="40" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">产品部</text>
+<rect x="31" y="259" width="168" height="37" fill="#fff"/>
+<text x="40" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">市场部</text>
+<text x="235" y="233" font-size="36" fill="#64748b" font-weight="400" text-anchor="start">×</text>
+<text x="285" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">状态</text>
+<rect x="285" y="145" width="150" height="114" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="285" y="145" width="150" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="295" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">status</text>
+<rect x="286" y="183" width="148" height="37" fill="#fff"/>
+<text x="295" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="286" y="221" width="148" height="37" fill="#fff"/>
+<text x="295" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">unpaid</text>
+<path d="M465,230 L560,230" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="610" y="115" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">完整组合</text>
+<rect x="610" y="130" width="400" height="266" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="610" y="130" width="400" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="620" y="155" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">department</text>
+<text x="800" y="155" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">status</text>
+<rect x="611" y="168" width="398" height="37" fill="#fff"/>
+<text x="620" y="193" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<text x="800" y="193" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="611" y="206" width="398" height="37" fill="#fff"/>
+<text x="620" y="231" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<text x="800" y="231" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">unpaid</text>
+<rect x="611" y="244" width="398" height="37" fill="#fff"/>
+<text x="620" y="269" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">产品部</text>
+<text x="800" y="269" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="611" y="282" width="398" height="37" fill="#fff"/>
+<text x="620" y="307" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">产品部</text>
+<text x="800" y="307" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">unpaid</text>
+<rect x="611" y="320" width="398" height="37" fill="#fff"/>
+<text x="620" y="345" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">市场部</text>
+<text x="800" y="345" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="611" y="358" width="398" height="37" fill="#fff"/>
+<text x="620" y="383" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">市场部</text>
+<text x="800" y="383" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">unpaid</text>
+<text x="30" y="433" font-size="17" fill="#475569" font-weight="400" text-anchor="start">适合报表补齐维度、日期与类别组合等明确需求，不是默认的关联方式。</text>
+</g></svg>

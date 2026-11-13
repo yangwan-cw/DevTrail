@@ -216,9 +216,3 @@ document.querySelector('#mode').addEventListener('change', run); run();
 ```
 
 :::
-
-## 推演练习：别先运行，先写接收者
-
-面对 `factory.call(a).reader.call(b)`，先求factory.call(a)返回什么；若返回普通函数，后一个call可以为它提供b；若返回箭头，读取的this可能仍来自factory执行时的a。表达式长不改变规则，只是增加了中间值。
-
-调试时记录函数种类、创建位置、最终调用表达式、严格性和实际接收者。this是调用契约的一部分，不是会随机漂移的全局变量。

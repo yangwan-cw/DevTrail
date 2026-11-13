@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc"><title id="title">匹配矩阵：5 × 3 个候选配对，只有 3 对成立</title><desc id="desc">按 e.department_id = d.id 判断；TRUE 才算匹配，FALSE 与 UNKNOWN 都不匹配。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="510" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">匹配矩阵：5 × 3 个候选配对，只有 3 对成立</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">按 e.department_id = d.id 判断；TRUE 才算匹配，FALSE 与 UNKNOWN 都不匹配。</text>
+<text x="450" y="135" font-size="19" fill="#1e40af" font-weight="600" text-anchor="middle">10 研发部</text>
+<text x="655" y="135" font-size="19" fill="#1e40af" font-weight="600" text-anchor="middle">20 产品部</text>
+<text x="860" y="135" font-size="19" fill="#1e40af" font-weight="600" text-anchor="middle">30 市场部</text>
+<text x="35" y="186" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">1 张三 / 10</text>
+<rect x="355" y="155" width="185" height="44" rx="9" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="447" y="184" font-size="18" fill="#166534" font-weight="500" text-anchor="middle">匹配</text>
+<rect x="560" y="155" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="652" y="184" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<rect x="765" y="155" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="857" y="184" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<text x="35" y="238" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">2 李四 / 10</text>
+<rect x="355" y="207" width="185" height="44" rx="9" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="447" y="236" font-size="18" fill="#166534" font-weight="500" text-anchor="middle">匹配</text>
+<rect x="560" y="207" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="652" y="236" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<rect x="765" y="207" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="857" y="236" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<text x="35" y="290" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">3 王五 / 20</text>
+<rect x="355" y="259" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="447" y="288" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<rect x="560" y="259" width="185" height="44" rx="9" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="652" y="288" font-size="18" fill="#166534" font-weight="500" text-anchor="middle">匹配</text>
+<rect x="765" y="259" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="857" y="288" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<text x="35" y="342" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">4 赵六 / NULL</text>
+<rect x="355" y="311" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="447" y="340" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">UNKNOWN</text>
+<rect x="560" y="311" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="652" y="340" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">UNKNOWN</text>
+<rect x="765" y="311" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="857" y="340" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">UNKNOWN</text>
+<text x="35" y="394" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">5 钱七 / 99</text>
+<rect x="355" y="363" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="447" y="392" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<rect x="560" y="363" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="652" y="392" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<rect x="765" y="363" width="185" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="857" y="392" font-size="18" fill="#64748b" font-weight="500" text-anchor="middle">不匹配</text>
+<text x="30" y="483" font-size="17" fill="#475569" font-weight="400" text-anchor="start">这是解释连接含义的逻辑图，不表示优化器一定真的计算全部 15 对。</text>
+</g></svg>

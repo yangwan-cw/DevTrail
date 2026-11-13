@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc"><title id="title">笛卡尔积：没有关系约束，所有行两两组合</title><desc id="desc">5 名员工 × 3 个部门 = 15 行，不表示这 15 对都有真实业务关系。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="510" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">笛卡尔积：没有关系约束，所有行两两组合</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">5 名员工 × 3 个部门 = 15 行，不表示这 15 对都有真实业务关系。</text>
+<text x="450" y="135" font-size="20" fill="#1e40af" font-weight="600" text-anchor="middle">研发部</text>
+<text x="655" y="135" font-size="20" fill="#1e40af" font-weight="600" text-anchor="middle">产品部</text>
+<text x="860" y="135" font-size="20" fill="#1e40af" font-weight="600" text-anchor="middle">市场部</text>
+<text x="35" y="185" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">1 张三</text>
+<rect x="355" y="155" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="447" y="183" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="560" y="155" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="652" y="183" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="765" y="155" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="857" y="183" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<text x="35" y="237" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">2 李四</text>
+<rect x="355" y="207" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="447" y="235" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="560" y="207" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="652" y="235" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="765" y="207" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="857" y="235" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<text x="35" y="289" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">3 王五</text>
+<rect x="355" y="259" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="447" y="287" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="560" y="259" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="652" y="287" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="765" y="259" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="857" y="287" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<text x="35" y="341" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">4 赵六</text>
+<rect x="355" y="311" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="447" y="339" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="560" y="311" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="652" y="339" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="765" y="311" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="857" y="339" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<text x="35" y="393" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">5 钱七</text>
+<rect x="355" y="363" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="447" y="391" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="560" y="363" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="652" y="391" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<rect x="765" y="363" width="185" height="44" rx="9" fill="#fff7ed" stroke="#cbd5e1"/>
+<text x="857" y="391" font-size="18" fill="#b45309" font-weight="500" text-anchor="middle">组合 +1</text>
+<text x="30" y="483" font-size="17" fill="#475569" font-weight="400" text-anchor="start">业务连接遗漏 ON 容易意外膨胀；CROSS JOIN 则用于主动生成完整组合。</text>
+</g></svg>

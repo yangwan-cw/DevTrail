@@ -36,7 +36,7 @@ export default sidebar({
             text: "前端",
             prefix: "frontend/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "it-career-growth",
                 {text: "前端-重新认识", link: "rediscover-frontend"},
@@ -48,7 +48,7 @@ export default sidebar({
                 {text: "前端-Css-文字与选择器", link: "css-text-selectors"},
                 {text: "前端-Css-层叠优先级与继承", link: "css-cascade-box"},
                 {text: "前端-Css-盒模型与尺寸计算", link: "css-box-sizing"},
-                {text: "前端-Css-普通流与布局上下文", link: "css-normal-flow"},
+                {text: "前端-Css-显示类型与普通文档流", link: "css-normal-flow"},
                 {text: "前端-Css-外边距折叠", link: "css-margin-collapse"},
                 {text: "前端-Css-间距与背景", link: "css-spacing-background"},
                 {text: "前端-Css-列表表格与表单", link: "css-lists-forms-tables"},
@@ -56,19 +56,13 @@ export default sidebar({
                 {text: "前端-Css-定位与浮动", link: "css-position-float"},
                 {text: "前端-Css-定位与包含块", link: "css-containing-block"},
                 {text: "前端-Css-层叠上下文与z-index", link: "css-stacking-context"},
-                {text: "前端-Css-BFC与布局边界", link: "css-bfc"},
                 {text: "前端-Css-Flex布局", link: "css-flex-projects"},
                 {text: "前端-Css-Grid布局", link: "css-grid"},
                 {text: "前端-Css-响应式与单位", link: "css-responsive"},
                 {text: "前端-Css-变换与动画", link: "css-transform-animation"},
-                {text: "前端-Css-渲染与动画性能", link: "css-rendering-animation"},
-                {text: "前端-Css-页面结构", link: "css-project-structure"},
-                {text: "前端-Css-内容组件", link: "css-project-content"},
-                {text: "前端-Css-页面整合", link: "css-project-integration"},
                 {text: "前端-Css-函数与响应式", link: "css-functions-bfc-media"},
                 {text: "前端-Css-单位与预处理器", link: "css-units-less-viewport"},
                 {text: "前端-Css-移动适配与Grid", link: "css-mobile-grid-project"},
-                {text: "前端-JavaScript-知识主线", link: "javascript"},
                 {text: "前端-JavaScript-基础语法与运行环境", link: "javascript-runtime"},
                 {text: "前端-JavaScript-数据类型与数值边界", link: "javascript-types"},
                 {text: "前端-JavaScript-类型转换与运算符", link: "javascript-coercion"},
@@ -176,7 +170,7 @@ export default sidebar({
             text: "Figma",
             prefix: "figma/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
 
                 "b-end-design/what-is-b-end",
@@ -191,7 +185,7 @@ export default sidebar({
             text: "微服务实践",
             prefix: "microservices-practice/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "",
                 {text: "Spring Boot 基础", link: "chapter-02-spring-boot-basics"},
@@ -214,34 +208,53 @@ export default sidebar({
             ],
         },
         {
+            text: "Rea Ai",
+            prefix: "rea/",
+            collapsible: true,
+            expanded: false,
+            children: [
+                {text: "Rea 是什么", link: "whatRea"}
+            ],
+        },
+        {
             text: "Rust",
             prefix: "rust/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 {text: "Rust-变量", link: "variables"},
                 {text: "Rust-数据类型", link: "data-types"},
             ],
         },
         {
-            text: "Neovim",
-            prefix: "neovim/",
+            text: "Ghostty + Nvim 配置",
+            prefix: "ghostty-nvim/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
-                "",
-                {text: "Neovim-从0到1安装与配置结构", link: "install-structure"},
-                {text: "Neovim-基础设置与快捷键", link: "basic-keymaps"},
-                {text: "Neovim-文件树与搜索", link: "file-tree-search"},
-                {text: "Neovim-界面与编辑增强", link: "ui-editing"},
-                {text: "Neovim-LSP、补全、诊断、Rust 与 AI", link: "lsp-completion-rust-ai"},
+                {text: "概述", link: ""},
+                {text: "Ghostty 的安装", link: "ghostty-install"},
+                {text: "Zsh", link: "zsh"},
+                {text: "Starship", link: "starship"},
+                {text: "Nerd Fonts", link: "nerd-fonts"},
+                {text: "Desert", link: "desert"},
+                {text: "终端增强工具", link: "terminal-tools"},
+                {text: "Neovim 与 Lua", link: "neovim-lua"},
+                {text: "Nvim 的基础配置", link: "neovim-basics"},
+                {text: "安装 lazy.nvim 和主题", link: "neovim-lazy-theme"},
+                {text: "Snacks Dashboard 启动页", link: "neovim-dashboard"},
+                {text: "lualine.nvim 状态栏", link: "neovim-lualine"},
+                {text: "neo-tree.nvim 文件侧边栏", link: "neovim-neo-tree"},
+                {text: "oil.nvim 目录编辑器", link: "neovim-oil"},
+                {text: "Snacks Picker 搜索与导航", link: "neovim-snacks-picker"},
+                {text: "flash.nvim 快速跳转", link: "neovim-flash"},
             ],
         },
         {
             text: "IDEA",
             prefix: "IDEA/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "idea-tips",
                 "production-debugging",
@@ -252,7 +265,7 @@ export default sidebar({
             text: "故障日记",
             prefix: "heisenbug/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "curl-broken",
             ],
@@ -261,7 +274,7 @@ export default sidebar({
             text: "3D",
             prefix: "3d/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "blender/00-入门",
                 "blender/01-操作",
@@ -274,11 +287,992 @@ export default sidebar({
         },
     ],
     "/engineering-practice/": [
+{
+    "text": "计算机网络",
+    "prefix": "computer-network/",
+    "collapsible": true,
+    "expanded": false,
+    "children": [
+        {
+            "text": "网络基础理论",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "计算机网络定义与分类（LAN、WAN、MAN、PAN）",
+                    "link": "/engineering-practice/computer-network/16-01.html"
+                },
+                {
+                    "text": "互联网、内网、外网、专网、VPN、SD-WAN",
+                    "link": "/engineering-practice/computer-network/16-02.html"
+                },
+                {
+                    "text": "客户端/服务器（C/S）、浏览器/服务器（B/S）",
+                    "link": "/engineering-practice/computer-network/16-03.html"
+                },
+                {
+                    "text": "OSI 七层模型及各层职责",
+                    "link": "/engineering-practice/computer-network/16-04.html"
+                },
+                {
+                    "text": "TCP/IP 四层模型和五层教学模型",
+                    "link": "/engineering-practice/computer-network/16-05.html"
+                },
+                {
+                    "text": "协议、接口、服务、封装与解封装",
+                    "link": "/engineering-practice/computer-network/16-06.html"
+                },
+                {
+                    "text": "单播、广播、多播、任播",
+                    "link": "/engineering-practice/computer-network/16-07.html"
+                },
+                {
+                    "text": "电路交换、报文交换、分组交换",
+                    "link": "/engineering-practice/computer-network/16-08.html"
+                },
+                {
+                    "text": "带宽、吞吐量、时延、抖动、丢包率",
+                    "link": "/engineering-practice/computer-network/16-09.html"
+                },
+                {
+                    "text": "RTT、BDP、MTU、MSS、QoS",
+                    "link": "/engineering-practice/computer-network/16-10.html"
+                },
+                {
+                    "text": "网络拓扑：星型、环型、总线、网状",
+                    "link": "/engineering-practice/computer-network/16-11.html"
+                },
+                {
+                    "text": "标准组织：IEEE、IETF、RFC、ISO",
+                    "link": "/engineering-practice/computer-network/16-12.html"
+                }
+            ]
+        },
+        {
+            "text": "物理层",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "比特、波特、码元、信道与频谱",
+                    "link": "/engineering-practice/computer-network/17-01.html"
+                },
+                {
+                    "text": "模拟信号与数字信号",
+                    "link": "/engineering-practice/computer-network/17-02.html"
+                },
+                {
+                    "text": "单工、半双工、全双工通信",
+                    "link": "/engineering-practice/computer-network/17-03.html"
+                },
+                {
+                    "text": "双绞线、同轴电缆、单模/多模光纤",
+                    "link": "/engineering-practice/computer-network/17-04.html"
+                },
+                {
+                    "text": "RJ45、SFP、SFP+、QSFP 光模块",
+                    "link": "/engineering-practice/computer-network/17-05.html"
+                },
+                {
+                    "text": "网卡、网口速率与自动协商",
+                    "link": "/engineering-practice/computer-network/17-06.html"
+                },
+                {
+                    "text": "曼彻斯特编码、线路编码",
+                    "link": "/engineering-practice/computer-network/17-07.html"
+                },
+                {
+                    "text": "调制与解调、复用与解复用",
+                    "link": "/engineering-practice/computer-network/17-08.html"
+                },
+                {
+                    "text": "FDM、TDM、WDM、CDM",
+                    "link": "/engineering-practice/computer-network/17-09.html"
+                },
+                {
+                    "text": "奈奎斯特定理、香农定理",
+                    "link": "/engineering-practice/computer-network/17-10.html"
+                },
+                {
+                    "text": "误码率、信噪比、链路预算",
+                    "link": "/engineering-practice/computer-network/17-11.html"
+                },
+                {
+                    "text": "PoE、链路聚合基础",
+                    "link": "/engineering-practice/computer-network/17-12.html"
+                }
+            ]
+        },
+        {
+            "text": "数据链路层",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "以太网帧结构、以太类型 EtherType",
+                    "link": "/engineering-practice/computer-network/18-01.html"
+                },
+                {
+                    "text": "MAC 地址与 MAC 学习",
+                    "link": "/engineering-practice/computer-network/18-02.html"
+                },
+                {
+                    "text": "交换机转发表（CAM/FDB）",
+                    "link": "/engineering-practice/computer-network/18-03.html"
+                },
+                {
+                    "text": "交换机与集线器区别",
+                    "link": "/engineering-practice/computer-network/18-04.html"
+                },
+                {
+                    "text": "碰撞域与广播域",
+                    "link": "/engineering-practice/computer-network/18-05.html"
+                },
+                {
+                    "text": "CRC 校验与差错检测",
+                    "link": "/engineering-practice/computer-network/18-06.html"
+                },
+                {
+                    "text": "ARP、ARP 缓存、ARP 欺骗",
+                    "link": "/engineering-practice/computer-network/18-07.html"
+                },
+                {
+                    "text": "VLAN、802.1Q Tag、Access/Trunk",
+                    "link": "/engineering-practice/computer-network/18-08.html"
+                },
+                {
+                    "text": "Native VLAN、QinQ",
+                    "link": "/engineering-practice/computer-network/18-09.html"
+                },
+                {
+                    "text": "STP、RSTP、MSTP 环路防护",
+                    "link": "/engineering-practice/computer-network/18-10.html"
+                },
+                {
+                    "text": "LACP、Bonding、链路聚合",
+                    "link": "/engineering-practice/computer-network/18-11.html"
+                },
+                {
+                    "text": "LLDP、端口镜像 SPAN",
+                    "link": "/engineering-practice/computer-network/18-12.html"
+                },
+                {
+                    "text": "802.1X 接入认证",
+                    "link": "/engineering-practice/computer-network/18-13.html"
+                },
+                {
+                    "text": "以太网流控与巨帧 Jumbo Frame",
+                    "link": "/engineering-practice/computer-network/18-14.html"
+                }
+            ]
+        },
+        {
+            "text": "网络层与 IP 寻址",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "IPv4 报文头、TTL、协议号、分片",
+                    "link": "/engineering-practice/computer-network/19-01.html"
+                },
+                {
+                    "text": "IPv4 地址分类和 CIDR 无类别编址",
+                    "link": "/engineering-practice/computer-network/19-02.html"
+                },
+                {
+                    "text": "子网掩码、网络地址、广播地址",
+                    "link": "/engineering-practice/computer-network/19-03.html"
+                },
+                {
+                    "text": "VLSM、子网划分与地址规划",
+                    "link": "/engineering-practice/computer-network/19-04.html"
+                },
+                {
+                    "text": "公网 IP、私网 IP、环回地址、链路本地地址",
+                    "link": "/engineering-practice/computer-network/19-05.html"
+                },
+                {
+                    "text": "默认网关、路由表、最长前缀匹配",
+                    "link": "/engineering-practice/computer-network/19-06.html"
+                },
+                {
+                    "text": "静态路由、默认路由、策略路由",
+                    "link": "/engineering-practice/computer-network/19-07.html"
+                },
+                {
+                    "text": "ICMP、Ping、Traceroute 原理",
+                    "link": "/engineering-practice/computer-network/19-08.html"
+                },
+                {
+                    "text": "ARP 与 IPv6 邻居发现 ND 的区别",
+                    "link": "/engineering-practice/computer-network/19-09.html"
+                },
+                {
+                    "text": "NAT、SNAT、DNAT、PAT",
+                    "link": "/engineering-practice/computer-network/19-10.html"
+                },
+                {
+                    "text": "IPv6 地址、前缀、SLAAC、DHCPv6",
+                    "link": "/engineering-practice/computer-network/19-11.html"
+                },
+                {
+                    "text": "IPv6 ICMPv6、NDP、路由通告 RA",
+                    "link": "/engineering-practice/computer-network/19-12.html"
+                },
+                {
+                    "text": "IPsec、GRE、IP-in-IP 隧道",
+                    "link": "/engineering-practice/computer-network/19-13.html"
+                },
+                {
+                    "text": "VRF、PBR、ECMP",
+                    "link": "/engineering-practice/computer-network/19-14.html"
+                }
+            ]
+        },
+        {
+            "text": "路由与交换",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "路由器工作原理、转发平面与控制平面",
+                    "link": "/engineering-practice/computer-network/20-01.html"
+                },
+                {
+                    "text": "直连路由、静态路由、动态路由",
+                    "link": "/engineering-practice/computer-network/20-02.html"
+                },
+                {
+                    "text": "RIP 距离矢量路由协议",
+                    "link": "/engineering-practice/computer-network/20-03.html"
+                },
+                {
+                    "text": "OSPF 链路状态、Area、LSA、邻接关系",
+                    "link": "/engineering-practice/computer-network/20-04.html"
+                },
+                {
+                    "text": "IS-IS 路由协议",
+                    "link": "/engineering-practice/computer-network/20-05.html"
+                },
+                {
+                    "text": "BGP、AS、eBGP、iBGP、路由属性",
+                    "link": "/engineering-practice/computer-network/20-06.html"
+                },
+                {
+                    "text": "路由收敛、路由重分发、路由汇总",
+                    "link": "/engineering-practice/computer-network/20-07.html"
+                },
+                {
+                    "text": "路由环路及其防范",
+                    "link": "/engineering-practice/computer-network/20-08.html"
+                },
+                {
+                    "text": "BFD 快速故障检测",
+                    "link": "/engineering-practice/computer-network/20-09.html"
+                },
+                {
+                    "text": "VRRP 虚拟网关冗余",
+                    "link": "/engineering-practice/computer-network/20-10.html"
+                },
+                {
+                    "text": "ECMP 等价多路径",
+                    "link": "/engineering-practice/computer-network/20-11.html"
+                },
+                {
+                    "text": "VXLAN、EVPN 数据中心网络",
+                    "link": "/engineering-practice/computer-network/20-12.html"
+                },
+                {
+                    "text": "MPLS、标签转发与 VPN",
+                    "link": "/engineering-practice/computer-network/20-13.html"
+                },
+                {
+                    "text": "ACL 与交换机三层转发",
+                    "link": "/engineering-practice/computer-network/20-14.html"
+                }
+            ]
+        },
+        {
+            "text": "传输层",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "TCP 与 UDP 区别及使用场景",
+                    "link": "/engineering-practice/computer-network/21-01.html"
+                },
+                {
+                    "text": "TCP 三次握手、四次挥手",
+                    "link": "/engineering-practice/computer-network/21-02.html"
+                },
+                {
+                    "text": "TCP 报文头、序列号、确认号",
+                    "link": "/engineering-practice/computer-network/21-03.html"
+                },
+                {
+                    "text": "SYN、ACK、FIN、RST、PSH 标志",
+                    "link": "/engineering-practice/computer-network/21-04.html"
+                },
+                {
+                    "text": "TCP 状态机：LISTEN、ESTABLISHED、TIME_WAIT 等",
+                    "link": "/engineering-practice/computer-network/21-05.html"
+                },
+                {
+                    "text": "可靠传输、重传机制、RTO",
+                    "link": "/engineering-practice/computer-network/21-06.html"
+                },
+                {
+                    "text": "滑动窗口、流量控制、零窗口",
+                    "link": "/engineering-practice/computer-network/21-07.html"
+                },
+                {
+                    "text": "拥塞控制、慢启动、拥塞避免",
+                    "link": "/engineering-practice/computer-network/21-08.html"
+                },
+                {
+                    "text": "快重传、快恢复、SACK",
+                    "link": "/engineering-practice/computer-network/21-09.html"
+                },
+                {
+                    "text": "拥塞控制算法 Reno、CUBIC、BBR",
+                    "link": "/engineering-practice/computer-network/21-10.html"
+                },
+                {
+                    "text": "延迟 ACK、Nagle、TCP Keepalive",
+                    "link": "/engineering-practice/computer-network/21-11.html"
+                },
+                {
+                    "text": "粘包与拆包的应用层边界问题",
+                    "link": "/engineering-practice/computer-network/21-12.html"
+                },
+                {
+                    "text": "UDP 数据报、校验和、超时处理",
+                    "link": "/engineering-practice/computer-network/21-13.html"
+                },
+                {
+                    "text": "QUIC、HTTP/3 基础",
+                    "link": "/engineering-practice/computer-network/21-14.html"
+                },
+                {
+                    "text": "Socket、端口、多路复用、连接复用",
+                    "link": "/engineering-practice/computer-network/21-15.html"
+                }
+            ]
+        },
+        {
+            "text": "应用层协议",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "HTTP/1.0、HTTP/1.1、HTTP/2、HTTP/3",
+                    "link": "/engineering-practice/computer-network/22-01.html"
+                },
+                {
+                    "text": "GET、POST、PUT、PATCH、DELETE、HEAD",
+                    "link": "/engineering-practice/computer-network/22-02.html"
+                },
+                {
+                    "text": "HTTP 状态码、请求头、响应头",
+                    "link": "/engineering-practice/computer-network/22-03.html"
+                },
+                {
+                    "text": "URI、URL、路径、查询参数",
+                    "link": "/engineering-practice/computer-network/22-04.html"
+                },
+                {
+                    "text": "Cookie、Session、JWT、Token",
+                    "link": "/engineering-practice/computer-network/22-05.html"
+                },
+                {
+                    "text": "HTTPS、TLS 握手、证书链",
+                    "link": "/engineering-practice/computer-network/22-06.html"
+                },
+                {
+                    "text": "DNS 解析、递归查询、迭代查询",
+                    "link": "/engineering-practice/computer-network/22-07.html"
+                },
+                {
+                    "text": "DNS A、AAAA、CNAME、MX、TXT、NS、SRV 记录",
+                    "link": "/engineering-practice/computer-network/22-08.html"
+                },
+                {
+                    "text": "DNS TTL、缓存、分流与故障",
+                    "link": "/engineering-practice/computer-network/22-09.html"
+                },
+                {
+                    "text": "DHCP DORA 流程、租约",
+                    "link": "/engineering-practice/computer-network/22-10.html"
+                },
+                {
+                    "text": "FTP、SFTP、TFTP、SCP",
+                    "link": "/engineering-practice/computer-network/22-11.html"
+                },
+                {
+                    "text": "SSH、Telnet、RDP",
+                    "link": "/engineering-practice/computer-network/22-12.html"
+                },
+                {
+                    "text": "SMTP、POP3、IMAP",
+                    "link": "/engineering-practice/computer-network/22-13.html"
+                },
+                {
+                    "text": "NTP、SNMP、Syslog",
+                    "link": "/engineering-practice/computer-network/22-14.html"
+                },
+                {
+                    "text": "WebSocket、SSE、gRPC、REST API",
+                    "link": "/engineering-practice/computer-network/22-15.html"
+                },
+                {
+                    "text": "NFS、SMB/CIFS 文件共享",
+                    "link": "/engineering-practice/computer-network/22-16.html"
+                }
+            ]
+        },
+        {
+            "text": "网络安全",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "CIA 机密性、完整性、可用性",
+                    "link": "/engineering-practice/computer-network/23-01.html"
+                },
+                {
+                    "text": "对称加密、非对称加密、哈希、数字签名",
+                    "link": "/engineering-practice/computer-network/23-02.html"
+                },
+                {
+                    "text": "TLS、CA、CSR、X.509 证书",
+                    "link": "/engineering-practice/computer-network/23-03.html"
+                },
+                {
+                    "text": "HTTPS 单向认证和 mTLS 双向认证",
+                    "link": "/engineering-practice/computer-network/23-04.html"
+                },
+                {
+                    "text": "防火墙、状态检测、ACL、WAF",
+                    "link": "/engineering-practice/computer-network/23-05.html"
+                },
+                {
+                    "text": "零信任、最小权限原则",
+                    "link": "/engineering-practice/computer-network/23-06.html"
+                },
+                {
+                    "text": "VPN、IPsec、WireGuard、SSL VPN",
+                    "link": "/engineering-practice/computer-network/23-07.html"
+                },
+                {
+                    "text": "SSH 密钥认证与主机验证",
+                    "link": "/engineering-practice/computer-network/23-08.html"
+                },
+                {
+                    "text": "身份认证、OAuth 2.0、OIDC、JWT",
+                    "link": "/engineering-practice/computer-network/23-09.html"
+                },
+                {
+                    "text": "CORS、CSRF、SSRF、XSS 基础",
+                    "link": "/engineering-practice/computer-network/23-10.html"
+                },
+                {
+                    "text": "DNS 污染、ARP 欺骗、中间人攻击",
+                    "link": "/engineering-practice/computer-network/23-11.html"
+                },
+                {
+                    "text": "DDoS、SYN Flood、连接耗尽",
+                    "link": "/engineering-practice/computer-network/23-12.html"
+                },
+                {
+                    "text": "端口扫描、暴露面、网络隔离",
+                    "link": "/engineering-practice/computer-network/23-13.html"
+                },
+                {
+                    "text": "安全组、NetworkPolicy、微隔离",
+                    "link": "/engineering-practice/computer-network/23-14.html"
+                },
+                {
+                    "text": "证书轮换、密钥管理、审计日志",
+                    "link": "/engineering-practice/computer-network/23-15.html"
+                }
+            ]
+        },
+        {
+            "text": "Linux 网络",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "ip addr、ip link、ip route、ip rule",
+                    "link": "/engineering-practice/computer-network/24-01.html"
+                },
+                {
+                    "text": "ss、lsof、netstat、route",
+                    "link": "/engineering-practice/computer-network/24-02.html"
+                },
+                {
+                    "text": "ping、traceroute、tracepath、mtr",
+                    "link": "/engineering-practice/computer-network/24-03.html"
+                },
+                {
+                    "text": "curl、wget、openssl s_client",
+                    "link": "/engineering-practice/computer-network/24-04.html"
+                },
+                {
+                    "text": "dig、nslookup、resolvectl",
+                    "link": "/engineering-practice/computer-network/24-05.html"
+                },
+                {
+                    "text": "tcpdump、Wireshark 抓包分析",
+                    "link": "/engineering-practice/computer-network/24-06.html"
+                },
+                {
+                    "text": "ethtool 网卡速率、双工与驱动",
+                    "link": "/engineering-practice/computer-network/24-07.html"
+                },
+                {
+                    "text": "nmcli、Netplan、systemd-networkd",
+                    "link": "/engineering-practice/computer-network/24-08.html"
+                },
+                {
+                    "text": "iptables、nftables、firewalld、UFW",
+                    "link": "/engineering-practice/computer-network/24-09.html"
+                },
+                {
+                    "text": "conntrack 连接跟踪与状态表",
+                    "link": "/engineering-practice/computer-network/24-10.html"
+                },
+                {
+                    "text": "Linux Network Namespace、veth、bridge",
+                    "link": "/engineering-practice/computer-network/24-11.html"
+                },
+                {
+                    "text": "tun/tap、网桥、Bonding、VLAN",
+                    "link": "/engineering-practice/computer-network/24-12.html"
+                },
+                {
+                    "text": "sysctl 网络内核参数",
+                    "link": "/engineering-practice/computer-network/24-13.html"
+                },
+                {
+                    "text": "TCP 队列、backlog、somaxconn、文件描述符",
+                    "link": "/engineering-practice/computer-network/24-14.html"
+                },
+                {
+                    "text": "网络吞吐与延迟测试 iperf3、fio 的网络存储场景",
+                    "link": "/engineering-practice/computer-network/24-15.html"
+                }
+            ]
+        },
+        {
+            "text": "Nginx、代理与负载均衡",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "正向代理、反向代理、透明代理",
+                    "link": "/engineering-practice/computer-network/25-01.html"
+                },
+                {
+                    "text": "OSI 四层与七层负载均衡",
+                    "link": "/engineering-practice/computer-network/25-02.html"
+                },
+                {
+                    "text": "Nginx server、location、upstream",
+                    "link": "/engineering-practice/computer-network/25-03.html"
+                },
+                {
+                    "text": "location 精确、前缀、正则匹配优先级",
+                    "link": "/engineering-practice/computer-network/25-04.html"
+                },
+                {
+                    "text": "proxy_pass URI 替换与尾斜杠",
+                    "link": "/engineering-practice/computer-network/25-05.html"
+                },
+                {
+                    "text": "Host、X-Real-IP、X-Forwarded-*",
+                    "link": "/engineering-practice/computer-network/25-06.html"
+                },
+                {
+                    "text": "HTTP Keepalive 与连接池",
+                    "link": "/engineering-practice/computer-network/25-07.html"
+                },
+                {
+                    "text": "TLS 终止、TLS 透传、SNI",
+                    "link": "/engineering-practice/computer-network/25-08.html"
+                },
+                {
+                    "text": "负载均衡策略、权重、健康检查",
+                    "link": "/engineering-practice/computer-network/25-09.html"
+                },
+                {
+                    "text": "代理超时、连接超时、请求大小",
+                    "link": "/engineering-practice/computer-network/25-10.html"
+                },
+                {
+                    "text": "请求缓冲、响应缓冲、流式转发",
+                    "link": "/engineering-practice/computer-network/25-11.html"
+                },
+                {
+                    "text": "WebSocket Upgrade 代理",
+                    "link": "/engineering-practice/computer-network/25-12.html"
+                },
+                {
+                    "text": "限流、限连接、熔断与重试策略",
+                    "link": "/engineering-practice/computer-network/25-13.html"
+                },
+                {
+                    "text": "504、502、499、408 等故障定位",
+                    "link": "/engineering-practice/computer-network/25-14.html"
+                },
+                {
+                    "text": "Nginx 日志、请求 ID、灰度发布",
+                    "link": "/engineering-practice/computer-network/25-15.html"
+                },
+                {
+                    "text": "ALB、NLB、VIP、HAProxy、Keepalived",
+                    "link": "/engineering-practice/computer-network/25-16.html"
+                }
+            ]
+        },
+        {
+            "text": "Kubernetes 与容器网络",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "容器网络 Namespace 与 veth",
+                    "link": "/engineering-practice/computer-network/26-01.html"
+                },
+                {
+                    "text": "Docker bridge、host、none 网络",
+                    "link": "/engineering-practice/computer-network/26-02.html"
+                },
+                {
+                    "text": "Pod IP、Node IP、ClusterIP",
+                    "link": "/engineering-practice/computer-network/26-03.html"
+                },
+                {
+                    "text": "Kubernetes Service、EndpointSlice",
+                    "link": "/engineering-practice/computer-network/26-04.html"
+                },
+                {
+                    "text": "kube-proxy、iptables、IPVS、nftables 模式",
+                    "link": "/engineering-practice/computer-network/26-05.html"
+                },
+                {
+                    "text": "CNI 插件架构",
+                    "link": "/engineering-practice/computer-network/26-06.html"
+                },
+                {
+                    "text": "Calico、Flannel、Cilium",
+                    "link": "/engineering-practice/computer-network/26-07.html"
+                },
+                {
+                    "text": "Overlay、Underlay、VXLAN、BGP",
+                    "link": "/engineering-practice/computer-network/26-08.html"
+                },
+                {
+                    "text": "CoreDNS、集群 DNS 与服务发现",
+                    "link": "/engineering-practice/computer-network/26-09.html"
+                },
+                {
+                    "text": "Ingress、Ingress Controller、Gateway API",
+                    "link": "/engineering-practice/computer-network/26-10.html"
+                },
+                {
+                    "text": "LoadBalancer、NodePort、ExternalName",
+                    "link": "/engineering-practice/computer-network/26-11.html"
+                },
+                {
+                    "text": "NetworkPolicy、Pod 网络隔离",
+                    "link": "/engineering-practice/computer-network/26-12.html"
+                },
+                {
+                    "text": "容器 SNAT、Masquerade、conntrack",
+                    "link": "/engineering-practice/computer-network/26-13.html"
+                },
+                {
+                    "text": "kube-proxy 故障与跨节点通信",
+                    "link": "/engineering-practice/computer-network/26-14.html"
+                },
+                {
+                    "text": "eBPF 网络转发、观测与安全",
+                    "link": "/engineering-practice/computer-network/26-15.html"
+                },
+                {
+                    "text": "Service Mesh、Envoy、mTLS",
+                    "link": "/engineering-practice/computer-network/26-16.html"
+                }
+            ]
+        },
+        {
+            "text": "网络高可用与性能",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "单点故障、故障域、冗余设计",
+                    "link": "/engineering-practice/computer-network/27-01.html"
+                },
+                {
+                    "text": "主动/被动、主动/主动架构",
+                    "link": "/engineering-practice/computer-network/27-02.html"
+                },
+                {
+                    "text": "VIP 漂移、VRRP、Keepalived",
+                    "link": "/engineering-practice/computer-network/27-03.html"
+                },
+                {
+                    "text": "链路冗余、双网卡 Bonding",
+                    "link": "/engineering-practice/computer-network/27-04.html"
+                },
+                {
+                    "text": "L4/L7 负载均衡、会话保持",
+                    "link": "/engineering-practice/computer-network/27-05.html"
+                },
+                {
+                    "text": "DNS 负载均衡与 DNS 切换",
+                    "link": "/engineering-practice/computer-network/27-06.html"
+                },
+                {
+                    "text": "健康检查、摘流、故障转移",
+                    "link": "/engineering-practice/computer-network/27-07.html"
+                },
+                {
+                    "text": "RTO、RPO 与服务恢复策略",
+                    "link": "/engineering-practice/computer-network/27-08.html"
+                },
+                {
+                    "text": "高延迟、高丢包、高 RTT 排查",
+                    "link": "/engineering-practice/computer-network/27-09.html"
+                },
+                {
+                    "text": "MTU 黑洞、PMTUD、MSS Clamping",
+                    "link": "/engineering-practice/computer-network/27-10.html"
+                },
+                {
+                    "text": "带宽瓶颈、PPS、小包性能",
+                    "link": "/engineering-practice/computer-network/27-11.html"
+                },
+                {
+                    "text": "TCP 连接池、端口耗尽",
+                    "link": "/engineering-practice/computer-network/27-12.html"
+                },
+                {
+                    "text": "网络 QoS、排队、整形与优先级",
+                    "link": "/engineering-practice/computer-network/27-13.html"
+                },
+                {
+                    "text": "RDMA、RoCE、InfiniBand 基础",
+                    "link": "/engineering-practice/computer-network/27-14.html"
+                },
+                {
+                    "text": "监控指标、SLO、容量规划",
+                    "link": "/engineering-practice/computer-network/27-15.html"
+                }
+            ]
+        },
+        {
+            "text": "存储网络",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "NFSv3、NFSv4 协议区别",
+                    "link": "/engineering-practice/computer-network/28-01.html"
+                },
+                {
+                    "text": "SMB/CIFS、Windows 共享映射",
+                    "link": "/engineering-practice/computer-network/28-02.html"
+                },
+                {
+                    "text": "POSIX ACL、NFSv4 ACL、SMB 权限",
+                    "link": "/engineering-practice/computer-network/28-03.html"
+                },
+                {
+                    "text": "NFS 挂载参数与超时",
+                    "link": "/engineering-practice/computer-network/28-04.html"
+                },
+                {
+                    "text": "跨 Linux/Windows 文件共享",
+                    "link": "/engineering-practice/computer-network/28-05.html"
+                },
+                {
+                    "text": "TCP 445、NFS 2049 等端口",
+                    "link": "/engineering-practice/computer-network/28-06.html"
+                },
+                {
+                    "text": "NAS、SAN、DAS 存储架构",
+                    "link": "/engineering-practice/computer-network/28-07.html"
+                },
+                {
+                    "text": "iSCSI、Fibre Channel、NVMe-oF",
+                    "link": "/engineering-practice/computer-network/28-08.html"
+                },
+                {
+                    "text": "吞吐、IOPS、随机读写与时延",
+                    "link": "/engineering-practice/computer-network/28-09.html"
+                },
+                {
+                    "text": "4K 随机读取和大文件顺序读取区别",
+                    "link": "/engineering-practice/computer-network/28-10.html"
+                },
+                {
+                    "text": "网络存储并发、缓存和锁",
+                    "link": "/engineering-practice/computer-network/28-11.html"
+                },
+                {
+                    "text": "存储链路故障、权限故障定位",
+                    "link": "/engineering-practice/computer-network/28-12.html"
+                }
+            ]
+        },
+        {
+            "text": "网络排障与协议分析",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "OSI 分层排障法",
+                    "link": "/engineering-practice/computer-network/29-01.html"
+                },
+                {
+                    "text": "判断 DNS、TCP、TLS、HTTP 哪层故障",
+                    "link": "/engineering-practice/computer-network/29-02.html"
+                },
+                {
+                    "text": "抓取 TCP SYN、ACK、RST、FIN",
+                    "link": "/engineering-practice/computer-network/29-03.html"
+                },
+                {
+                    "text": "Wireshark 过滤表达式",
+                    "link": "/engineering-practice/computer-network/29-04.html"
+                },
+                {
+                    "text": "TCP Retransmission、Duplicate ACK",
+                    "link": "/engineering-practice/computer-network/29-05.html"
+                },
+                {
+                    "text": "Zero Window、Window Full",
+                    "link": "/engineering-practice/computer-network/29-06.html"
+                },
+                {
+                    "text": "TLS Alert 与证书验证失败",
+                    "link": "/engineering-practice/computer-network/29-07.html"
+                },
+                {
+                    "text": "DNS 解析慢与连接建立慢",
+                    "link": "/engineering-practice/computer-network/29-08.html"
+                },
+                {
+                    "text": "三次握手失败、SYN 超时",
+                    "link": "/engineering-practice/computer-network/29-09.html"
+                },
+                {
+                    "text": "HTTP 502、503、504 故障链路",
+                    "link": "/engineering-practice/computer-network/29-10.html"
+                },
+                {
+                    "text": "路由不通、回程路由不一致",
+                    "link": "/engineering-practice/computer-network/29-11.html"
+                },
+                {
+                    "text": "NAT、ACL、安全组联合排障",
+                    "link": "/engineering-practice/computer-network/29-12.html"
+                },
+                {
+                    "text": "Kubernetes Pod 到 Service 连通性",
+                    "link": "/engineering-practice/computer-network/29-13.html"
+                },
+                {
+                    "text": "Nginx 到上游后端的代理排障",
+                    "link": "/engineering-practice/computer-network/29-14.html"
+                },
+                {
+                    "text": "网络压力测试与性能基线建立",
+                    "link": "/engineering-practice/computer-network/29-15.html"
+                },
+                {
+                    "text": "端到端请求链路跟踪与日志关联",
+                    "link": "/engineering-practice/computer-network/29-16.html"
+                }
+            ]
+        },
+        {
+            "text": "高级网络与发展方向",
+            "collapsible": true,
+            "expanded": false,
+            "children": [
+                {
+                    "text": "SDN、控制平面与数据平面分离",
+                    "link": "/engineering-practice/computer-network/30-01.html"
+                },
+                {
+                    "text": "OpenFlow、可编程交换",
+                    "link": "/engineering-practice/computer-network/30-02.html"
+                },
+                {
+                    "text": "SD-WAN、零信任网络接入",
+                    "link": "/engineering-practice/computer-network/30-03.html"
+                },
+                {
+                    "text": "数据中心 Spine-Leaf 架构",
+                    "link": "/engineering-practice/computer-network/30-04.html"
+                },
+                {
+                    "text": "EVPN-VXLAN、云数据中心网络",
+                    "link": "/engineering-practice/computer-network/30-05.html"
+                },
+                {
+                    "text": "多云网络、VPC、VNet、私网互联",
+                    "link": "/engineering-practice/computer-network/30-06.html"
+                },
+                {
+                    "text": "Anycast、全球流量调度",
+                    "link": "/engineering-practice/computer-network/30-07.html"
+                },
+                {
+                    "text": "BGP 路由策略和互联网自治系统",
+                    "link": "/engineering-practice/computer-network/30-08.html"
+                },
+                {
+                    "text": "eBPF/XDP 高性能数据平面",
+                    "link": "/engineering-practice/computer-network/30-09.html"
+                },
+                {
+                    "text": "DPDK、用户态网络",
+                    "link": "/engineering-practice/computer-network/30-10.html"
+                },
+                {
+                    "text": "网络遥测、OpenTelemetry、流量可观测",
+                    "link": "/engineering-practice/computer-network/30-11.html"
+                },
+                {
+                    "text": "QUIC、HTTP/3、现代拥塞控制",
+                    "link": "/engineering-practice/computer-network/30-12.html"
+                },
+                {
+                    "text": "RDMA/RoCE 高性能计算网络",
+                    "link": "/engineering-practice/computer-network/30-13.html"
+                },
+                {
+                    "text": "服务网格与东西向流量治理",
+                    "link": "/engineering-practice/computer-network/30-14.html"
+                },
+                {
+                    "text": "混沌工程与网络故障注入",
+                    "link": "/engineering-practice/computer-network/30-15.html"
+                }
+            ]
+        }
+    ]
+},
         {
             text: "团队开发流程",
             prefix: "team-development-process/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "traditional-development",
                 "traditional-development-testing",
@@ -294,7 +1288,7 @@ export default sidebar({
             text: "23 种设计模式",
             prefix: "design-patterns/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "behavioral-chain-of-responsibility",
                 "behavioral-command",
@@ -325,7 +1319,7 @@ export default sidebar({
             text: "企业认证",
             prefix: "enterprise-auth/",
             collapsible: true,
-            expanded: true,
+            expanded: false,
             children: [
                 "basic-authentication",
                 "session-cookie",
@@ -598,15 +1592,21 @@ export default sidebar({
             collapsible: true,
             expanded: true,
             children: [
-                {text: "概览", link: "mysql"},
-            ],
-        },
-        {
-            text: "PostgreSQL",
-            collapsible: true,
-            expanded: true,
-            children: [
-                {text: "概览", link: "postgresql"},
+                {text: "数据库基础与安装使用", link: "mysql"},
+                {text: "数据类型", link: "mysql-data-types"},
+                {text: "管理员操作与权限原理", link: "mysql-administration"},
+                {text: "DDL：数据库与表结构管理", link: "mysql-ddl"},
+                {text: "DML：新增、修改与删除", link: "mysql-dml"},
+                {text: "SELECT：查询基础", link: "mysql-select"},
+                {text: "条件查询：WHERE 与条件表达式", link: "mysql-where"},
+                {text: "排序与分页：ORDER BY 和 LIMIT", link: "mysql-order-pagination"},
+                {text: "分组查询与聚合统计", link: "mysql-group-by"},
+                {text: "常见函数与窗口函数", link: "mysql-functions"},
+                {text: "连接查询：JOIN 与多表关联", link: "mysql-join"},
+                {text: "子查询与 CTE", link: "mysql-subqueries"},
+                {text: "事务：ACID 与隔离级别", link: "mysql-transactions"},
+                {text: "锁机制与并发控制", link: "mysql-locks"},
+                {text: "MVCC 与一致性读", link: "mysql-mvcc"},
             ],
         },
         {
@@ -614,7 +1614,7 @@ export default sidebar({
             collapsible: true,
             expanded: true,
             children: [
-                {text: "概览", link: "mongodb"},
+                {text: "文档数据库基础与安装使用", link: "mongodb"},
             ],
         },
         {
@@ -663,7 +1663,6 @@ export default sidebar({
                     expanded: true,
                     children: [
                         {text: "概览", link: "rabbitmq"},
-                        {text: "高可用 RabbitMQ 集群", link: "rabbitmq-ha-cluster"},
                         {text: "Docker 部署 RabbitMQ 集群", link: "rabbitmq-docker-cluster"},
                     ],
                 },
@@ -1162,6 +2161,14 @@ export default sidebar({
             ],
         },
         {
+            text: "SonarQube",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "automation-delivery/ci-cd/sonarqube",
+            ],
+        },
+        {
             text: "Terraform",
             collapsible: true,
             expanded: true,
@@ -1285,6 +2292,14 @@ export default sidebar({
             expanded: true,
             children: [
                 "system-basics/network/securecrt",
+            ],
+        },
+        {
+            text: "青龙定时备份",
+            collapsible: true,
+            expanded: true,
+            children: [
+                "system-basics/storage-backup/qinglong-docker-mysql-backup",
             ],
         },
         {

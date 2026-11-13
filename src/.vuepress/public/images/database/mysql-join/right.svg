@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="555" viewBox="0 0 1080 555" role="img" aria-labelledby="title desc"><title id="title">RIGHT JOIN：保留右边每一个部门</title><desc id="desc">市场部没有员工，仍保留一行；左侧员工字段补 NULL → 4 行。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="555" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">RIGHT JOIN：保留右边每一个部门</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">市场部没有员工，仍保留一行；左侧员工字段补 NULL → 4 行。</text>
+<text x="30" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">左表 employees</text>
+<rect x="30" y="145" width="285" height="228" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="145" width="285" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="195" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">dept_id</text>
+<rect x="31" y="183" width="283" height="37" fill="#fff"/>
+<text x="40" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1 张三</text>
+<text x="195" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">10</text>
+<rect x="31" y="221" width="283" height="37" fill="#fff"/>
+<text x="40" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2 李四</text>
+<text x="195" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">10</text>
+<rect x="31" y="259" width="283" height="37" fill="#fff"/>
+<text x="40" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">3 王五</text>
+<text x="195" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">20</text>
+<rect x="31" y="297" width="283" height="37" fill="#fff"/>
+<text x="40" y="322" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">4 赵六</text>
+<text x="195" y="322" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="31" y="335" width="283" height="37" fill="#fff"/>
+<text x="40" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">5 钱七</text>
+<text x="195" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">99</text>
+<text x="345" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">右表 departments</text>
+<rect x="345" y="145" width="210" height="152" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="345" y="145" width="210" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="355" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">id</text>
+<text x="425" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">name</text>
+<rect x="346" y="183" width="208" height="37" fill="#fff"/>
+<text x="355" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">10</text>
+<text x="425" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<rect x="346" y="221" width="208" height="37" fill="#fff"/>
+<text x="355" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">20</text>
+<text x="425" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">产品部</text>
+<rect x="346" y="259" width="208" height="37" fill="#fff"/>
+<text x="355" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">30</text>
+<text x="425" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">市场部</text>
+<path d="M575,265 L630,265" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="660" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">结果</text>
+<rect x="660" y="145" width="380" height="190" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="660" y="145" width="380" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="670" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="840" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">department</text>
+<rect x="661" y="183" width="378" height="37" fill="#ecfdf5"/>
+<text x="670" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1 张三</text>
+<text x="840" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<rect x="661" y="221" width="378" height="37" fill="#ecfdf5"/>
+<text x="670" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2 李四</text>
+<text x="840" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">研发部</text>
+<rect x="661" y="259" width="378" height="37" fill="#ecfdf5"/>
+<text x="670" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">3 王五</text>
+<text x="840" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">产品部</text>
+<rect x="661" y="297" width="378" height="37" fill="#fff7ed"/>
+<text x="670" y="322" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<text x="840" y="322" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">市场部</text>
+<text x="30" y="528" font-size="17" fill="#475569" font-weight="400" text-anchor="start">绿色：成功匹配；橙色：外连接为未匹配行补出 NULL。表内结果顺序仅为讲解。</text>
+</g></svg>

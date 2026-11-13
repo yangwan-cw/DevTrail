@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc"><title id="title">SELF JOIN：同一张表，两种角色</title><desc id="desc">e 是员工，m 是经理；ON e.manager_id = m.id，关联的是同一张表的不同记录。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="500" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">SELF JOIN：同一张表，两种角色</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">e 是员工，m 是经理；ON e.manager_id = m.id，关联的是同一张表的不同记录。</text>
+<text x="30" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">员工角色</text>
+<rect x="30" y="145" width="290" height="228" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="145" width="290" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">e：employee</text>
+<text x="200" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">manager_id</text>
+<rect x="31" y="183" width="288" height="37" fill="#fff"/>
+<text x="40" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1 张三</text>
+<text x="200" y="208" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="31" y="221" width="288" height="37" fill="#fff"/>
+<text x="40" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2 李四</text>
+<text x="200" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<rect x="31" y="259" width="288" height="37" fill="#fff"/>
+<text x="40" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">3 王五</text>
+<text x="200" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<rect x="31" y="297" width="288" height="37" fill="#fff"/>
+<text x="40" y="322" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">4 赵六</text>
+<text x="200" y="322" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="31" y="335" width="288" height="37" fill="#fff"/>
+<text x="40" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">5 钱七</text>
+<text x="200" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<path d="M350,245 L520,245" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="435" y="210" font-size="17" fill="#2563eb" font-weight="600" text-anchor="middle">经理编号 → 主键</text>
+<text x="585" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">LEFT JOIN 后</text>
+<rect x="585" y="145" width="340" height="228" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="585" y="145" width="340" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="595" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="755" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">manager</text>
+<rect x="586" y="183" width="338" height="37" fill="#fff"/>
+<text x="595" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="755" y="208" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="586" y="221" width="338" height="37" fill="#fff"/>
+<text x="595" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">李四</text>
+<text x="755" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<rect x="586" y="259" width="338" height="37" fill="#fff"/>
+<text x="595" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">王五</text>
+<text x="755" y="284" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<rect x="586" y="297" width="338" height="37" fill="#fff"/>
+<text x="595" y="322" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">赵六</text>
+<text x="755" y="322" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="586" y="335" width="338" height="37" fill="#fff"/>
+<text x="595" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">钱七</text>
+<text x="755" y="360" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="30" y="473" font-size="17" fill="#475569" font-weight="400" text-anchor="start">无经理的员工也保留；把经理表 WHERE 条件写错，同样可能过滤掉这些行。</text>
+</g></svg>

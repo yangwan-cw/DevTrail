@@ -338,66 +338,6 @@ RGB 表示红、绿、蓝三个通道。这里使用的整数写法中，每个�
 
 先掌握关键字、RGB 和十六进制，重点是能解释每个数值怎样影响颜色，而不是只记住一串颜色代码。
 
-## 综合练习：星球介绍
-
-用标题、图片、段落和突出显示的词语组织星球介绍，再用宽度、字号、前景色和背景色调整呈现。先完成下面的例子，再逐项修改属性，观察结构不变时页面怎样变化：
-
-```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>星球介绍练习</title>
-    <style>
-      .planet {
-        width: 500px;
-        max-width: 100%;
-        background-color: #e8f4ef;
-      }
-      .planet-image {
-        width: 100%;
-        height: auto;
-      }
-      .planet-title {
-        color: #176b5b;
-        font-size: 24px;
-      }
-      .planet-text {
-        color: #333333;
-        font-size: 18px;
-      }
-      .planet-name {
-        color: #b42318;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>星球介绍</h1>
-    <article class="planet">
-      <h2 class="planet-title">木星</h2>
-      <img class="planet-image" src="./images/jupiter.jpg" alt="木星的外观">
-      <p class="planet-text">
-        <span class="planet-name">木星</span>的介绍内容写在这里。
-        修改字号、颜色和区域宽度，观察页面变化。
-      </p>
-    </article>
-    <article class="planet">
-      <h2 class="planet-title">地球</h2>
-      <img class="planet-image" src="./images/earth.jpg" alt="地球的外观">
-      <p class="planet-text">
-        <span class="planet-name">地球</span>的介绍内容写在这里。
-        两段内容使用同一组类名，因此可以复用样式。
-      </p>
-    </article>
-  </body>
-</html>
-```
-
-图片文件需要自己放在对应目录。这里额外加了 `max-width: 100%`，避免固定宽度在窄屏超出可用区域；图片使用自动高度保留比例。
-
-先完成纵向内容，再将重复规则提取到外部样式表，体会同一份样式怎样服务多个内容区域。
-
 ## Chrome 开发者工具：知道样式为什么生效
 
 右键页面元素并选择“检查”，在 Elements 面板查看实际 DOM；选择元素后，用 Styles 查看匹配规则，用 Computed 查看最终计算结果。
@@ -428,5 +368,3 @@ RGB 表示红、绿、蓝三个通道。这里使用的整数写法中，每个�
 这是简化的学习模型，资源加载与处理会交错进行，不是严格等待上一项全部完成才做下一项。复杂线程和进程分工见 [浏览器知识](./browser.md)。
 
 改变文字颜色与改变宽度，可能影响不同的呈现阶段。初学阶段先能用工具观察变化，不要把所有变化都称为“重新加载页面”。
-
-

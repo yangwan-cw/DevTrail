@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-labelledby="title desc"><title id="title">一对多与多对多：JOIN 输出的是匹配配对</title><desc id="desc">一行员工匹配两条订单，会变成两行；两个独立一对多分支相连，会相乘。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="610" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">一对多与多对多：JOIN 输出的是匹配配对</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">一行员工匹配两条订单，会变成两行；两个独立一对多分支相连，会相乘。</text>
+<rect x="30" y="145" width="200" height="105" rx="9" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="130" y="185" font-size="23" fill="#1e40af" font-weight="700" text-anchor="middle">张三：1 人</text>
+<text x="130" y="220" font-size="17" fill="#475569" font-weight="400" text-anchor="middle">employee_id = 1</text>
+<path d="M250,197 L340,197" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="380" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">2 条订单</text>
+<rect x="380" y="145" width="280" height="114" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="380" y="145" width="280" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="390" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">order_id</text>
+<text x="520" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">amount</text>
+<rect x="381" y="183" width="278" height="37" fill="#fff"/>
+<text x="390" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">101</text>
+<text x="520" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">100</text>
+<rect x="381" y="221" width="278" height="37" fill="#fff"/>
+<text x="390" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">102</text>
+<text x="520" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">200</text>
+<text x="700" y="225" font-size="36" fill="#64748b" font-weight="400" text-anchor="start">×</text>
+<text x="770" y="130" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">2 个项目</text>
+<rect x="770" y="145" width="270" height="114" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="770" y="145" width="270" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="780" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">project_id</text>
+<text x="900" y="170" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">project</text>
+<rect x="771" y="183" width="268" height="37" fill="#fff"/>
+<text x="780" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">201</text>
+<text x="900" y="208" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">官网</text>
+<rect x="771" y="221" width="268" height="37" fill="#fff"/>
+<text x="780" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">202</text>
+<text x="900" y="246" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">数据平台</text>
+<text x="250" y="325" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">两个分支同时连接：2 × 2 = 4 行</text>
+<rect x="250" y="340" width="540" height="190" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="250" y="340" width="540" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="260" y="365" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="440" y="365" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">order_id</text>
+<text x="620" y="365" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">project_id</text>
+<rect x="251" y="378" width="538" height="37" fill="#fff"/>
+<text x="260" y="403" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="440" y="403" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">101</text>
+<text x="620" y="403" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">201</text>
+<rect x="251" y="416" width="538" height="37" fill="#fff"/>
+<text x="260" y="441" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="440" y="441" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">101</text>
+<text x="620" y="441" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">202</text>
+<rect x="251" y="454" width="538" height="37" fill="#fff"/>
+<text x="260" y="479" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="440" y="479" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">102</text>
+<text x="620" y="479" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">201</text>
+<rect x="251" y="492" width="538" height="37" fill="#fff"/>
+<text x="260" y="517" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="440" y="517" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">102</text>
+<text x="620" y="517" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">202</text>
+<text x="30" y="583" font-size="17" fill="#475569" font-weight="400" text-anchor="start">SUM(order.amount) 变成 600；真实两条订单金额合计只有 300。</text>
+</g></svg>

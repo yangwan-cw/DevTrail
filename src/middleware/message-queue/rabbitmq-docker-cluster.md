@@ -11,9 +11,9 @@ icon: container
 
 :::tip 示例范围
 
-本文面向 RabbitMQ 4.x，新建演练环境使用 `rabbitmq:4.3.6-management`，不使用已经移除的经典镜像队列。版本标签核对日期：2026-10-19。实际项目应选择经过兼容性验证的补丁版本，严格复现时进一步固定镜像 digest。
+本文面向 RabbitMQ 4.x，新建演练环境使用 `rabbitmq:4.3.6-management`，不使用已经移除的经典镜像队列。版本标签核对日期：2026-10-19。
 
-所有部署命令针对一套**全新的实验环境**。一台宿主机上的三个容器可以演练节点故障，不能抵御整台宿主机宕机。生产环境需要把副本分布到独立服务器或故障域。
+所有部署命令针对一套**全新的实验环境**。一台宿主机上的三个容器可以演练节点故障，不能抵御整台宿主机宕机。生产环境需要把副本分布到独立服务器
 
 :::
 
@@ -28,10 +28,6 @@ icon: container
 这里的“实例”指 RabbitMQ 节点。本文不在一个容器中启动三个 RabbitMQ 进程；三个实例使用三个独立容器，更容易分别管理网络、数据和生命周期。
 
 **三套安装方案是可选择的路径，不需要依次执行。** 单容器与单机三容器示例都占用宿主机 `5672`、`15672`，不要在同一机器上不改端口就同时启动。不同方案使用不同目录和 Compose 项目名，数据卷互相独立。
-
-- 只想快速体验收发，使用“单容器单实例”。
-- 想学习 HA 和模拟节点故障，使用“单机三个容器”。
-- 要把节点分散到独立 Linux 服务器，使用“三台机器各一个实例”。
 
 ## 先分清集群、复制和客户端恢复
 
@@ -55,7 +51,7 @@ RabbitMQ 的高可用包含不同层次，不能只靠一个“集群开关”�
 
 本文 Compose 文件没有部署负载均衡器，多地址客户端接入见[地址列表与连接恢复](#地址列表与连接恢复)。生产环境若选择统一负载均衡入口，还需保证入口自身的高可用，避免引入新的单点。
 
-### 常见方案怎样选择
+### 常见RabbitMq 高可用方案怎样选择
 
 | 方案 | 高可用能力 | 消息副本 | 适用范围 |
 | --- | --- | --- | --- |
@@ -138,8 +134,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?set user in .env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set password in .env}
     ports:
-      - "127.0.0.1:5672:5672"
-      - "127.0.0.1:15672:15672"
+      - "5672:5672"
+      - "15672:15672"
     volumes:
       - rabbitmq-single-data:/var/lib/rabbitmq
     healthcheck:
@@ -237,7 +233,6 @@ RABBITMQ_IMAGE=rabbitmq:4.3.6-management
 RABBITMQ_USER=admin
 RABBITMQ_PASSWORD=$(openssl rand -hex 24)
 RABBITMQ_ERLANG_COOKIE=$(openssl rand -hex 32)
-RABBITMQ_BIND_IP=127.0.0.1
 EOF_ENV
 ```
 
@@ -302,8 +297,8 @@ services:
       <<: *rabbitmq-env
       RABBITMQ_NODENAME: rabbit@rabbitmq1
     ports:
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:5672:5672"
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:15672:15672"
+      - "5673:5672"
+      - "15673:15672"
     volumes:
       - rabbitmq1-data:/var/lib/rabbitmq
       - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
@@ -318,8 +313,8 @@ services:
       rabbitmq1:
         condition: service_healthy
     ports:
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:5673:5672"
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:15673:15672"
+      - "5674:5672"
+      - "15674:15672"
     volumes:
       - rabbitmq2-data:/var/lib/rabbitmq
       - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
@@ -334,8 +329,8 @@ services:
       rabbitmq1:
         condition: service_healthy
     ports:
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:5674:5672"
-      - "${RABBITMQ_BIND_IP:-127.0.0.1}:15674:15672"
+      - "5675:5672"
+      - "15675:15672"
     volumes:
       - rabbitmq3-data:/var/lib/rabbitmq
       - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
@@ -394,9 +389,9 @@ rabbit@rabbitmq3
 本机管理界面：
 
 ```text
-http://127.0.0.1:15672
 http://127.0.0.1:15673
 http://127.0.0.1:15674
+http://127.0.0.1:15675
 ```
 
 使用 `.env` 中的 `admin` 与生成的密码登录。三个地址对应同一集群的不同管理节点，不是三套独立管理数据。
@@ -867,7 +862,6 @@ docker compose exec rabbitmq1 rabbitmq-queues check_if_node_is_quorum_critical
 
 这个检查针对队列多数派风险，不代表所有维护前置条件都已经满足。集群状态、复制追赶、业务负载和目标版本升级路径仍需一起核对。
 
-如果计划部署到三台 Linux 服务器，可继续阅读：[高可用 RabbitMQ 集群](./rabbitmq-ha-cluster.md)。
 
 ## 停止与清理实验环境
 

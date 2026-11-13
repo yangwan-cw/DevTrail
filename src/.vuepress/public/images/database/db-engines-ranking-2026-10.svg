@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 688" role="img" aria-labelledby="title desc">
+<title id="title">2026 年 10 月数据库流行度排行前十名</title>
+<desc id="desc">来源 DB-Engines。Oracle 1119.79 分，MySQL 837.96 分，Microsoft SQL Server 694.47 分，PostgreSQL 688.75 分，其后为 MongoDB、Snowflake、Databricks、Redis、IBM Db2、Apache Cassandra。分数表示流行度，不是市场份额或性能。</desc>
+<rect width="960" height="688" rx="20" fill="#f8fafc"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+<text x="36" y="47" fill="#0f172a" font-size="25" font-weight="700">数据库流行度排行 · TOP 10</text>
+<text x="36" y="77" fill="#475569" font-size="14">DB-Engines Ranking  /  2026 年 10 月  /  全部数据库模型</text>
+<rect x="750" y="28" width="174" height="37" rx="18" fill="#dbeafe"/>
+<text x="837" y="52" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="600">MySQL · 第 2 名</text>
+
+<line x1="280.0" x2="280.0" y1="121" y2="602" stroke="#e2e8f0"/><text x="280.0" y="112" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+<line x1="417.5" x2="417.5" y1="121" y2="602" stroke="#e2e8f0"/><text x="417.5" y="112" text-anchor="middle" font-size="12" fill="#64748b">300</text>
+<line x1="555.0" x2="555.0" y1="121" y2="602" stroke="#e2e8f0"/><text x="555.0" y="112" text-anchor="middle" font-size="12" fill="#64748b">600</text>
+<line x1="692.5" x2="692.5" y1="121" y2="602" stroke="#e2e8f0"/><text x="692.5" y="112" text-anchor="middle" font-size="12" fill="#64748b">900</text>
+<line x1="830.0" x2="830.0" y1="121" y2="602" stroke="#e2e8f0"/><text x="830.0" y="112" text-anchor="middle" font-size="12" fill="#64748b">1,200</text>
+<text x="38" y="145" font-size="14" fill="#64748b">01</text><text x="75" y="145" font-size="15" font-weight="500" fill="#0f172a">Oracle</text><rect x="280" y="127" width="513.24" height="28" rx="4" fill="#64748b"/><text x="805.24" y="146" font-size="14" font-weight="600" fill="#0f172a">1,119.79</text>
+<rect x="22" y="167" width="916" height="43" rx="8" fill="#eff6ff"/>
+<text x="38" y="192" font-size="14" fill="#64748b">02</text><text x="75" y="192" font-size="15" font-weight="700" fill="#0f172a">MySQL</text><rect x="280" y="174" width="384.06" height="28" rx="4" fill="#2563eb"/><text x="676.07" y="193" font-size="14" font-weight="600" fill="#0f172a">837.96</text>
+<text x="38" y="239" font-size="14" fill="#64748b">03</text><text x="75" y="239" font-size="15" font-weight="500" fill="#0f172a">Microsoft SQL Server</text><rect x="280" y="221" width="318.30" height="28" rx="4" fill="#64748b"/><text x="610.30" y="240" font-size="14" font-weight="600" fill="#0f172a">694.47</text>
+<text x="38" y="286" font-size="14" fill="#64748b">04</text><text x="75" y="286" font-size="15" font-weight="500" fill="#0f172a">PostgreSQL</text><rect x="280" y="268" width="315.68" height="28" rx="4" fill="#64748b"/><text x="607.68" y="287" font-size="14" font-weight="600" fill="#0f172a">688.75</text>
+<text x="38" y="333" font-size="14" fill="#64748b">05</text><text x="75" y="333" font-size="15" font-weight="500" fill="#0f172a">MongoDB</text><rect x="280" y="315" width="171.71" height="28" rx="4" fill="#64748b"/><text x="463.71" y="334" font-size="14" font-weight="600" fill="#0f172a">374.64</text>
+<text x="38" y="380" font-size="14" fill="#64748b">06</text><text x="75" y="380" font-size="15" font-weight="500" fill="#0f172a">Snowflake</text><rect x="280" y="362" width="101.43" height="28" rx="4" fill="#64748b"/><text x="393.43" y="381" font-size="14" font-weight="600" fill="#0f172a">221.30</text>
+<text x="38" y="427" font-size="14" fill="#64748b">07</text><text x="75" y="427" font-size="15" font-weight="500" fill="#0f172a">Databricks</text><rect x="280" y="409" width="78.49" height="28" rx="4" fill="#64748b"/><text x="370.49" y="428" font-size="14" font-weight="600" fill="#0f172a">171.24</text>
+<text x="38" y="474" font-size="14" fill="#64748b">08</text><text x="75" y="474" font-size="15" font-weight="500" fill="#0f172a">Redis</text><rect x="280" y="456" width="71.54" height="28" rx="4" fill="#64748b"/><text x="363.54" y="475" font-size="14" font-weight="600" fill="#0f172a">156.09</text>
+<text x="38" y="521" font-size="14" fill="#64748b">09</text><text x="75" y="521" font-size="15" font-weight="500" fill="#0f172a">IBM Db2</text><rect x="280" y="503" width="48.72" height="28" rx="4" fill="#64748b"/><text x="340.72" y="522" font-size="14" font-weight="600" fill="#0f172a">106.29</text>
+<text x="38" y="568" font-size="14" fill="#64748b">10</text><text x="75" y="568" font-size="15" font-weight="500" fill="#0f172a">Apache Cassandra</text><rect x="280" y="550" width="45.31" height="28" rx="4" fill="#64748b"/><text x="337.31" y="569" font-size="14" font-weight="600" fill="#0f172a">98.86</text>
+<line x1="36" x2="924" y1="615" y2="615" stroke="#e2e8f0"/>
+<text x="36" y="642" fill="#475569" font-size="13">口径：综合流行度评分，非市场份额、装机量或性能测试。分数轴从 0 开始。</text>
+<text x="36" y="666" fill="#64748b" font-size="12">来源：db-engines.com/en/ranking  ·  查阅：2026-10-21  ·  本图为当月数据快照</text>
+</g></svg>

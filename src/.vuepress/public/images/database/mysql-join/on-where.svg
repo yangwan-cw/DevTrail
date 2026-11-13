@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc"><title id="title">ON 与 WHERE：一个决定是否匹配，一个过滤最终结果</title><desc id="desc">需求：保留全部员工，同时只展示 paid 订单。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="560" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">ON 与 WHERE：一个决定是否匹配，一个过滤最终结果</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">需求：保留全部员工，同时只展示 paid 订单。</text>
+<text x="30" y="140" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">paid 条件放在 ON：5 行</text>
+<rect x="30" y="155" width="440" height="228" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="155" width="440" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="180" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">order_id</text>
+<text x="320" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">status</text>
+<rect x="31" y="193" width="438" height="37" fill="#ecfdf5"/>
+<text x="40" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="180" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">101</text>
+<text x="320" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="31" y="231" width="438" height="37" fill="#ecfdf5"/>
+<text x="40" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">李四</text>
+<text x="180" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">103</text>
+<text x="320" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="31" y="269" width="438" height="37" fill="#ecfdf5"/>
+<text x="40" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">王五</text>
+<text x="180" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">104</text>
+<text x="320" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="31" y="307" width="438" height="37" fill="#fff7ed"/>
+<text x="40" y="332" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">赵六</text>
+<text x="180" y="332" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<text x="320" y="332" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<rect x="31" y="345" width="438" height="37" fill="#fff7ed"/>
+<text x="40" y="370" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">钱七</text>
+<text x="180" y="370" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<text x="320" y="370" font-size="17" fill="#b45309" font-weight="400" text-anchor="start">NULL</text>
+<text x="580" y="140" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">paid 条件放在 WHERE：3 行</text>
+<rect x="580" y="155" width="440" height="152" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="580" y="155" width="440" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="590" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="730" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">order_id</text>
+<text x="870" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">status</text>
+<rect x="581" y="193" width="438" height="37" fill="#fff"/>
+<text x="590" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="730" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">101</text>
+<text x="870" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="581" y="231" width="438" height="37" fill="#fff"/>
+<text x="590" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">李四</text>
+<text x="730" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">103</text>
+<text x="870" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<rect x="581" y="269" width="438" height="37" fill="#fff"/>
+<text x="590" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">王五</text>
+<text x="730" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">104</text>
+<text x="870" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">paid</text>
+<text x="35" y="445" font-size="19" fill="#166534" font-weight="600" text-anchor="start">ON：没有 paid 订单 → 补 NULL，员工仍在。</text>
+<text x="35" y="482" font-size="19" fill="#b45309" font-weight="600" text-anchor="start">WHERE：NULL = paid 为 UNKNOWN → 补空行被过滤。</text>
+<text x="30" y="533" font-size="17" fill="#475569" font-weight="400" text-anchor="start">若某员工只有 unpaid 订单，WHERE paid OR order_id IS NULL 也不能替代 ON 过滤。</text>
+</g></svg>

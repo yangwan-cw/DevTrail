@@ -5,334 +5,480 @@ icon: code
 
 # CSS层叠、优先级与继承
 
-写了规则却没有得到预期结果，通常需要依次检查继承、覆盖关系、显示类型和盒模型。理解这几条规则，比反复追加样式更容易定位问题。
+上一章中我们讲解了，文字，选择器，baseline,这一张，我们开始讲解 CSS 的一些规则，常常在开发中遇到过，写了规则却没有得到预期结果，通常需要依次检查继承、覆盖关系、显示类型和盒模型。理解这几条规则，比反复追加样式更容易定位问题。
+
+
+## 什么是继承与层叠
+1. 层叠（Cascade）：当多个 CSS 规则同时作用于同一个元素、同一个属性时，浏览器应该使用哪个值？
+2. 优先级（Specificity）：优先级是层叠机制的一部分，用于比较不同选择器的权重。
+3. 继承（Inheritance）：当子元素没有设置某个属性时，是否应该使用父元素的值？
 
 ## 为什么需要层叠与继承两套规则
 
-同一个元素可能同时匹配标签、类名、ID 和内联样式，需要一套规则解决“多个值选哪个”，这就是层叠。另一方面，给文章设置正文颜色后，不应该每个段落都重写一次，因此还需要继承，把某些父级计算结果传给子级。
+在 CSS 中，一个 HTML 元素可能同时受到多条样式规则的影响。例如，一个 p 元素既可以匹配标签选择器 p，也可以匹配类选择器 .text 和 ID 选择器 #title。
 
-两者不是一场混合比赛。浏览器先为**当前元素的当前属性**寻找有效声明；没有相应层叠结果时，才按属性的继承性或初始值补齐。父元素上的 ID 权重不会附着在继承值上，继续与子元素选择器比大小。
+当这些规则都设置了 color 属性，并且指定了不同颜色时，浏览器需要决定最终使用哪一个值。这就是 层叠（Cascade） 要解决的问题。
+
+```css
+<p id="title" class="text">Hello CSS</p>
+
+p {
+color: red;
+}
+
+.text {
+color: blue;
+}
+
+#title {
+color: green;
+}
+```
+
+上述三条规则同时作用于这个 p 元素，并且都声明了 color。浏览器会根据 CSS 层叠规则决定最终采用哪个声明。在其他层叠条件相同的情况下，ID 选择器的优先级最高，因此文字最终显示为绿色。
+
+但是，还有另一种情况：如果一个元素没有设置某个 CSS 属性，它应该使用什么值？
+
+例如：
+
+```css
+<div class="article">
+  <h1>CSS 基础知识</h1>
+  <p>学习 CSS 的层叠与继承。</p>
+</div>
+
+.article {
+color: blue;
+font-size: 16px;
+}
+```
+
+虽然没有单独给 h1 和 p 设置 color，但它们的文字仍然会显示为蓝色。这是因为 color 属于可继承属性，子元素在没有获得自己的 color 声明时，可以继承父元素的计算值。
+
+这就是 继承（Inheritance） 要解决的问题。
+
+需要特别注意，继承的样式不会携带父元素选择器的优先级。
+
+例如：
+
+```css
+#article {
+color: red;
+}
+
+p {
+color: blue;
+}
+```
+即使父元素使用了优先级较高的 ID 选择器，只要子元素 p 自己声明了 color: blue，它就会采用蓝色，而不是继承父元素的红色。 这是因为浏览器会分别为每个元素、每个属性确定最终值。父元素的选择器优先级只参与父元素自己的层叠计算，不会传递给子元素。
+因此，可以将两者理解为：
+**层叠（Cascade）**：当前元素的同一个属性存在多个候选声明时，决定使用哪一个。
+**继承（Inheritance）**：当前元素没有获得某个属性的层叠值时，根据属性是否可继承，决定是否使用父元素的计算值。
+如果属性不具有继承性，并且当前元素也没有获得相应的层叠值，通常就会使用该属性定义的初始值。 简单来说：层叠用于解决样式冲突，继承用于减少重复声明。两者共同决定了元素最终采用的 CSS 属性值。
+
+## 浏览器如何确定最终使用哪条 CSS 声明？
+
+前面我们已经知道，当一个元素同时匹配多条 CSS 规则，并且这些规则设置了同一个属性时，浏览器需要通过层叠（Cascade）决定最终使用哪个值。
+
+但是，浏览器究竟按照什么顺序进行判断？
+
+先来看一个例子。
 
 ```html
-<article id="article"><p>这段文字是什么颜色？</p></article>
+<p class="message">Hello CSS</p>
 ```
 
 ```css
-#article { color: #176b5b !important; }
-p { color: #b42318; }
+p {
+  color: red;
+}
+
+.message {
+  color: blue;
+}
 ```
 
-段落是红色。第一条声明命中的是 article，第二条命中 p；父元素的重要声明决定父元素的颜色，不会把孩子自己的声明一起覆盖。把 p 的规则删除后，段落才继承绿色。
+这里的 `p` 元素同时匹配两条 CSS 规则，并且两条规则都声明了 `color` 属性。
 
-## 判断一条声明的完整路径
+最终文字显示为蓝色。
 
-1. 先看样式表是否加载、条件是否成立、选择器是否匹配、语法是否有效。
-2. 再看来源和重要性等层叠条件，而不是立刻算选择器权重。
-3. 在可比较的声明之间比较优先级，相同时再看书写顺序。
-4. 当前属性没有层叠结果时，才使用继承值或初始值。
-5. 得到值之后，还要看属性是否适用于当前布局，例如普通行内 span 的 width。
+原因是：两条声明都有效，而且处于相同的样式来源、重要性及层叠层条件下。此时浏览器会比较选择器的优先级，`.message` 的优先级比 `p` 高，因此蓝色胜出。
 
-本文数值实验限定在同一来源、未使用层叠层、没有动画与过渡干预的普通作者样式中。实际项目存在这些机制时，应先查看它们的排序条件，不能把这里的选择器比较当成完整层叠算法。
+那么，是不是所有 CSS 冲突都只需要比较选择器优先级？
 
-### 选择器优先级：逐列比较，不做加法
+答案是否定的。
 
-当两条声明已经进入同一层叠条件的比较，并且都作用于**同一个元素、同一个属性**时，才比较选择器优先级。可以把选择器记成三个计数：
+### 层叠不只是比较选择器优先级
 
-| 选择器部分 | 计数内容 | 例子 |
+CSS 的层叠机制需要考虑多个因素。
+
+浏览器不是同时比较所有条件，而是**按顺序判断：前一步已经分出胜负，就不用再比较后面的条件。**
+
+先把这六步翻译成更直白的问题：
+
+| 顺序 | 名称 | 先这样理解 |
 | --- | --- | --- |
-| 第一列：ID | ID 选择器 | `#article` |
-| 第二列：类 | 类、属性、伪类选择器 | `.note`、`[open]`、`:hover` |
-| 第三列：类型 | 元素、伪元素选择器 | `p`、`::before` |
+| 1 | 相关性 | 这条规则现在能用在这个元素上吗？ |
+| 2 | 来源与重要性 | 样式是谁提供的？有没有 `!important`？ |
+| 3 | 层叠层 | 如果事先用 `@layer` 给样式分了组，哪组先赢？ |
+| 4 | 选择器优先级 | 前面打平后，再比较 ID、类、标签的计数 |
+| 5 | 作用域接近度 | 如果用了 `@scope`，哪个范围的起点离元素更近？ |
+| 6 | 书写顺序 | 还是分不出胜负，才看谁写在后面 |
 
-把三列写成 `(ID, 类, 类型)`，从左到右比较；第一处不同就分出胜负。**它不是十进制分数，不能把各列相加。**
+先看具体例子，不用先背这些名称。下面的例子不涉及动画、过渡和内联样式。
 
-```css
-.note.warning p { color: seagreen; } /* (0, 2, 1) */
-#article p      { color: tomato; }   /* (1, 0, 1) */
-```
+### 第一步：先排除现在用不上的规则
 
-两条规则都选中同一个段落时，第二条胜出：第一列 `1 > 0`，后面的列不再参与比较。即使第一条再加很多类，也不能“凑够一个 ID”：`(0, 20, 1)` 仍小于 `(1, 0, 1)`。
-
-组合符和通配符不计数：`.card > p` 与 `.card p` 的优先级相同；`* p` 中只有 `p` 计入类型列。
-
-几个容易漏掉的伪类规则：`:hover` 这类普通伪类计入第二列；伪元素 `::before` 计入第三列。`:is()`、`:not()`、`:has()` 本身不增加计数，它们采用参数列表中优先级最高的选择器；`:where()` 连同参数的优先级始终为零。
-
-内联样式单独处理，不要把它硬塞成“第四列加 1000”。在普通作者声明之间比较时，元素上的内联普通声明高于样式表中的普通声明；样式表中的作者 `!important` 则高于内联普通声明。若双方都是重要声明，仍需先按层叠规则比较，再比较适用的优先级。
-
-### 实验：逐列算一次，观察最终颜色
-
-::: sandpack#static 选择器优先级不是数字相加
-
-@file /index.html [active]
+“相关性”就是先看：**有没有选中这个元素？规则要求的条件现在是否成立？**
 
 ```html
-<!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>选择器优先级实验</title>
-<link rel="stylesheet" href="/style.css">
-<main class="demo id-case">
-  <h2>同一个段落，哪条规则胜出？</h2>
-  <p id="article" class="note warning">检查我的文字颜色</p>
-  <label>场景
-    <select id="case">
-      <option value="id">一个 ID 对两个类</option>
-      <option value="tie">优先级相同，看书写顺序</option>
-      <option value="where">:where() 的优先级为零</option>
-    </select>
-  </label>
-  <output id="result" aria-live="polite"></output>
-</main>
-<script src="/script.js"></script>
-</html>
+<p class="message">Hello CSS</p>
 ```
-
-@file /style.css
 
 ```css
-body {
-  margin: 0;
-  padding: 24px;
-  color: #26332f;
-  font: 16px/1.6 system-ui, sans-serif;
-}
+.message { color: blue; }
 
-.demo {
-  max-width: 560px;
-  padding: 20px;
-  border: 1px solid #b7c8bf;
-  border-radius: 12px;
-  background: #f5f8f6;
-}
+.warning { color: red; }
 
-.demo p {
-  padding: 12px;
-  border-radius: 6px;
-  background: white;
-}
-
-.demo.id-case #article {
-  color: tomato;
-}
-
-.demo.id-case .note.warning {
-  color: seagreen;
-}
-
-.demo.tie #article.note {
-  color: tomato;
-}
-
-.demo.tie #article.warning {
-  color: seagreen;
-}
-
-.demo.where #article {
-  color: tomato;
-}
-
-.demo.where :where(#article) {
-  color: seagreen;
-}
-
-output {
-  display: block;
-  margin-top: 16px;
-  font-weight: 600;
+@media (max-width: 600px) {
+  .message { color: green; }
 }
 ```
 
-@file /script.js
+假设浏览器的视口宽度是 `1000px`，文字显示为**蓝色**：
 
-```js
-const demo = document.querySelector('.demo');
-const example = document.querySelector('#article');
-const picker = document.querySelector('#case');
-const result = document.querySelector('#result');
+- `.message` 选中了这段文字，可以参与比较。
+- `.warning` 没有选中它，不参与比较。
+- 绿色规则要求视口宽度不超过 `600px`，现在条件不成立，也不参与比较。
 
-function update() {
-  demo.classList.remove('id-case', 'tie', 'where');
-  demo.classList.add(picker.value === 'id' ? 'id-case' : picker.value);
+把视口缩到 `500px`，绿色规则才会参与比较。在这个例子里，它和蓝色规则的其他条件相同，又写在后面，所以文字变绿。
 
-  const color = getComputedStyle(example).color;
-  const decoration = getComputedStyle(example).textDecorationLine;
-  result.textContent = `计算颜色：${color}；文字装饰：${decoration}`;
-}
+**第一步还没开始比谁更强，只是在筛选哪些规则有资格参与。** 属性名和值也要有效，例如 `color: banana` 本身就是无效声明，不能当作候选颜色。
 
-picker.addEventListener('change', update);
-update();
-```
+### 第二步：浏览器默认样式，为什么能被我们改掉？
 
-:::
-
-### 为什么最后一条不一定赢
-
-```css
-.note.warning { color: #b42318; }
-.note { color: #176b5b; }
-```
-
-后面的规则匹配范围更广，但优先级更低，不会仅凭位置靠后就覆盖前者。书写顺序是前面条件打平后的决胜因素，不是第一判断条件。
-
-### 为什么重要声明仍要比较
-
-两个声明都带 `!important` 时，并不会互相抵消，再回到“普通规则”；它们仍在重要声明之间继续比较。日常排查应先找到实际赢家，而不是再添加第三条 important。
-
-## 继承的是计算结果，不总是原始字符串
-
-```css
-.parent { font-size: 20px; line-height: 1.5; }
-.child { font-size: 30px; }
-```
-
-无单位行高 1.5 可以被继承，子元素按自己的 30px 字号得到 45px 行高。若父元素改成 `line-height: 150%`，它先按父级字号算为 30px，子元素继承这个长度，即便自己的字号已变为 30px。
-
-这是无单位行高在嵌套排版中的重要价值：比例能够跟随子元素字号，而不是把父元素计算出的固定行高传遍后代。
-
-`font-size: 1.2em` 自身则按父级字号计算。父级已经算成 24px，子元素没有字号声明时继承 24px，不会每嵌套一层自动再乘一次 1.2。
-
-## 缩写也会参与覆盖
-
-```css
-.banner { background-image: url("./cover.jpg"); }
-.banner { background: #e8f4ef; }
-```
-
-后面的 background 不只设置背景颜色，它还会把所包含但没有写出的子属性重置，包括背景图片。遇到“图片突然消失”，要检查缩写产生的覆盖，而不是只搜索 background-image。
-
-### 实验：当前声明与继承值的边界
-
-::: sandpack#static 优先级与继承的对照
-
-@file /index.html [active]
+即使没有写 CSS，`<h1>` 通常也会显示成较大、较粗的字。这是因为**浏览器自己带了一份默认样式**。
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>层叠与继承实验</title>
-<style>
-body { margin: 16px; font: 16px/1.6 sans-serif; }
-#parent { color: #176b5b !important; font-size: 20px; line-height: 1.5; }
-#parent p { margin: 12px 0; padding: 12px; background: #eef2f1; font-size: 30px; }
-p.direct { color: #b42318; }
-p { color: #333; }
-</style>
-<label><input id="own" type="checkbox" checked>子元素有自己的颜色声明</label><br>
-<label><input id="percent" type="checkbox">父元素行高改为150%</label>
-<div id="parent"><p class="direct">父元素 important 不会覆盖我的直接声明。</p></div>
-<output id="result"></output>
-<script type="module">
-const own = document.querySelector('#own');
-const percent = document.querySelector('#percent');
-const parent = document.querySelector('#parent');
-const text = parent.querySelector('p');
-function update() {
-  text.style.color = own.checked ? '' : 'inherit';
-  parent.style.lineHeight = percent.checked ? '150%' : '1.5';
-  const style = getComputedStyle(text);
-  document.querySelector('#result').textContent = `颜色：${style.color}；行高：${style.lineHeight}`;
-}
-own.addEventListener('change', update);
-percent.addEventListener('change', update);
-update();
-</script></html>
-```
-
-:::
-
-取消子元素独立颜色后，实验用 inherit 显式取父级颜色。切换行高，观察 45px 与 30px 的差别；它不是子元素字号变化，而是继承值的计算时机不同。
-
-## 伪元素：选择元素呈现的一部分
-
-```html
-<p class="summary">这是一段足够长的文字，可以观察首行与首字母效果。</p>
-<p class="required">邮箱</p>
+<h1>这是一段标题</h1>
 ```
 
 ```css
-.summary::first-line { color: #176b5b; }
-.summary::first-letter { font-size: 32px; }
-.required::before { content: "* "; color: #b42318; }
-.required::after { content: "（必填）"; }
+h1 { font-size: 20px; font-weight: normal; }
 ```
 
-`::first-line` 取决于实际行布局，不是 HTML 中的第一行源码。`::before` 与 `::after` 创建生成内容，通常需要 `content`。
+加上这段 CSS，标题就按我们设置的字号和字重显示。在这个普通声明的例子中，开发者样式高于浏览器默认样式，先按来源就能决定结果。
 
-不能让生成内容成为表单唯一的标签或关键业务信息；这类内容的语义与可访问性需要谨慎处理。
+“来源”常见有三种：
 
-## 继承不是复制所有属性
-
-```html
-<article class="note"><p>继承父级的文字设置。</p></article>
-```
-
-```css
-.note { color: #176b5b; font-size: 18px; border: 1px solid #333333; }
-```
-
-段落通常继承文字颜色和字号，不会自动获得同样的边框。子元素有自己的有效声明时，要按它的规则处理，不是始终被父级覆盖。
-
-`inherit` 可以显式取父元素值，例如 `border: inherit`。这与属性默认是否继承是两回事，练习时一次改变一个字段。
-
-## 层叠先决定候选规则，优先级不是唯一条件
-
-```css
-p { color: #333333; }
-.note p { color: #176b5b; }
-```
-
-在普通作者样式中比较相同重要性的声明时，先比较选择器优先级：ID、类/属性/伪类、类型/伪元素依次比较。优先级相同，再看书写顺序。不能把这些类别简单相加成一个十进制数字。
-
-`!important` 会提高声明的重要性，但不适合当成日常覆盖手段。先确认哪条规则生效，再决定是否需要修改选择器或组织顺序。
-
-## display 改变参与布局的方式
-
-```css
-.block { display: block; }
-.inline { display: inline; }
-.inline-box { display: inline-block; width: 160px; }
-```
-
-块级、行内级是布局行为，不是 HTML 语义本身。普通非替换行内元素无法像块盒那样直接设置宽高；`inline-block` 可以设置尺寸，同时以行内级盒参与排布。
-
-## 四种常见“隐藏”并不相同
-
-| 写法 | 是否保留布局空间 | 注意点 |
+| 来源 | 是谁提供的 | 例子 |
 | --- | --- | --- |
-| `display: none` | 不保留 | 不生成相应布局盒 |
-| `visibility: hidden` | 保留 | 不应当作普通可见控件操作 |
-| `opacity: 0` | 保留 | 仍可能接收点击和焦点 |
-| 文字或背景颜色 alpha 为 0 | 保留 | 只透明化指定颜色，不会隐藏全部子内容 |
+| 浏览器样式 | 浏览器 | 默认标题字重、段落外边距等 |
+| 用户样式 | 浏览网页的人 | 通过浏览器支持的用户样式机制设置阅读样式 |
+| 开发者样式 | 网站开发者 | 项目中的 CSS 文件、`<style>` 等 |
 
-选择隐藏方式时，先问两个问题：元素是否继续占据空间，子内容是否也要一起隐藏。外观看起来相似，不代表布局行为相同。
+你写的 CSS 和你引入的第三方样式库，通常都属于**开发者样式**。不是换了一个 CSS 文件，就变成另一种来源。
 
-## 盒模型的四层
+这一阶段还会比较有没有 `!important`：
 
-完整尺寸推导与可运行计算实验见 [盒模型与尺寸计算](./css-box-sizing.md)。下面保留基本结构，便于理解声明怎样作用于布局盒。
+```css
+.message { color: red !important; }
+.message { color: blue; }
+```
 
-内容、内边距、边框、外边距分别承担不同角色。先用下面的例子观察：
+两条都来自开发者，红色有 `!important`，所以文字显示为**红色**。即使蓝色写在后面，也轮不到书写顺序来决定。
+
+普通声明的来源顺序是：开发者高于用户，用户高于浏览器。重要声明的来源顺序则反过来：浏览器高于用户，用户高于开发者。所以不要把 `!important` 理解成“无论什么情况都最大”。后面还有专门的小节解释它。
+
+### 第三步：@layer 是什么？为什么它排在选择器优先级前面？
+
+`@layer` 允许我们**先给样式分组，再规定这些组的先后顺序**。例如，把基础样式放在 `base`，主题样式放在 `theme`：
 
 ```html
-<div class="box">盒模型练习</div>
+<p id="message" class="message">Hello CSS</p>
 ```
 
 ```css
-.box {
-  width: 240px;
-  padding: 16px;
-  border: 2px solid #176b5b;
-  margin: 24px;
-  background-color: #e8f4ef;
+@layer base, theme;
+
+@layer base {
+  #message { color: red; }
+}
+
+@layer theme {
+  .message { color: blue; }
 }
 ```
 
-默认 `content-box` 下，边框盒宽度为 `240 + 16 × 2 + 2 × 2 = 276px`。外边距不是边框盒宽度的一部分，还要结合布局分析占据的空间。
+文字显示为**蓝色**。
 
-`padding: 8px 16px` 表示上下 8、左右 16；四个值依次是上、右、下、左。`border` 可以组合宽度、样式和颜色。
+`@layer base, theme` 事先规定了层的顺序。对于这里的普通声明，排在后面的 `theme` 层高于 `base` 层。因此先比较层就已经选中了蓝色，**不用再比较 ID 和类选择器的优先级**。
 
-## 样式没生效怎么排查
+如果两条声明都在同一层里，才需要继续比较选择器优先级。
 
-先检查样式表是否加载、选择器是否匹配、声明是否有效、是否被覆盖，再检查属性是否适用于当前布局类型。不要用随机增加选择器或 `!important` 代替定位。
+这里先记住普通样式的规则即可：后面的层高于前面的层，没有放进任何层的普通样式又高于这些层。对于 `!important` 声明，层的顺序会反过来，层内的重要声明也高于层外的重要声明。
 
-练习：对子元素设置自己的颜色，再移除；将 `.box` 的 `display` 改成 `inline`；逐个开关 padding 和 border，在开发工具中观察尺寸。
+**没有写过 `@layer`？可以暂时跳过这一关。** 普通 CSS 文件不会因为文件名不同就自动成为不同的层。
+
+### 第四步：前面都一样，才比较选择器优先级
+
+回到最常见的写法：
+
+```html
+<p class="message">Hello CSS</p>
+```
+
+```css
+.message { color: blue; }
+p { color: red; }
+```
+
+这次两条都选中了元素，都来自开发者，没有 `!important`，也都没有放进层里。前面的条件相同，才轮到选择器优先级。
+
+`.message` 是类选择器，优先级高于标签选择器 `p`，所以文字显示为**蓝色**，即使红色写在后面。
+
+“优先级”有明确的计数规则，不是看选择器写得长不长。紧接着的“选择器优先级是如何计算的？”会用三个数字说明。
+
+### 第五步：@scope 中的“近”到底指什么？
+
+先看一个嵌套结构：
+
+```html
+<div class="page">
+  <div class="card">
+    <p>Hello CSS</p>
+  </div>
+</div>
+```
+
+`@scope (.card)` 的意思是：把 `.card` 作为这一组样式作用范围的起点。
+
+```css
+@scope (.card) {
+  p { color: blue; }
+}
+
+@scope (.page) {
+  p { color: red; }
+}
+```
+
+文字显示为**蓝色**。
+
+两个范围都包含这个 `<p>`，而且它们内部写的选择器都是 `p`，优先级相同。此时比较从 `<p>` 向上走到各自范围起点，需要经过几层：
+
+```text
+p → .card          走 1 层
+p → .card → .page  走 2 层
+```
+
+`.card` 更近，所以蓝色胜出，尽管红色写在后面。
+
+**这里的“近”专指 `@scope` 的范围起点，不是说平常写 CSS 时，离元素近的祖先选择器就一定赢。** 例如，把上面的代码改成下面这样：
+
+```css
+.card p { color: blue; }
+.page p { color: red; }
+```
+
+这次没有 `@scope`。两个选择器的优先级相同，最后写的红色胜出，不会比较 `.card` 和 `.page` 谁离 `<p>` 更近。
+
+没有使用 `@scope` 的规则时，日常练习可以暂时跳过这一关。
+
+### 第六步：前面都打平，才看谁写在后面
+
+```css
+.message { color: blue; }
+.message { color: red; }
+```
+
+两条规则前面的条件都相同，文字显示为**红色**。
+
+这里说的“后面”是样式中的书写顺序，不是网络请求中哪个 CSS 文件更晚下载完成。
+
+## 选择器优先级是如何计算的？
+
+CSS 选择器的优先级称为 Specificity。 优先级不是简单地给不同选择器打分后相加，而是按照三个类别分别计数。
+
+| 类别 | 示例 | 权重表示 |
+| --- | --- | --- |
+| ID 选择器 | `#app` | (1, 0, 0) |
+| 类、属性、伪类选择器 | `.box`、`[disabled]`、`:hover` | (0, 1, 0) |
+| 标签、伪元素选择器 | `div`、`p`、`::before` | (0, 0, 1) |
+
+比较时，从左往右逐列判断。第一列不同，就不需要再比较后面的列。
+
+### 示例一：类选择器和标签选择器
+
+```html
+<p class="text">Hello CSS</p>
+```
+
+```css
+p {
+  color: red;       /* (0, 0, 1) */
+}
+
+.text {
+  color: blue;      /* (0, 1, 0) */
+}
+```
+
+`.text` 的第二列为 1，而 `p` 的第二列为 0，因此蓝色胜出。
+
+### 示例二：多个类选择器与 ID 选择器
+
+```html
+<p id="title" class="text active">Hello CSS</p>
+```
+
+```css
+.text.active {
+  color: blue;      /* (0, 2, 0) */
+}
+
+#title {
+  color: red;       /* (1, 0, 0) */
+}
+```
+
+虽然 `.text.active` 包含两个类选择器，但 `#title` 的第一列为 1，因此红色胜出。
+
+这说明：**优先级不是把三个数字相加。再多的类选择器，也不能通过数量累加超过一个 ID 选择器。**
+
+## 为什么写在后面的 CSS 不一定生效？
+
+开发过程中，你可能遇到过这样的问题：明明在样式表最后重新设置了属性，但是浏览器并没有采用新的值。
+
+例如：
+
+```css
+.card.active {
+  color: blue;
+}
+
+.card {
+  color: red;
+}
+```
+
+两条规则都匹配同一个具有 `card active` 类名的元素。
+
+虽然 `color: red` 写在后面，但最终仍然显示蓝色。
+
+原因是 `.card.active` 的优先级为 `(0, 2, 0)`，高于 `.card` 的 `(0, 1, 0)`。
+
+只有在其他相关层叠条件相同、选择器优先级也相同时，书写顺序才会决定结果。
+
+例如：
+
+```css
+.card {
+  color: blue;
+}
+
+.card {
+  color: red;
+}
+```
+
+两条规则优先级完全相同，因此后面的 `color: red` 胜出。
+
+这也是为什么不能简单地认为：CSS 永远是后面的覆盖前面的。
+
+## !important 为什么能够改变结果？
+
+除了选择器优先级，CSS 还提供了 `!important`，用于提高某条声明在层叠中的重要性。
+
+例如：
+
+```css
+#title {
+  color: blue;
+}
+
+.text {
+  color: red !important;
+}
+```
+
+假设两条规则匹配同一个元素。
+
+虽然 `#title` 的选择器优先级更高，但是 `.text` 的 `color` 声明使用了 `!important`。
+
+因此，在这个例子中，最终采用红色。
+
+需要注意，`!important` 不是增加选择器的权重，而是改变声明参与层叠比较时的重要性。
+
+如果两条声明都使用 `!important`，它们仍然需要根据样式来源、层叠层、选择器优先级等条件继续比较。
+
+因此，在日常开发中，不应该通过不断增加 `!important` 来解决样式冲突。
+
+## 层叠与继承之间有什么关系？
+
+到这里，我们已经知道浏览器如何处理当前元素上多个 CSS 声明之间的冲突。
+
+但是，如果当前元素没有获得某个属性的层叠值，该怎么办？
+
+这时才涉及继承与初始值。
+
+例如：
+
+```html
+<div class="container">
+  <p>Hello CSS</p>
+</div>
+```
+
+```css
+.container {
+  color: blue;
+  border: 1px solid black;
+}
+```
+
+在没有其他适用颜色声明的情况下，`p` 元素会继承父元素的 `color: blue`。
+
+但是，`p` 不会继承父元素的 `border`，因为 `border` 不是默认可继承的属性。
+
+因此，浏览器处理属性值时，可以理解为：
+
+- 当前元素有可参与层叠的声明：先由层叠规则决定使用哪个。
+- 当前元素没有获得层叠值，且属性可继承：使用父元素相应的计算值。
+- 当前元素没有获得层叠值，且属性不可继承：使用该属性定义的初始值。
+
+**核心原则：层叠只比较作用于当前元素的声明，父元素的选择器优先级不会被子元素继承。**
+
+## 开发时如何排查 CSS 样式不生效？
+
+实际开发中，遇到样式没有达到预期效果，不应该立即增加选择器或追加 `!important`。
+
+可以按照以下顺序检查：
+
+1. CSS 文件是否成功加载？
+2. 选择器是否真正匹配当前元素？
+3. CSS 属性名称和值是否合法？
+4. 是否存在其他声明在层叠中胜出？
+5. 当前属性是否来自继承，或者使用了初始值？
+6. 属性值虽然有效，但是否受到元素显示类型或布局方式的限制？
+
+例如：
+
+```html
+<span class="label">Hello CSS</span>
+```
+
+```css
+.label {
+  width: 200px;
+  color: blue;
+}
+```
+
+这里 `color: blue` 会正常生效，但 `width: 200px` 不会像设置在普通块级盒子上一样控制这个 `span` 的宽度。
+
+原因不是选择器优先级不够，而是普通非替换行内元素的布局行为不支持用 `width` 直接指定宽度。
+
+这说明：**一个 CSS 属性成功获得计算值，不代表它一定会产生预期的布局效果。**
+
+关于元素显示类型、行内格式化上下文以及盒模型的具体规则，将在后面的章节进一步介绍。

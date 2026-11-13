@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc"><title id="title">连接性能：同一 SQL 含义，可能有不同的物理执行方式</title><desc id="desc">示意图只解释机制，不承诺优化器一定采用某种算法。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="500" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">连接性能：同一 SQL 含义，可能有不同的物理执行方式</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">示意图只解释机制，不承诺优化器一定采用某种算法。</text>
+<rect x="30" y="145" width="480" height="240" rx="9" fill="#eff6ff" stroke="#cbd5e1"/>
+<text x="55" y="180" font-size="22" fill="#1e40af" font-weight="600" text-anchor="start">索引嵌套循环：取一行 → 按键查找</text>
+<text x="55" y="225" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">员工 e.id = 1</text>
+<path d="M220,220 L300,220" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="320" y="225" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">订单索引</text>
+<text x="55" y="278" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">匹配索引：orders(employee_id)</text>
+<text x="55" y="326" font-size="19" fill="#475569" font-weight="400" text-anchor="start">关注：外层行数 × 内层查找成本</text>
+<rect x="550" y="145" width="500" height="240" rx="9" fill="#ecfdf5" stroke="#cbd5e1"/>
+<text x="575" y="180" font-size="22" fill="#166534" font-weight="600" text-anchor="start">Hash Join：构建哈希 → 探测匹配</text>
+<text x="575" y="225" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">一侧构建键表</text>
+<path d="M740,220 L820,220" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="840" y="225" font-size="20" fill="#0f172a" font-weight="400" text-anchor="start">另一侧探测</text>
+<text x="575" y="278" font-size="19" fill="#0f172a" font-weight="400" text-anchor="start">8.0.18 起引入，后续版本扩展支持</text>
+<text x="575" y="326" font-size="19" fill="#475569" font-weight="400" text-anchor="start">关注：输入规模、内存、溢写与过滤量</text>
+<text x="30" y="473" font-size="17" fill="#475569" font-weight="400" text-anchor="start">用 EXPLAIN FORMAT=TREE / EXPLAIN ANALYZE 核对；小表和大表的最优计划可能不同。</text>
+</g></svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc"><title id="title">先各自聚合，再连接：把统计粒度统一成每员工一行</title><desc id="desc">订单与项目是独立明细，先按 employee_id 分别汇总，避免明细互相复制。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs><rect width="1080" height="600" rx="18" fill="#f8fafc"/><g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<text x="30" y="42" font-size="25" fill="#0f172a" font-weight="700" text-anchor="start">先各自聚合，再连接：把统计粒度统一成每员工一行</text>
+<text x="30" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="start">订单与项目是独立明细，先按 employee_id 分别汇总，避免明细互相复制。</text>
+<text x="30" y="135" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">orders 按员工汇总</text>
+<rect x="30" y="150" width="290" height="152" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="150" width="290" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="175" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee_id</text>
+<text x="180" y="175" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">order_total</text>
+<rect x="31" y="188" width="288" height="37" fill="#fff"/>
+<text x="40" y="213" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<text x="180" y="213" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">300</text>
+<rect x="31" y="226" width="288" height="37" fill="#fff"/>
+<text x="40" y="251" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2</text>
+<text x="180" y="251" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">150</text>
+<rect x="31" y="264" width="288" height="37" fill="#fff"/>
+<text x="40" y="289" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">3</text>
+<text x="180" y="289" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">80</text>
+<text x="30" y="340" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">employee_projects 汇总</text>
+<rect x="30" y="355" width="290" height="152" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="30" y="355" width="290" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="40" y="380" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee_id</text>
+<text x="180" y="380" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">project_count</text>
+<rect x="31" y="393" width="288" height="37" fill="#fff"/>
+<text x="40" y="418" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<text x="180" y="418" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2</text>
+<rect x="31" y="431" width="288" height="37" fill="#fff"/>
+<text x="40" y="456" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2</text>
+<text x="180" y="456" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<rect x="31" y="469" width="288" height="37" fill="#fff"/>
+<text x="40" y="494" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">3</text>
+<text x="180" y="494" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<path d="M350,230 L500,260" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M350,410 L500,300" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="555" y="140" font-size="19" fill="#1e40af" font-weight="600" text-anchor="start">员工主表 LEFT JOIN 两份汇总</text>
+<rect x="555" y="155" width="510" height="228" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<rect x="555" y="155" width="510" height="38" rx="4" fill="#dbeafe" stroke="#dbeafe"/>
+<text x="565" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">employee</text>
+<text x="685" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">orders</text>
+<text x="815" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">total</text>
+<text x="945" y="180" font-size="16" fill="#1e3a8a" font-weight="600" text-anchor="start">projects</text>
+<rect x="556" y="193" width="508" height="37" fill="#fff"/>
+<text x="565" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">张三</text>
+<text x="685" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2</text>
+<text x="815" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">300</text>
+<text x="945" y="218" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">2</text>
+<rect x="556" y="231" width="508" height="37" fill="#fff"/>
+<text x="565" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">李四</text>
+<text x="685" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<text x="815" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">150</text>
+<text x="945" y="256" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<rect x="556" y="269" width="508" height="37" fill="#fff"/>
+<text x="565" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">王五</text>
+<text x="685" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<text x="815" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">80</text>
+<text x="945" y="294" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">1</text>
+<rect x="556" y="307" width="508" height="37" fill="#fff"/>
+<text x="565" y="332" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">赵六</text>
+<text x="685" y="332" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<text x="815" y="332" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<text x="945" y="332" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<rect x="556" y="345" width="508" height="37" fill="#fff"/>
+<text x="565" y="370" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">钱七</text>
+<text x="685" y="370" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<text x="815" y="370" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<text x="945" y="370" font-size="17" fill="#0f172a" font-weight="400" text-anchor="start">0</text>
+<text x="30" y="573" font-size="17" fill="#475569" font-weight="400" text-anchor="start">聚合输出的唯一 employee_id 让每份统计最多匹配一行，缺失统计再按业务补 0。</text>
+</g></svg>

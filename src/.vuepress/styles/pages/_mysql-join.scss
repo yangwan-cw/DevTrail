@@ -1,0 +1,7 @@
+// JOIN 行匹配图包含多个表格，使用正文宽度保证表头与记录可读。
+#markdown-content figure > img[src*="/images/database/mysql-join/"] {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}

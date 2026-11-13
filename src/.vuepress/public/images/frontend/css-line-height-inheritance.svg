@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="385" viewBox="0 0 960 385" role="img" aria-labelledby="title desc">
+<title id="title">无单位行高与百分比行高的继承对比</title><desc id="desc">父字号20像素时，1.5和150%在父级都得到30像素；子字号变成30像素，无单位继承1.5得到45像素，百分比继承已计算的30像素。</desc>
+<rect width="960" height="385" rx="16" fill="#f5f8fc"/>
+<g font-family="system-ui, sans-serif" fill="#20334c">
+<text x="32" y="43" font-size="23" font-weight="700">父级结果相同，子级继承的东西不同</text>
+<rect x="32" y="70" width="432" height="250" rx="12" fill="#e1f1eb"/>
+<rect x="496" y="70" width="432" height="250" rx="12" fill="#fff0db"/>
+<g font-size="19">
+<text x="56" y="108" font-weight="700">line-height: 1.5</text>
+<text x="56" y="150">父：20px × 1.5 = 30px</text>
+<text x="56" y="192">↓ 继承比例 1.5</text>
+<text x="56" y="234">子：30px × 1.5 = 45px</text>
+<text x="56" y="286" fill="#236647">子级字号变化，行高跟着变化</text>
+<text x="520" y="108" font-weight="700">line-height: 150%</text>
+<text x="520" y="150">父：20px × 150% = 30px</text>
+<text x="520" y="192">↓ 继承已计算的长度 30px</text>
+<text x="520" y="234">子：字号 30px，行高仍是 30px</text>
+<text x="520" y="286" fill="#915b1c">1.5em、30px 也会继承长度</text>
+</g>
+<text x="32" y="356" font-size="16">前提：子级只修改 font-size，没有重新声明 line-height。若子级自己写 150%，会按子级字号计算。</text>
+</g></svg>
