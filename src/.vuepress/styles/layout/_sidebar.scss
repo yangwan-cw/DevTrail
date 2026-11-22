@@ -3,6 +3,39 @@
   box-shadow: inset -1px 0 0 color-mix(in srgb, var(--vp-c-border) 38%, transparent);
 }
 
+aside.vp-sidebar {
+  --devtrail-sidebar-thumb: color-mix(in srgb, var(--vp-c-text-mute) 45%, transparent);
+  --devtrail-sidebar-thumb-hover: color-mix(in srgb, var(--vp-c-text-mute) 75%, transparent);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--devtrail-sidebar-thumb) transparent;
+
+  @supports selector(::-webkit-scrollbar) {
+    // Use the pseudo-elements for an explicit width in Chromium and Safari.
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-track-piece {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: var(--devtrail-sidebar-thumb);
+    }
+
+    &::-webkit-scrollbar-thumb:hover,
+    &::-webkit-scrollbar-thumb:active {
+      background: var(--devtrail-sidebar-thumb-hover);
+    }
+  }
+}
+
 .vp-sidebar-header .vp-arrow {
   display: none;
 }

@@ -123,68 +123,6 @@
     color: $theme-color;
   }
 
-  .devtrail-toc-toolbar-popover__qr {
-    position: relative;
-    width: 10.25rem;
-    height: 10.25rem;
-    margin: 0 auto 0.85rem;
-    background:
-      linear-gradient(90deg, #111 50%, transparent 0) 0 0 / 0.72rem 0.72rem,
-      linear-gradient(#111 50%, transparent 0) 0 0 / 0.72rem 0.72rem,
-      repeating-linear-gradient(45deg, transparent 0 0.42rem, #111 0.42rem 0.56rem, transparent 0.56rem 0.9rem),
-      #fff;
-    border: 0.5rem solid #fff;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-border) 55%, transparent);
-  }
-
-  .devtrail-toc-toolbar-popover__qr-corner {
-    position: absolute;
-    width: 2.15rem;
-    height: 2.15rem;
-    border: 0.38rem solid #111;
-    background: #fff;
-  }
-
-  .devtrail-toc-toolbar-popover__qr-corner::after {
-    content: "";
-    position: absolute;
-    inset: 0.35rem;
-    background: #111;
-  }
-
-  .devtrail-toc-toolbar-popover__qr-corner.is-top-left {
-    inset-block-start: 0.3rem;
-    inset-inline-start: 0.3rem;
-  }
-
-  .devtrail-toc-toolbar-popover__qr-corner.is-top-right {
-    inset-block-start: 0.3rem;
-    inset-inline-end: 0.3rem;
-  }
-
-  .devtrail-toc-toolbar-popover__qr-corner.is-bottom-left {
-    inset-block-end: 0.3rem;
-    inset-inline-start: 0.3rem;
-  }
-
-  .devtrail-toc-toolbar-popover__qr-avatar {
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
-    display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 0.18rem solid #fff;
-    border-radius: 0.35rem;
-    background: $theme-color;
-    color: #fff;
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1;
-    place-items: center;
-    transform: translate(-50%, -50%);
-  }
-
   .devtrail-toc-toolbar-popover__image {
     display: block;
     width: min(13.5rem, 100%);

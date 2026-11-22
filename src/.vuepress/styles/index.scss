@@ -1,18 +1,23 @@
-// VuePress 自动加载此入口；顺序保持主题覆盖关系。
-@use "./layout/navbar";
-@use "./components/github-link";
-@use "./components/responsive-navbar";
+// 按层加载样式，组件和页面在各自的作用域内覆盖主题。
+
+// 变量与基础排版
+@use "./tokens/layout";
 @use "./base/content";
 
+// 全站布局
+@use "./layout/navbar";
+@use "./layout/sidebar";
+@use "./layout/toc";
+@use "./layout/document";
+@use "./layout/footer";
+
+// 通用组件
+@use "./components/responsive-navbar";
+@use "./components/toc-toolbar";
+@use "./components/photo-album";
+
+// 页面
 @use "./pages/home";
 @use "./pages/about";
 @use "./pages/projects";
 @use "./pages/mysql-join";
-@use "./components/photo-album";
-
-@use "./layout/sidebar";
-@use "./layout/toc";
-@use "./layout/document";
-@use "./components/toc-toolbar";
-@use "./components/ai-assistant";
-@use "./layout/footer";

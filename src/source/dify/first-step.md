@@ -69,7 +69,7 @@ git rev-parse HEAD
 ## graphon 的 CONTRIBUTING.md
 
 
-文档描述:你想在本地开发 Graphon、改源码、跑测试、提交 PR，需要遵守什么工具链和流程。
+文档描述：你想在本地开发 Graphon、改源码、跑测试、提交 PR，需要遵守什么工具链和流程。
 
 
 ## grahon 的 MIGRATION.md

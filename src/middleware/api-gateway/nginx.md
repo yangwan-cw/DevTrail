@@ -7,8 +7,7 @@ icon: route
 
 ![Nginx](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-nginx-logo.svg)
 
-Nginx 的诞生，与著名的 **C10K 问题（Concurrent 10,000 Connections）** 密切相关。
-C10K 问题由工程师 Dan Kegel 在 1999 年提出，核心问题是：
+Nginx 的诞生，与著名的 **C10K 问题（Concurrent 10,000 Connections）** 密切相关。 C10K 问题由工程师 Dan Kegel 在 1999 年提出，核心问题是：
 
 :::info
 
@@ -84,10 +83,7 @@ Nginx 的安装方式有很多种，常见方式如下：
 | Docker 安装     | 容器化部署        | 环境隔离、迁移方便   | 要理解容器和挂载        |
 | Kubernetes 部署 | K8s 环境       | 易扩缩容、标准化部署  | 不适合单纯学 Nginx 入门 |
 
-这里选择**源码编译安装**的方式，理由很简单：控制度最细。
-
-
-
+这里选择**源码编译安装**的方式，理由很简单：控制度最细。是学习的好方式。
 
 ### 源码编译安装流程
 
@@ -605,3 +601,315 @@ http {
 - 每次生成后都必须执行 `nginx -t` 检查语法
 
 所以可以把 JSON 理解成“配置来源”，而不是 Nginx 的“运行配置文件”。真正生效的永远是 `nginx.conf`。
+
+
+
+## Nginx 基本命令
+
+这些命令由 Nginx 自身提供，不依赖 systemd。
+
+- nginx	启动 Nginx
+- nginx -s stop	快速停止
+- nginx -s quit	优雅停止
+- nginx -s reload	重新加载配置
+- nginx -s reopen	重新打开日志文件
+- nginx -t	检查配置文件是否合法
+- nginx -T	检查并输出完整配置文件
+- nginx -v	查看版本
+- nginx -V	查看版本、编译参数及模块
+- nginx -h	查看帮助
+- nginx -c /path/nginx.conf	指定配置文件
+- nginx -p /path/	指定运行前缀目录
+
+### stop 和 quit 的区别
+
+<img src="./img.png" alt="Nginx stop 和 quit 的区别" style="display: block; width: 100%; height: auto;" />
+
+
+### reload 的特性
+
+Master 进程重新读取配置，启动新的 Worker 进程，并通知旧的 Worker 进程优雅退出。如果新配置无法应用，Nginx 会继续使用原来的配置运行。
+
+<img src="./reload.png" alt="Nginx stop 和 quit 的区别" style="display: block; width: 100%; height: auto;" />
+
+
+### Systemd 服务管理命令
+
+在使用 systemd 的系统上，通过 `apt install nginx` 安装 Nginx 后，通常使用 `systemctl` 管理服务。
+
+| 命令 | 作用 |
+| --- | --- |
+| `systemctl start nginx` | 启动服务 |
+| `systemctl stop nginx` | 停止服务 |
+| `systemctl restart nginx` | 重启服务 |
+| `systemctl reload nginx` | 重新加载配置 |
+| `systemctl status nginx` | 查看运行状态 |
+| `systemctl enable nginx` | 设置开机自启 |
+| `systemctl disable nginx` | 取消开机自启 |
+| `systemctl is-active nginx` | 检查是否正在运行 |
+| `systemctl is-enabled nginx` | 检查是否开机自启 |
+| `systemctl enable --now nginx` | 立即启动并设置开机自启 |
+
+
+
+## 日志管理
+在实际开发中，日志是系统运行状态的重要记录，也是开发人员和运维人员进行故障排查、性能分析、安全审计以及系统监控的重要依据。
+
+Nginx 作为 Web 服务器、反向代理服务器和负载均衡器，处于客户端与后端服务之间，因此通过 Nginx 日志，可以了解请求的来源、访问路径、响应状态、请求耗时以及后端服务的运行情况。
+
+### 日志类型
+
+| 日志类型 | apt 安装时的常见路径 | 主要作用 |
+| --- | --- | --- |
+| Access Log（访问日志） | `/var/log/nginx/access.log` | 记录客户端请求及响应信息 |
+| Error Log（错误日志） | `/var/log/nginx/error.log` | 记录运行过程中的错误和异常信息 |
+
+日志路径取决于安装方式和当前配置。本文前面的源码编译示例将日志放在 `/usr/local/nginx/logs/`。
+
+### 访问日志（Access Log）
+
+#### 基本配置
+
+```nginx
+http {
+    access_log /var/log/nginx/access.log combined;
+}
+```
+
+用 `access_log 日志文件路径 日志格式;` 指定写入位置和格式。`combined` 是 Nginx 内置的访问日志格式。
+
+#### 日志格式
+
+在 `http` 层级使用 `log_format` 定义格式，再用 `access_log` 引用格式名称。
+
+```nginx
+http {
+    log_format main '$remote_addr - $remote_user [$time_local] '
+                    '"$request" $status $body_bytes_sent '
+                    '"$http_referer" "$http_user_agent"';
+
+    access_log /var/log/nginx/access.log main;
+}
+```
+
+| 变量 | 含义 |
+| --- | --- |
+| `$remote_addr` | 客户端 IP 地址 |
+| `$remote_user` | HTTP 基本认证用户名 |
+| `$time_local` | 本地时间及其时区偏移 |
+| `$request` | 完整请求行 |
+| `$request_method` | 请求方法 |
+| `$request_uri` | 原始请求 URI，包含查询参数 |
+| `$status` | HTTP 响应状态码 |
+| `$body_bytes_sent` | 发送给客户端的响应体字节数 |
+| `$http_referer` | 客户端发送的 Referer 请求头 |
+| `$http_user_agent` | 客户端发送的 User-Agent 请求头 |
+| `$request_time` | 从读取客户端请求的首批字节到写入日志的耗时，单位为秒 |
+| `$upstream_addr` | 后端服务器地址 |
+| `$upstream_status` | 后端响应状态码 |
+| `$upstream_connect_time` | 建立后端连接的耗时，单位为秒 |
+| `$upstream_response_time` | 接收后端响应的耗时，单位为秒 |
+
+#### 日志示例
+
+```text
+192.168.1.100 - - [20/Nov/2026:10:30:00 +0800] "GET /api/users HTTP/1.1" 200 1024 "-" "Mozilla/5.0"
+```
+
+| 示例值 | 含义 |
+| --- | --- |
+| `192.168.1.100` | 客户端 IP |
+| `20/Nov/2026:10:30:00 +0800` | 本地时间及其时区偏移 |
+| `GET /api/users HTTP/1.1` | HTTP 请求行 |
+| `200` | 响应状态码 |
+| `1024` | 响应体大小，单位为字节 |
+| `Mozilla/5.0` | 客户端标识 |
+
+#### 关闭访问日志
+
+可以对特定接口关闭访问日志，例如健康检查接口。
+
+```nginx
+location = /health {
+    access_log off;
+    return 200 "OK";
+}
+```
+
+### 错误日志（Error Log）
+
+错误日志用于记录 Nginx 启动、运行、配置加载和处理请求时产生的诊断信息。
+
+#### 基本配置
+
+```nginx
+error_log /var/log/nginx/error.log error;
+```
+
+用 `error_log 日志文件路径 日志级别;` 指定写入位置和最低记录级别。
+
+#### 日志级别
+
+| 级别（由低到高） | 含义 |
+| --- | --- |
+| `debug` | 详细调试信息 |
+| `info` | 一般运行信息 |
+| `notice` | 值得关注的正常事件 |
+| `warn` | 警告信息 |
+| `error` | 请求或运行错误 |
+| `crit` | 严重错误 |
+| `alert` | 需要立即处理的错误 |
+| `emerg` | 极其严重的错误 |
+
+例如，`error_log /var/log/nginx/error.log warn;` 会记录 `warn`、`error`、`crit`、`alert` 和 `emerg`。生产环境通常使用 `warn` 或 `error`。启用 `debug` 需要 Nginx 在编译时启用 `--with-debug`。
+
+### 日志配置作用域
+
+在不同配置层级设置日志，可以按虚拟主机或接口分开记录。下面的示例沿用前面定义的 `main` 日志格式，`backend` 指已配置的上游服务。
+
+```nginx
+http {
+    access_log /var/log/nginx/access.log main;
+
+    server {
+        listen 80;
+        server_name example.com;
+
+        access_log /var/log/nginx/example-access.log main;
+        error_log /var/log/nginx/example-error.log warn;
+
+        location /api/ {
+            access_log /var/log/nginx/api-access.log main;
+            proxy_pass http://backend;
+        }
+
+        location = /health {
+            access_log off;
+            return 200 "OK";
+        }
+    }
+}
+```
+
+当前层级未设置相应的日志指令时，通常会继承上一级的配置。这个例子中，`/api/` 使用独立的访问日志，错误日志沿用所在 `server` 的配置。
+
+### 日志查看命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `tail -f /var/log/nginx/access.log` | 实时查看访问日志 |
+| `tail -f /var/log/nginx/error.log` | 实时查看错误日志 |
+| `tail -n 100 /var/log/nginx/access.log` | 查看最近 100 行访问日志 |
+| `less /var/log/nginx/access.log` | 分页查看访问日志 |
+| `grep "502" /var/log/nginx/access.log` | 搜索包含 502 的日志行 |
+| `du -sh /var/log/nginx` | 查看日志目录占用空间 |
+| `nginx -s reopen` | 通知 Nginx 重新打开日志文件 |
+
+### 日志轮转（Log Rotation）
+
+
+
+#### 为什么需要日志轮转
+
+Nginx 在运行过程中，会不断向两个日志文件写入内容：
+```shell
+/var/log/nginx/
+├── access.log
+└── error.log
+```
+如果 Nginx 持续运行几个月，日志文件可能增长到几十 GB，甚至几百 GB，最终导致磁盘空间不足。
+可以用 Linux 的 `logrotate` 定期归档、压缩和清理，减少磁盘被占满的风险。因此，需要一种机制自动完成日志的切割、归档、压缩和清理，这就是 日志轮转（Log Rotation）。 
+Ubuntu 上通过 apt 安装 Nginx 后，通常可以用以下命令查看轮转配置。
+
+```bash
+cat /etc/logrotate.d/nginx
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `daily` | 按天轮转 |
+| `weekly` | 按周轮转 |
+| `rotate 14` | 保留最近 14 份轮转日志 |
+| `compress` | 压缩历史日志 |
+| `delaycompress` | 将刚轮转的日志延迟到下一次轮转时压缩 |
+| `missingok` | 日志不存在时跳过 |
+| `notifempty` | 跳过空日志 |
+| `postrotate` | 轮转后执行指定命令 |
+
+将旧日志移走后，需要通知 Nginx 重新打开日志文件。软件包的轮转配置通常会在 `postrotate` 中处理这一步。手动轮转时，可以执行以下命令，让后续请求写入新的日志文件。
+
+```bash
+nginx -s reopen
+```
+
+#### 为什么需要 nginx -s reopen？
+是日志轮转中非常重要的一个知识点，涉及 Linux 的**文件描述符（File Descriptor）**机制。
+
+Nginx 打开日志文件之后，会通过文件描述符持续写入文件。
+
+如果 logrotate 仅仅将 access.log 重命名为 access.log.1，Nginx 仍然可能继续向原来的文件写入数据。
+
+#### logrotate 常用命令
+
+
+### 生产环境推荐日志格式
+
+对于反向代理、负载均衡和微服务场景，可以额外记录上游地址、状态码和耗时。下面的 `upstream_timing` 格式可以与前面的 `main` 同时定义。
+
+```nginx
+events {}
+
+http {
+    log_format detailed escape=json
+        '{"time":"$time_iso8601","request_id":"$request_id",'
+        '"client_ip":"$remote_addr","client_port":"$remote_port",'
+        '"host":"$host","method":"$request_method","uri":"$uri",'
+        '"protocol":"$server_protocol","status":$status,'
+        '"request_bytes":$request_length,"response_bytes":$bytes_sent,'
+        '"request_time":"$request_time","upstream_addr":"$upstream_addr",'
+        '"upstream_status":"$upstream_status",'
+        '"upstream_connect_time":"$upstream_connect_time",'
+        '"upstream_header_time":"$upstream_header_time",'
+        '"upstream_response_time":"$upstream_response_time"}';
+    access_log /var/log/hello-nginx/access.log detailed;
+    error_log /var/log/hello-nginx/error.log info;
+
+    server {
+        listen 18080;
+
+        access_log /var/log/hello-nginx/example-access.log detailed;
+        error_log /var/log/hello-nginx/example-error.log warn;
+
+        location = /health {
+            access_log off;
+            return 200 "OK";
+        }
+        location = /hello-1 {
+            access_log /var/log/hello-nginx/api-access.log detailed;
+            proxy_pass http://127.0.0.1:18081/;
+        }
+
+        location = /hello-2 {
+            access_log /var/log/hello-nginx/api-access.log detailed;
+            proxy_pass http://127.0.0.1:18082/;
+        }
+    }
+}                                                                                                                                                                                                                                                                                                                                                                            28,1          All
+```
+
+- 用 `upstream_addr` 查看请求涉及哪台后端，以及流量是否分布到了不同服务器。
+- 对照 `status`、`upstream_status` 和错误日志，排查 502、503、504 的来源。
+- 对照 `request_time`、`upstream_connect_time` 和 `upstream_response_time`，判断慢请求是否与连接上游或接收上游响应有关。
+
+
+### logrotate 和 nginx 和 cron 
+- Nginx	负责产生和写入日志
+- logrotate	负责切割、归档、压缩和清理日志
+- systemd timer / cron	负责定时触发日志轮转
+
+
+## 服务生命周期
+
+
+
+## Docker 中的一些技巧

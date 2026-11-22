@@ -68,38 +68,26 @@ const renderIcon = (name: string) =>
     icons[name].map((d) => h("path", { d })),
   );
 
-const renderQr = (panel: PanelKey) => {
-  if (panel === "chat")
-    return h("img", {
-      class: "devtrail-toc-toolbar-popover__image",
-      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-chat-wechat-group.jpg",
-      alt: "流浪法师交流群二维码",
-      loading: "lazy",
-    });
-
-  if (panel === "download")
-    return h("img", {
-      class: "devtrail-toc-toolbar-popover__image",
-      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-download-wechat-official-account.jpg",
-      alt: "Java全栈知识体系公众号二维码",
-      loading: "lazy",
-    });
-
-  if (panel === "support")
-    return h("img", {
-      class: "devtrail-toc-toolbar-popover__image",
-      src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-support-reward-code.jpg",
-      alt: "炀婉的赞赏码",
-      loading: "lazy",
-    });
-
-  return h("div", { class: "devtrail-toc-toolbar-popover__qr", "aria-hidden": "true" }, [
-    h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-top-left" }),
-    h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-top-right" }),
-    h("span", { class: "devtrail-toc-toolbar-popover__qr-corner is-bottom-left" }),
-    h("span", { class: "devtrail-toc-toolbar-popover__qr-avatar" }, "D"),
-  ]);
+const qrAssets: Record<PanelKey, { src: string; alt: string }> = {
+  chat: {
+    src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-chat-wechat-group.jpg",
+    alt: "流浪法师交流群二维码",
+  },
+  download: {
+    src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-download-wechat-official-account.jpg",
+    alt: "Java全栈知识体系公众号二维码",
+  },
+  support: {
+    src: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-support-reward-code.jpg",
+    alt: "炀婉的赞赏码",
+  },
 };
+
+const renderQr = (panel: PanelKey) => h("img", {
+  class: "devtrail-toc-toolbar-popover__image",
+  loading: "lazy",
+  ...qrAssets[panel],
+});
 
 export default defineComponent({
   name: "TocToolbar",

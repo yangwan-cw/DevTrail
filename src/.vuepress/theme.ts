@@ -18,9 +18,9 @@ export default hopeTheme({
   navbar,
 
   navbarLayout: {
-    start: ["Brand", "ResponsiveNavbarLinks"],
-    center: [],
-    end: ["Search", "Outlook", "GithubLink"],
+    start: ["Brand"],
+    center: ["ResponsiveNavbarLinks"],
+    end: ["Search", "Outlook"],
   },
 
   sidebar,
@@ -67,6 +67,11 @@ export default hopeTheme({
       prefix: "lucide:",
     },
     slimsearch: {
+      hotKeys: [
+        { key: "k", meta: true },
+        { key: "k", ctrl: true },
+        { key: "/", ctrl: true },
+      ],
       indexContent: true,
       indexOptions: {
         tokenize: tokenizeSearchText,

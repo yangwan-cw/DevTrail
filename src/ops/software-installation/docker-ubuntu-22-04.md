@@ -10,7 +10,7 @@ icon: container
 ## 前置条件
 
 - 能执行 `sudo` 的普通用户
-- 环境准备: `Ubuntu 22.04`
+- 环境准备：`Ubuntu 22.04`
 - 磁盘建议预留 ≥ `10GB`
 - `非内网下`
 
@@ -230,7 +230,7 @@ sudo apt-mark hold docker-ce docker-ce-cli
 ```
 
 ### 卸载旧版本（如果存在）
-有些系统镜像可能会自带 Docker,如果系统存在,请执行下方命令
+有些系统镜像可能会自带 Docker。如果系统存在，请执行下方命令：
 ```bash
 sudo apt remove -y docker docker-engine docker.io containerd runc
 ```
@@ -265,7 +265,7 @@ sudo rm /etc/apt/keyrings/docker.gpg
 
 #### 端口占用 （0.0.0.0:80 already in use）
 
-查占用:
+查占用：
 
 ```bash
 netstat -ano | findstr :80
@@ -293,7 +293,7 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 ```
 
-这些日志说明:
+这些日志说明：
 
 ```
 Running kernel seems to be up-to-date.
@@ -362,7 +362,7 @@ sudo journalctl -xeu docker.service --no-pager
 sudo cat /etc/docker/daemon.json
 ```
 
-示例:
+示例：
 ```json
 {
  "registry-mirrors": [
@@ -372,7 +372,7 @@ sudo cat /etc/docker/daemon.json
 ```
 
 **端口冲突或残留文件**
-这一步每个环境安装不同,需确认错误信息。下方仅提供我所见到的错误
+这一步每个环境安装不同，需确认错误信息。下方仅提供我所见到的错误。
 
 ```bash
 # 清理可能的残留文件
@@ -427,4 +427,4 @@ sudo docker pull nginx
 - https://docker-0.unsee.tech/
 
 
-国内镜像不稳定,不能保证是能使用成功的
+国内镜像不稳定，不能保证是能使用成功的。

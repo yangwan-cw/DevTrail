@@ -1,4 +1,3 @@
-// 导航占用品牌与右侧工具之间的剩余空间，栏目由实际测量结果收纳。
 .vp-navbar-start {
   min-width: 0;
 }
@@ -8,39 +7,96 @@
 }
 
 .vp-navbar .devtrail-responsive-nav {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  margin-inline-end: 1rem !important;
-
-  > .vp-nav-item {
-    flex: 0 0 auto;
-    // 固定首尾间距，使隐藏测量与实际展示的宽度一致。
-    margin-inline: 0.25rem;
-  }
-}
-
-.devtrail-nav-probe {
-  position: absolute;
-  inset: 0 auto auto 0;
+  position: static;
   display: flex;
-  width: max-content;
-  visibility: hidden;
-  pointer-events: none;
+  align-items: center;
+  gap: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: normal;
+}
 
-  > .vp-nav-item {
-    flex: 0 0 auto;
-    margin-inline: 0.25rem;
+.vp-navbar .devtrail-nav-trigger {
+  display: block;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &.is-current,
+  &[aria-expanded="true"] {
+    color: var(--vp-c-accent);
   }
 }
 
-.devtrail-nav-more .vp-dropdown {
-  inset-inline: auto 0;
+.devtrail-nav-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.45rem);
+  inset-inline: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  width: min(47rem, calc(100vw - 2rem));
   max-height: calc(100dvh - var(--navbar-height) - 1rem);
-  overflow-y: auto;
+  overflow: auto;
+  margin-inline: auto;
+  padding: 1.35rem clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 1rem;
+  background: var(--vp-c-bg);
+  box-shadow: 0 14px 36px var(--vp-c-shadow);
+  white-space: normal;
 }
 
-// 与主题手机断点保持一致，完整栏目由原生移动导航提供。
+.devtrail-nav-column {
+  padding-inline: 0.8rem;
+
+  & + & {
+    border-inline-start: 1px solid var(--vp-c-border);
+  }
+
+  h2 {
+    margin: 0 0 0.55rem;
+    color: var(--vp-c-text-mute);
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    margin-inline: -0.45rem;
+    padding: 0.5rem 0.45rem;
+    border-radius: 0.45rem;
+    color: var(--vp-c-text);
+    font-size: 0.9rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      background: var(--vp-c-bg-soft);
+      color: var(--vp-c-accent);
+    }
+  }
+}
+
+@media (min-width: 720px) and (max-width: 960px) {
+  .vp-navbar .devtrail-responsive-nav {
+    gap: 0.9rem;
+  }
+}
+
 @media (max-width: 719px) {
   .vp-navbar .devtrail-responsive-nav {
     display: none;

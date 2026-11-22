@@ -1,6 +1,4 @@
-// 首页：首屏、操作按钮、栏目卡片与响应式布局。
-@use "../tokens/theme" as *;
-
+// 首页的版面、配色与插画。其余页面继续使用主题布局。
 .devtrail-home-page .vp-page-title {
   display: none;
 }
@@ -9,297 +7,257 @@
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  padding-inline: clamp(1.5rem, 5vw, 5.625rem);
+  padding-inline: clamp(1.05rem, 5vw, 5rem);
 }
 
-.devtrail-hero {
+.trail-home {
+  --trail-heading: #202c26;
+  --trail-copy: #47554e;
+  --trail-map-ink: #557564;
+  --trail-rule: #d6ded7;
+
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+}
+
+[data-theme="dark"] .trail-home {
+  --trail-heading: #e6ece7;
+  --trail-copy: #b9c9c1;
+  --trail-map-ink: #8aac99;
+  --trail-rule: #3a4940;
+}
+
+.trail-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1.35fr 1fr;
   align-items: center;
-  gap: clamp(2.5rem, 4vw, 3.75rem);
-  box-sizing: border-box;
-  width: min(100%, 900px);
-  min-height: clamp(500px, 52vh, 560px);
-  margin-inline: auto;
-  padding: 0.75rem 0 1rem;
-  overflow: visible;
-  text-align: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 4vw, 3.25rem) clamp(1.6rem, 4vw, 2.75rem);
 }
 
-.devtrail-hero__content {
-  max-width: 46rem;
-  margin-inline: auto;
-}
-.devtrail-hero h1 {
-  margin: 0;
-  color: var(--vp-c-text);
-  font-size: clamp(2.65rem, 4vw, 4rem);
-  line-height: 1.16;
-  letter-spacing: 0;
-}
-
-.devtrail-hero h1 span {
-  display: block;
-  white-space: nowrap;
-}
-
-.devtrail-hero__description {
-  max-width: 33rem;
-  margin: 1rem auto 0;
-  color: var(--vp-c-text-mute);
-  font-size: 1.08rem;
-  line-height: 1.75;
-}
-
-.devtrail-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem;
-  margin-top: 1.5rem;
-}
-// 首页通用按钮：用于首屏主操作和次操作。
-.devtrail-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none !important; 
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
-  padding: 0 1.2rem;
-  color: var(--vp-c-text);
-  font-weight: 700;
-}
-
-.devtrail-button:hover {
-  text-decoration: none;
-  border-color: $theme-color;
-}
-
-.devtrail-button--primary {
-  border-color: $theme-color;
-  background: $theme-color;
-  color: #fff;
-}
-
-.devtrail-button__icon {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.2;
-}
-
-// 首页栏目入口：展示知识库、项目实战及技术栏目。
-.devtrail-section {
-  max-width: 1120px;
-  margin-inline: auto;
-  padding: 2rem 0 4rem;
-}
-
-.devtrail-section__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 1.25rem;
-}
-
-.devtrail-section__header h2 {
-  margin: 0;
-  color: var(--vp-c-text);
-  font-size: 1.6rem;
-  line-height: 1.35;
-}
-
-.devtrail-section__header p {
-  margin: 0;
-  color: var(--vp-c-text-mute);
-  line-height: 1.7;
-}
-
-.devtrail-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.devtrail-card {
-  --devtrail-card-accent: #{$theme-color};
-  text-decoration: none !important;
-
-  display: flex;
-  flex-direction: column;
-  min-height: 13rem;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  border-radius: 8px;
-  padding: 1.3rem;
-  color: var(--vp-c-text);
-  background: var(--vp-c-bg);
-}
-
-.devtrail-card:hover {
-  border-color: var(--devtrail-card-accent);
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--devtrail-card-accent) 14%, transparent), transparent 52%),
-    linear-gradient(180deg, color-mix(in srgb, var(--vp-c-bg) 92%, transparent), var(--vp-c-bg));
-  text-decoration: none;
-  transform: translateY(-1px);
-}
-
-.devtrail-card__top {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.devtrail-card__logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid color-mix(in srgb, var(--devtrail-card-accent) 28%, transparent);
-  border-radius: 8px;
-  color: var(--devtrail-card-accent);
-}
-
-.devtrail-card__logo svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-}
-
-.devtrail-card__label {
-  color: var(--devtrail-card-accent);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.devtrail-card strong {
-  display: block;
-  margin-top: 0.85rem;
-  font-size: 1.25rem;
-  line-height: 1.35;
-}
-
-.devtrail-card p {
-  margin: 0.75rem 0 0;
-  color: var(--vp-c-text-mute);
-  line-height: 1.7;
-}
-
-.devtrail-card__more {
+.trail-intro__brand {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 1.15rem;
-  color: var(--devtrail-card-accent);
+  color: var(--trail-map-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.trail-home .trail-intro h1 {
+  margin: 0.55rem 0 0.95rem;
+  color: var(--trail-heading);
+  font: 650 clamp(2.15rem, 4.5vw, 4.15rem)/1.19 "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+  letter-spacing: 0.015em;
+}
+
+.trail-home .trail-intro__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding-block: 0.3rem;
+  color: var(--trail-map-ink);
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.devtrail-card__more svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
+.trail-intro__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+}
+
+.trail-intro__map {
+  justify-self: end;
+  width: min(100%, 430px);
+  color: var(--trail-map-ink);
+}
+
+.trail-intro__contours { opacity: 0.38; }
+.trail-intro__route { opacity: 0.85; }
+.trail-intro__waypoints { fill: var(--vp-c-bg); }
+
+.trail-knowledge__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.9rem;
+}
+
+.trail-home .trail-knowledge__header h2 {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--trail-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+}
+
+.trail-knowledge__header span {
+  flex: 1;
+  height: 1px;
+  background: var(--trail-rule);
+}
+
+.trail-grid {
+  display: grid;
+  grid-template-areas:
+    "foundation foundation foundation foundation foundation algorithms algorithms algorithms architecture architecture architecture architecture"
+    "database database database database middleware middleware middleware projects projects projects projects projects"
+    "ops ops ops ops ops source source source source source source source";
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 15.6rem 14.3rem 12.4rem;
+  gap: clamp(0.65rem, 1.4vw, 1rem);
+}
+
+.trail-home .trail-tile {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  padding: clamp(0.9rem, 1.8vw, 1.4rem);
+  border-radius: 1.25rem;
+  background: var(--tile-bg);
+  color: var(--trail-heading);
+  text-decoration: none;
+}
+
+.trail-tile:hover {
+  background: color-mix(in srgb, var(--tile-bg) 94%, var(--tile-ink));
+}
+
+.trail-home .trail-tile:focus-visible,
+.trail-home .trail-intro__link:focus-visible {
+  outline: 2px solid var(--trail-map-ink);
+  outline-offset: 3px;
+}
+
+.trail-tile__heading {
+  position: relative;
+  z-index: 1;
+  padding-inline-end: 1.55rem;
+}
+
+.trail-home .trail-tile h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  line-height: 1.3;
+}
+
+.trail-home .trail-tile p {
+  margin: 0.3rem 0 0;
+  color: var(--trail-copy);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.trail-tile__arrow {
+  position: absolute;
+  top: clamp(0.9rem, 1.8vw, 1.4rem);
+  right: clamp(0.9rem, 1.8vw, 1.4rem);
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--tile-ink);
+}
+
+.trail-art {
+  position: absolute;
+  inset: auto 0.6rem 0.55rem;
+  width: calc(100% - 1.2rem);
+  height: 66%;
+  color: var(--tile-ink);
+  pointer-events: none;
+}
+
+.trail-tile--foundation { grid-area: foundation; --tile-bg: #e7efe8; --tile-ink: #497560; }
+.trail-tile--algorithms { grid-area: algorithms; --tile-bg: #f0ebf6; --tile-ink: #735b88; }
+.trail-tile--architecture { grid-area: architecture; --tile-bg: #e8eff7; --tile-ink: #527092; }
+.trail-tile--database { grid-area: database; --tile-bg: #f5eedf; --tile-ink: #886a37; }
+.trail-tile--middleware { grid-area: middleware; --tile-bg: #e4f0ee; --tile-ink: #3d766f; }
+.trail-tile--projects { grid-area: projects; --tile-bg: #f5e9e4; --tile-ink: #945d54; }
+.trail-tile--ops { grid-area: ops; --tile-bg: #e8efeb; --tile-ink: #4a7166; }
+.trail-tile--source { grid-area: source; --tile-bg: #e9eaf5; --tile-ink: #595e98; }
+
+[data-theme="dark"] {
+  .trail-tile--foundation { --tile-bg: #25362e; --tile-ink: #92baa4; }
+  .trail-tile--algorithms { --tile-bg: #342b3e; --tile-ink: #bba2d0; }
+  .trail-tile--architecture { --tile-bg: #293446; --tile-ink: #9eb9d7; }
+  .trail-tile--database { --tile-bg: #382f24; --tile-ink: #cbb081; }
+  .trail-tile--middleware { --tile-bg: #263936; --tile-ink: #8ac2b7; }
+  .trail-tile--projects { --tile-bg: #3e2d2a; --tile-ink: #d4a798; }
+  .trail-tile--ops { --tile-bg: #2a3632; --tile-ink: #a0bfb0; }
+  .trail-tile--source { --tile-bg: #303149; --tile-ink: #aaadd9; }
+}
+
+.trail-art__line,
+.trail-art__plane,
+.trail-art__accent,
+.trail-art__bright {
   stroke: currentColor;
-  stroke-linecap: round;
+  stroke-width: 1.35;
   stroke-linejoin: round;
-  stroke-width: 2.2;
-  transition: transform 0.18s ease;
+  stroke-linecap: round;
 }
 
-.devtrail-card:hover .devtrail-card__more svg {
-  transform: translateX(0.2rem);
+.trail-art__line { stroke-opacity: 0.76; }
+.trail-art__plane { fill: color-mix(in srgb, var(--tile-bg) 96%, currentColor); }
+.trail-art__accent { fill: color-mix(in srgb, var(--tile-bg) 72%, currentColor); }
+.trail-art__bright { fill: var(--tile-bg); }
+.trail-art__marker { fill: currentColor; }
+
+
+.trail-tile--ops .trail-art,
+.trail-tile--source .trail-art {
+  inset-inline: auto 0.9rem;
+  width: 63%;
+  height: 78%;
+  bottom: 0.35rem;
 }
 
-.devtrail-card--articles {
-  --devtrail-card-accent: #0891b2;
+@media (max-width: 850px) {
+  .trail-grid {
+    grid-template-areas:
+      "foundation foundation algorithms"
+      "architecture database database"
+      "middleware projects projects"
+      "ops source source";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 13.5rem);
+  }
+
+  .trail-tile--ops .trail-art,
+  .trail-tile--source .trail-art {
+    inset: auto 0.6rem 0.55rem;
+    width: calc(100% - 1.2rem);
+    height: 66%;
+  }
 }
 
-.devtrail-card--projects {
-  --devtrail-card-accent: #059669;
-}
-
-.devtrail-card--architecture {
-  --devtrail-card-accent: #7c3aed;
-}
-
-.devtrail-card--database {
-  --devtrail-card-accent: #ea580c;
-}
-
-.devtrail-card--ops {
-  --devtrail-card-accent: #475569;
-}
-
-// 移动端首页：首屏不强制撑满高度，卡片改为单列。
-@media (max-width: 719px) {
-  .devtrail-hero {
+@media (max-width: 570px) {
+  .trail-intro {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-    min-height: auto;
-    padding: 2.5rem 0 2.25rem;
-    text-align: center;
+    gap: 0.25rem;
+    padding-block: 1rem 1rem;
   }
 
-  .devtrail-hero__content {
-    max-width: none;
+  .trail-intro__map { width: min(57%, 180px); margin-top: -2.1rem; }
+  .trail-home .trail-intro h1 { font-size: clamp(1.8rem, 7.7vw, 2.5rem); }
+  .trail-grid {
+    grid-template-areas:
+      "foundation foundation"
+      "algorithms architecture"
+      "database middleware"
+      "projects projects"
+      "ops source";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 11.4rem 10.8rem 10.8rem 11.4rem 10.8rem;
   }
-
-  .devtrail-hero h1 {
-    max-width: none;
-    font-size: clamp(2rem, 9.5vw, 2.2rem);
-    line-height: 1.2;
-  }
-
-  .devtrail-hero h1 span {
-    white-space: normal;
-  }
-
-  .devtrail-hero__description {
-    font-size: 1rem;
-  }
-
-  .devtrail-hero__actions {
-    gap: 0.75rem;
-  }
-  .devtrail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .devtrail-section__header {
-    display: block;
-  }
-
-  .devtrail-section__header p {
-    margin-top: 0.35rem;
-  }
-}
-
-@media (min-width: 720px) and (max-width: 959px) {
-  .devtrail-hero {
-    gap: 1.5rem;
-    min-height: auto;
-    padding-block: 3rem;
-  }
-
-  .devtrail-hero h1 {
-    font-size: clamp(2.35rem, 4.6vw, 3.25rem);
-  }
-
-  .devtrail-hero__description {
-    font-size: 1rem;
-  }
+  .trail-home .trail-tile h3 { font-size: 1.03rem; }
+  .trail-home .trail-tile p { font-size: 0.74rem; }
+  .trail-art { height: 61%; }
 }

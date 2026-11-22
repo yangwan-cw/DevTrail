@@ -12,7 +12,7 @@ export default sidebar({
     "/login/": false,
     "/source/": [
         {
-            text: "Spring 源码",
+            text: "Spring Framework",
             prefix: "spring/",
             collapsible: true,
             expanded: true,
@@ -20,9 +20,19 @@ export default sidebar({
                 "beanfactory-applicationcontext",
             ],
         },
-        "spring-boot",
+        {text: "Spring Boot", link: "spring-boot"},
+        {text: "MyBatis", link: "mybatis"},
+        {text: "Netty", link: "netty"},
+        {text: "Nginx", link: "nginx"},
+        {text: "Redis", link: "redis"},
+        {text: "Kafka", link: "kafka"},
+        {text: "Nacos", link: "nacos"},
+        {text: "etcd", link: "etcd"},
+        {text: "Gin", link: "gin"},
+        {text: "Asynq", link: "asynq"},
+        {text: "Temporal", link: "temporal"},
         {
-            text: "Dify 源码",
+            text: "Dify",
             collapsible: true,
             expanded: true,
             children: [
@@ -30,6 +40,10 @@ export default sidebar({
                 {text: "读源码的第一步", link: "dify/first-step"},
             ],
         },
+        {text: "Docker Moby", link: "docker-moby"},
+        {text: "Kubernetes", link: "kubernetes"},
+        {text: "Tokio", link: "tokio"},
+        {text: "Tauri", link: "tauri"},
     ],
     "/articles/": [
         {
@@ -1689,14 +1703,6 @@ export default sidebar({
                     ],
                 },
                 {
-                    text: "RocketMQ",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "rocketmq"},
-                    ],
-                },
-                {
                     text: "Kafka",
                     collapsible: true,
                     expanded: true,
@@ -1719,15 +1725,7 @@ export default sidebar({
                     children: [
                         {text: "概览", link: "elasticsearch"},
                     ],
-                },
-                {
-                    text: "OpenSearch",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "opensearch"},
-                    ],
-                },
+                }
             ],
         },
         {
@@ -1743,23 +1741,7 @@ export default sidebar({
                     children: [
                         {text: "概览", link: "nacos"},
                     ],
-                },
-                {
-                    text: "Consul",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "consul"},
-                    ],
-                },
-                {
-                    text: "Eureka",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "eureka"},
-                    ],
-                },
+                }
             ],
         },
         {
@@ -1775,23 +1757,7 @@ export default sidebar({
                     children: [
                         {text: "概览", link: "nacos"},
                     ],
-                },
-                {
-                    text: "Apollo",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "apollo"},
-                    ],
-                },
-                {
-                    text: "Consul",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "consul"},
-                    ],
-                },
+                }
             ],
         },
         {
@@ -1806,14 +1772,8 @@ export default sidebar({
                     expanded: true,
                     children: [
                         {text: "概览", link: "nginx"},
-                    ],
-                },
-                {
-                    text: "Kong",
-                    collapsible: true,
-                    expanded: true,
-                    children: [
-                        {text: "概览", link: "kong"},
+                        {text: "核心配置", link: "core"},
+                        {text: "代理与转发", link: "proxy"},
                     ],
                 },
                 {
