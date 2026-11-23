@@ -16,31 +16,18 @@ title: AuthX 统一异常处理机制
 
 整体流程如下：
 
-```text
-HTTP 请求进入
-  ↓
-TraceIdFilter 生成 traceId 并写入 MDC
-  ↓
-Controller 接收请求
-  ↓
-参数校验 / 调用 Service
-  ↓
-Service 遇到业务问题抛 BusinessException
-  ↓
-框架、Sa-Token、数据库、Redis 等异常向外抛出
-  ↓
-GlobalExceptionHandler 统一捕获
-  ↓
-记录日志，内部日志保留完整异常
-  ↓
-转换成 ApiResult
-  ↓
-按异常类型返回合适 HTTP Status
-  ↓
-响应中携带 traceId
-  ↓
-请求结束，清理 MDC
-```
+1. HTTP 请求进入
+2. TraceIdFilter 生成 traceId 并写入 MDC
+3. Controller 接收请求
+4. 参数校验 / 调用 Service
+5. Service 遇到业务问题抛 BusinessException
+6. 框架、Sa-Token、数据库、Redis 等异常向外抛出
+7. GlobalExceptionHandler 统一捕获
+8. 记录日志，内部日志保留完整异常
+9. 转换成 ApiResult
+10. 按异常类型返回合适 HTTP Status
+11. 响应中携带 traceId
+12. 请求结束，清理 MDC
 
 Controller 不写大量 `try-catch`。Controller 只负责参数接收和调用业务服务，异常全部交给 `GlobalExceptionHandler`。
 
@@ -48,35 +35,34 @@ Controller 不写大量 `try-catch`。Controller 只负责参数接收和调用�
 
 推荐保持简单，不做过度抽象：
 
-```text
-com.xxx.authx
-├── common
-│   ├── api
-│   │   └── ApiResult.java
-│   ├── error
-│   │   ├── ErrorCode.java
-│   │   ├── CommonErrorCode.java
-│   │   └── SystemErrorCode.java
-│   ├── exception
-│   │   ├── BusinessException.java
-│   │   └── GlobalExceptionHandler.java
-│   └── trace
-│       ├── TraceIdFilter.java
-│       └── TraceIdUtils.java
-├── auth
-│   ├── controller
-│   │   └── AuthController.java
-│   ├── service
-│   │   └── AuthService.java
-│   └── error
-│       └── AuthErrorCode.java
-├── user
-│   └── error
-│       └── UserErrorCode.java
-└── permission
-    └── error
-        └── PermissionErrorCode.java
-```
+`com.xxx.authx`
+
+- `common`
+  - `api`
+    - `ApiResult.java`
+  - `error`
+    - `ErrorCode.java`
+    - `CommonErrorCode.java`
+    - `SystemErrorCode.java`
+  - `exception`
+    - `BusinessException.java`
+    - `GlobalExceptionHandler.java`
+  - `trace`
+    - `TraceIdFilter.java`
+    - `TraceIdUtils.java`
+- `auth`
+  - `controller`
+    - `AuthController.java`
+  - `service`
+    - `AuthService.java`
+  - `error`
+    - `AuthErrorCode.java`
+- `user`
+  - `error`
+    - `UserErrorCode.java`
+- `permission`
+  - `error`
+    - `PermissionErrorCode.java`
 
 当前单体项目可以直接这样放。未来拆分微服务时，`common` 包可以抽成公共依赖。
 
@@ -830,18 +816,14 @@ Sa-Token 异常不要全部返回同一个“未登录”。
 
 需要处理：
 
-```text
-DataIntegrityViolationException
-DuplicateKeyException
-```
+- `DataIntegrityViolationException`
+- `DuplicateKeyException`
 
 前端不能看到：
 
-```text
-Duplicate entry ...
-SQLIntegrityConstraintViolationException
-constraint xxx
-```
+> Duplicate entry ...
+> SQLIntegrityConstraintViolationException
+> constraint xxx
 
 统一返回：
 
@@ -860,17 +842,13 @@ constraint xxx
 
 Redis 异常：
 
-```text
-RedisConnectionFailureException
-RedisSystemException
-```
+- `RedisConnectionFailureException`
+- `RedisSystemException`
 
 外部服务异常：
 
-```text
-RestClientException
-FeignException
-```
+- `RestClientException`
+- `FeignException`
 
 如果项目使用 OpenFeign，可以额外增加：
 
@@ -892,17 +870,13 @@ public ResponseEntity<ApiResult<Void>> handleFeignException(
 
 前端统一看到：
 
-```text
-服务暂时不可用，请稍后重试
-```
+> 服务暂时不可用，请稍后重试
 
 不要返回：
 
-```text
-Connection refused
-192.168.x.x
-Redis timeout
-```
+> Connection refused
+> 192.168.x.x
+> Redis timeout
 
 ## 未知异常兜底
 
@@ -914,13 +888,9 @@ Redis timeout
 
 规则：
 
-```text
-未知异常
-↓
-记录完整 ERROR 日志和堆栈
-↓
-返回 SYSTEM_INTERNAL_ERROR
-```
+1. 未知异常
+2. 记录完整 ERROR 日志和堆栈
+3. 返回 SYSTEM_INTERNAL_ERROR
 
 前端只看到：
 
@@ -1168,31 +1138,18 @@ public class LoginRequest {
 
 以登录失败为例：
 
-```text
-POST /auth/login
-  ↓
-TraceIdFilter 生成 traceId
-  ↓
-Controller 接收 LoginRequest
-  ↓
-@Valid 校验通过
-  ↓
-AuthService.login
-  ↓
-查询用户
-  ↓
-密码不正确
-  ↓
-throw new BusinessException(AuthErrorCode.AUTH_CREDENTIAL_INVALID)
-  ↓
-GlobalExceptionHandler 捕获 BusinessException
-  ↓
-记录 WARN 日志
-  ↓
-返回 HTTP 401
-  ↓
-返回 ApiResult
-```
+1. POST /auth/login
+2. TraceIdFilter 生成 traceId
+3. Controller 接收 LoginRequest
+4. @Valid 校验通过
+5. AuthService.login
+6. 查询用户
+7. 密码不正确
+8. throw new BusinessException(AuthErrorCode.AUTH_CREDENTIAL_INVALID)
+9. GlobalExceptionHandler 捕获 BusinessException
+10. 记录 WARN 日志
+11. 返回 HTTP 401
+12. 返回 ApiResult
 
 响应：
 
@@ -1207,15 +1164,11 @@ GlobalExceptionHandler 捕获 BusinessException
 
 服务端日志可以记录真实原因，例如：
 
-```text
-login failed: password invalid, userId=10001, traceId=01K5QJ8E7F3M2X
-```
+<pre class="devtrail-example-output" v-pre><samp>login failed: password invalid, userId=10001, traceId=01K5QJ8E7F3M2X</samp></pre>
 
 但前端永远只看到：
 
-```text
-账号或密码错误
-```
+> 账号或密码错误
 
 这样既保证了用户体验统一，也避免泄露内部细节。
 

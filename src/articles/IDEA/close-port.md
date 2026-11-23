@@ -2,15 +2,11 @@
 
 程序启动失败，日志里突然冒出一句：
 
-```text
-Address already in use
-```
+> Address already in use
 
 或者 Spring Boot 更直接一点：
 
-```text
-Web server failed to start. Port 8080 was already in use.
-```
+> Web server failed to start. Port 8080 was already in use.
 
 这种问题很常见，也很烦。烦的地方并不是它有多难，而是你明明觉得服务已经停了，结果端口还在；你把进程杀掉了，过几秒它又回来了；有时候查到最后，甚至发现占用端口的根本不是你以为的那个程序。
 
@@ -26,9 +22,7 @@ ss -lntp | grep :8080
 
 例如：
 
-```text
-LISTEN 0 100 *:8080 *:* users:(("java",pid=24831,fd=123))
-```
+<pre class="devtrail-example-output" v-pre><samp>LISTEN 0 100 *:8080 *:* users:(("java",pid=24831,fd=123))</samp></pre>
 
 其他操作系统
 **Mac**
@@ -57,9 +51,7 @@ cat /proc/24831/cmdline | tr '\0' ' '
 
 最后可能看到：
 
-```text
-java -jar /opt/app/order-service.jar
-```
+<pre class="devtrail-example-output" v-pre><samp>java -jar /opt/app/order-service.jar</samp></pre>
 
 那问题基本就找到了，原来是 `order-service` 还活着。整个排查思路其实非常简单：**端口 → PID → 进程 → 服务。**
 
@@ -105,9 +97,7 @@ docker run -p 8080:8080 app
 
 这里前面的 `8080` 是宿主机端口，后面的 `8080` 是容器端口。如果宿主机的 8080 已经被占用，Docker 就会提示：
 
-```text
-port is already allocated
-```
+> port is already allocated
 
 这时候冲突的是宿主机端口，而不是容器内部端口。两个容器完全可以都监听自己的 8080，只要映射到宿主机时使用不同端口即可：
 
@@ -126,9 +116,7 @@ netstat -ano | findstr :8080
 
 可能看到：
 
-```text
-TCP    0.0.0.0:8080    0.0.0.0:0    LISTENING    12456
-```
+<pre class="devtrail-example-output" v-pre><samp>TCP    0.0.0.0:8080    0.0.0.0:0    LISTENING    12456</samp></pre>
 
 最后面的 `12456` 就是 PID，再执行：
 
@@ -152,9 +140,7 @@ server.port=8081
 
 所以以后再看到：
 
-```text
-Address already in use
-```
+> Address already in use
 
 其实不用慌，也不用第一时间换端口。先执行：
 

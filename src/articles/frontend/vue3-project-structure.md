@@ -9,24 +9,22 @@ icon: code
 
 ## 一、先按职责给文件一个位置
 
-```text
-src/
-  main.js
-  App.vue
-  router/index.js
-  services/client.js
-  services/city.js
-  services/rooms.js
-  stores/search.js
-  composables/usePagedList.js
-  components/AppTabBar.vue
-  views/home/HomeView.vue
-  views/home/components/SearchBox.vue
-  views/city/CityView.vue
-  views/detail/DetailView.vue
-  assets/images/
-  assets/styles/
-```
+- `src/`
+  - `main.js`
+  - `App.vue`
+  - `router/index.js`
+  - `services/client.js`
+  - `services/city.js`
+  - `services/rooms.js`
+  - `stores/search.js`
+  - `composables/usePagedList.js`
+  - `components/AppTabBar.vue`
+  - `views/home/HomeView.vue`
+  - `views/home/components/SearchBox.vue`
+  - `views/city/CityView.vue`
+  - `views/detail/DetailView.vue`
+  - `assets/images/`
+  - `assets/styles/`
 
 页面负责组织一次用户任务，业务组件表达某个区域的交互，services 描述接口契约，store 持有确实跨页面共享的事实，组合函数封装有状态的可复用逻辑。
 

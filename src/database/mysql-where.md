@@ -211,10 +211,7 @@ ORDER BY id;
 
 **本例一行也不返回。** 对 id 为 3 的行，可以理解为：
 
-```text
-3 <> 1 AND 3 <> 2 AND 3 <> NULL
-TRUE   AND TRUE   AND UNKNOWN → UNKNOWN
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>3 &lt;&gt; 1 AND 3 &lt;&gt; 2 AND 3 &lt;&gt; NULL&#10;TRUE   AND TRUE   AND UNKNOWN → UNKNOWN</pre></figure>
 
 id 为 1、2 时条件为 FALSE，其他值为 UNKNOWN，都不会保留。不能把 NULL 当成“忽略这个候选值”。IN 的行为也应逐项理解：`1 IN (1, NULL)` 为 TRUE，`3 IN (1, NULL)` 为 UNKNOWN，并非集合含 NULL 就必然全部无结果。
 

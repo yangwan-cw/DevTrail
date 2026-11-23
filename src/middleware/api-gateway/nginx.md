@@ -18,13 +18,11 @@ Nginx 的诞生，与著名的 **C10K 问题（Concurrent 10,000 Connections）*
 在当时，服务器硬件性能已经能够支撑大量网络连接，但传统 Web 服务器的软件架构并不能很好地利用这些硬件资源。
 早期服务器通常采用“一个连接对应一个线程或一个进程”的处理模型：
 
-```text
-Client 1 → Thread / Process 1
-Client 2 → Thread / Process 2
-Client 3 → Thread / Process 3
-...
-Client N → Thread / Process N
-```
+- Client 1 → Thread / Process 1
+- Client 2 → Thread / Process 2
+- Client 3 → Thread / Process 3
+- ...
+- Client N → Thread / Process N
 
 ![传统一连接一线程或进程模型](https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/images-nginx-traditional-thread-process.drawio.png)
 
@@ -276,13 +274,12 @@ sudo systemctl status nginx
 
 按照上面的 `--prefix=/usr/local/nginx` 安装后，常见目录如下：
 
-```text
-/usr/local/nginx/
-├── conf/        # 配置文件目录
-├── html/        # 默认静态页面目录
-├── logs/        # 日志和 pid 文件目录
-└── sbin/        # nginx 可执行文件目录
-```
+`/usr/local/nginx/`
+
+- `conf/` — 配置文件目录
+- `html/` — 默认静态页面目录
+- `logs/` — 日志和 pid 文件目录
+- `sbin/` — nginx 可执行文件目录
 
 其中最常用的是：
 
@@ -297,24 +294,23 @@ sudo systemctl status nginx
 
 解压 Nginx 源码包后，进入 `nginx-1.30.4` 目录，大致可以看到下面这些文件和目录：
 
-```text
-nginx-1.30.4/
-├── auto/                 # configure 阶段使用的自动检测脚本
-├── CHANGES               # 英文变更记录
-├── CHANGES.ru            # 俄文变更记录
-├── CODE_OF_CONDUCT.md    # 社区行为准则
-├── conf/                 # 默认配置文件模板
-├── configure             # 编译配置入口脚本
-├── contrib/              # 辅助工具、编辑器语法高亮等贡献内容
-├── CONTRIBUTING.md       # 贡献说明
-├── html/                 # 默认欢迎页和错误页
-├── LICENSE               # 开源许可证
-├── man/                  # man 手册文件
-├── README.md             # 项目说明
-├── SECURITY.md           # 安全策略
-├── SUPPORT.md            # 支持说明
-└── src/                  # Nginx 核心源码
-```
+`nginx-1.30.4/`
+
+- `auto/` — configure 阶段使用的自动检测脚本
+- `CHANGES` — 英文变更记录
+- `CHANGES.ru` — 俄文变更记录
+- `CODE_OF_CONDUCT.md` — 社区行为准则
+- `conf/` — 默认配置文件模板
+- `configure` — 编译配置入口脚本
+- `contrib/` — 辅助工具、编辑器语法高亮等贡献内容
+- `CONTRIBUTING.md` — 贡献说明
+- `html/` — 默认欢迎页和错误页
+- `LICENSE` — 开源许可证
+- `man/` — man 手册文件
+- `README.md` — 项目说明
+- `SECURITY.md` — 安全策略
+- `SUPPORT.md` — 支持说明
+- `src/` — Nginx 核心源码
 
 这些目录里，学习和编译 Nginx 时最需要关注的是：
 
@@ -406,21 +402,11 @@ Nginx 也可以直接作为 Web Server 使用，负责承载前端页面。比�
 
 Nginx 的配置文件不是 JSON，而是 Nginx 自己的块级配置语法。它的基本结构可以理解为：
 
-```text
-全局配置
-events {
-    事件模型配置
-}
-http {
-    HTTP 服务配置
-    server {
-        一个虚拟主机
-        location {
-            某个路径的处理规则
-        }
-    }
-}
-```
+- **全局配置**
+  - `events`：事件模型配置
+  - `http`：HTTP 服务配置
+    - `server`：一个虚拟主机
+      - `location`：某个路径的处理规则
 
 ### 最小配置文件
 
@@ -451,19 +437,12 @@ http {
 
 这个配置对应的访问流程是：
 
-```text
-浏览器访问 http://服务器IP/index.html
-↓
-Nginx 监听 80 端口
-↓
-匹配 server
-↓
-匹配 location /
-↓
-从 html 目录中查找 index.html
-↓
-返回页面内容
-```
+1. 浏览器访问 http://服务器IP/index.html
+2. Nginx 监听 80 端口
+3. 匹配 server
+4. 匹配 location /
+5. 从 html 目录中查找 index.html
+6. 返回页面内容
 
 因为前面源码安装时使用了 `--prefix=/usr/local/nginx`，所以这里的：
 
@@ -473,21 +452,15 @@ root html;
 
 实际对应的是：
 
-```text
-/usr/local/nginx/html
-```
+`/usr/local/nginx/html`
 
 也就是说，浏览器访问：
 
-```text
-http://192.168.44.101/index.html
-```
+`http://192.168.44.101/index.html`
 
 Nginx 实际会去找：
 
-```text
-/usr/local/nginx/html/index.html
-```
+`/usr/local/nginx/html/index.html`
 
 ### 核心配置说明
 
@@ -511,15 +484,14 @@ Nginx 实际会去找：
 
 源码安装后，常见的核心配置文件和目录如下：
 
-```text
-/usr/local/nginx/conf/
-├── nginx.conf          # 主配置文件
-├── mime.types          # 文件扩展名与 Content-Type 的映射
-├── fastcgi_params      # FastCGI 参数模板
-├── scgi_params         # SCGI 参数模板
-├── uwsgi_params        # uWSGI 参数模板
-└── koi-utf / koi-win   # 字符集转换相关文件
-```
+`/usr/local/nginx/conf/`
+
+- `nginx.conf` — 主配置文件
+- `mime.types` — 文件扩展名与 Content-Type 的映射
+- `fastcgi_params` — FastCGI 参数模板
+- `scgi_params` — SCGI 参数模板
+- `uwsgi_params` — uWSGI 参数模板
+- `koi-utf / koi-win` — 字符集转换相关文件
 
 学习 Nginx 时，最先关注这两个就够了：
 
@@ -534,10 +506,8 @@ sudo /usr/local/nginx/sbin/nginx -t
 
 如果输出类似下面这样，说明配置语法没有问题：
 
-```text
-nginx: the configuration file /usr/local/nginx/conf/nginx.conf syntax is ok
-nginx: configuration file /usr/local/nginx/conf/nginx.conf test is successful
-```
+<pre class="devtrail-example-output" v-pre><samp>nginx: the configuration file /usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /usr/local/nginx/conf/nginx.conf test is successful</samp></pre>
 
 然后再重新加载配置：
 
@@ -712,9 +682,7 @@ http {
 
 #### 日志示例
 
-```text
-192.168.1.100 - - [20/Nov/2026:10:30:00 +0800] "GET /api/users HTTP/1.1" 200 1024 "-" "Mozilla/5.0"
-```
+<pre class="devtrail-example-output" v-pre><samp>192.168.1.100 - - [20/Nov/2026:10:30:00 +0800] "GET /api/users HTTP/1.1" 200 1024 "-" "Mozilla/5.0"</samp></pre>
 
 | 示例值 | 含义 |
 | --- | --- |
@@ -812,11 +780,12 @@ http {
 #### 为什么需要日志轮转
 
 Nginx 在运行过程中，会不断向两个日志文件写入内容：
-```shell
-/var/log/nginx/
-├── access.log
-└── error.log
-```
+
+`/var/log/nginx/`
+
+- `access.log`
+- `error.log`
+
 如果 Nginx 持续运行几个月，日志文件可能增长到几十 GB，甚至几百 GB，最终导致磁盘空间不足。
 可以用 Linux 的 `logrotate` 定期归档、压缩和清理，减少磁盘被占满的风险。因此，需要一种机制自动完成日志的切割、归档、压缩和清理，这就是 日志轮转（Log Rotation）。 
 Ubuntu 上通过 apt 安装 Nginx 后，通常可以用以下命令查看轮转配置。

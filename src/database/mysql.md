@@ -125,16 +125,7 @@ SQL 有标准，但各产品的自增列、日期函数、分页和管理语法�
 
 ### 3. MySQL 的基本架构
 
-```text
-命令行 mysql / DBeaver / Navicat / 应用程序驱动
-                     ↓ Socket 或 TCP 连接
-MySQL Server（mysqld）
-  连接与身份认证 → 权限检查 → SQL 解析与优化 → 执行
-                                               ↓
-                                      InnoDB 等存储引擎
-                                               ↓
-                                      数据文件与恢复日志
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>命令行 mysql / DBeaver / Navicat / 应用程序驱动&#10;                     ↓ Socket 或 TCP 连接&#10;MySQL Server（mysqld）&#10;  连接与身份认证 → 权限检查 → SQL 解析与优化 → 执行&#10;                                               ↓&#10;                                      InnoDB 等存储引擎&#10;                                               ↓&#10;                                      数据文件与恢复日志</pre></figure>
 
 **MySQL Server** 是运行在后台的服务进程，常见程序名为 `mysqld`，负责连接、查询、事务和数据持久化。**MySQL Client** 是向服务器发送请求的程序，`mysql` 命令就是一种客户端。只安装客户端不会自动拥有一个可用的数据库服务。
 

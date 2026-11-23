@@ -9,9 +9,7 @@ icon: clock
 
 例如执行 `apt update` 时遇到类似错误：
 
-```text
-E: Release file for http://ports.ubuntu.com/ubuntu-ports/dists/noble-updates/InRelease is not valid yet
-```
+> E: Release file for http://ports.ubuntu.com/ubuntu-ports/dists/noble-updates/InRelease is not valid yet
 
 这通常说明机器时间和真实时间相差较大。
 
@@ -25,9 +23,7 @@ date
 
 你可能会看到类似：
 
-```text
-Tue Jun 24 16:47:00 UTC 2025
-```
+> Tue Jun 24 16:47:00 UTC 2025
 
 如果这个时间明显不对，就需要同步系统时间。
 
@@ -43,10 +39,8 @@ timedatectl status
 
 重点看：
 
-```text
-System clock synchronized: no
-NTP service: inactive
-```
+> System clock synchronized: no
+> NTP service: inactive
 
 如果显示未同步或 NTP 未启用，就需要开启自动时间同步。
 
@@ -72,9 +66,7 @@ timedatectl status
 
 如果看到：
 
-```text
-System clock synchronized: yes
-```
+> System clock synchronized: yes
 
 说明时间已经同步成功。
 

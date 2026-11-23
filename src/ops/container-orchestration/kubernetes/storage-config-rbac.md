@@ -48,15 +48,10 @@ PersistentVolumeClaim 简称 PVC，Claim 的意思是申请。所以 PVC 可以�
 
 PV 和 PVC 的关系可以简单理解成：
 
-```text
-Pod
- ↓
-PVC
- ↓
-PV
- ↓
-真正的存储系统
-```
+1. Pod
+2. PVC
+3. PV
+4. 真正的存储系统
 
 例如 MySQL Pod 使用 `mysql-data PVC`，PVC 绑定到 `mysql-pv`，最终落到底层 NFS、Ceph 或 Disk。应用真正使用时，通常不会直接说“我要绑定某块物理磁盘”，而是说“我要申请一块符合要求的存储”，这就是 PVC。这样做以后，应用和底层基础设施就解耦了。
 
@@ -159,23 +154,7 @@ RoleBinding 不只是可以引用 Role，也可以引用 ClusterRole。但是通
 
 最简单的关系是：
 
-```text
-Role
-   ↓
-RoleBinding
-   ↓
-User / Group / ServiceAccount
-
-作用范围：Namespace
-
-ClusterRole
-      ↓
-ClusterRoleBinding
-      ↓
-User / Group / ServiceAccount
-
-作用范围：Cluster
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>Role&#10;   ↓&#10;RoleBinding&#10;   ↓&#10;User / Group / ServiceAccount&#10;&#10;作用范围：Namespace&#10;&#10;ClusterRole&#10;      ↓&#10;ClusterRoleBinding&#10;      ↓&#10;User / Group / ServiceAccount&#10;&#10;作用范围：Cluster</pre></figure>
 
 还有一种常见组合是 `ClusterRole -> RoleBinding -> User`，意思是使用 ClusterRole 定义好的权限模板，但是只授权到当前 Namespace。
 
@@ -189,17 +168,11 @@ RBAC 最核心的几个操作通常会看到 `get`、`list`、`watch`、`create`
 
 存储链路是：
 
-```text
-Pod
- ↓
-PVC
- ↓
-PV
- ↓
-CSI
- ↓
-实际存储系统
-```
+1. Pod
+2. PVC
+3. PV
+4. CSI
+5. 实际存储系统
 
 配置链路是 ConfigMap、Secret、Downward API 进入 Pod，再进入 Container。其中 ConfigMap 提供普通配置，Secret 提供敏感配置，Downward API 提供 Kubernetes 运行时信息。
 

@@ -9,13 +9,11 @@ icon: code
 
 ## 一、先做一个最小可理解的包
 
-```text
-money-utils/
-  package.json
-  index.cjs
-  README.md
-  LICENSE
-```
+- `money-utils/`
+  - `package.json`
+  - `index.cjs`
+  - `README.md`
+  - `LICENSE`
 
 ```js
 // index.cjs

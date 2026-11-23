@@ -39,17 +39,13 @@ bash <(wget -qO- https://xuanyuan.cloud/docker.sh)
 
 containerd v2.x 版本使用独立的 `hosts.toml` 文件进行配置，每个镜像仓库需要创建对应的目录和配置文件：
 
-```
-/etc/containerd/certs.d/<registry_host>/hosts.toml
-```
+`/etc/containerd/certs.d/<registry_host>/hosts.toml`
 
 
 
 例如，对于 docker.io，配置文件路径为：
 
-```
-/etc/containerd/certs.d/docker.io/hosts.toml
-```
+`/etc/containerd/certs.d/docker.io/hosts.toml`
 
 
 

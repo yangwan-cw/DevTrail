@@ -11,10 +11,7 @@ icon: code
 
 ## 一、先画出两条时间线
 
-```text
-输入A → 启动请求A ─────────────────→ A完成
-       输入B → 启动请求B → B完成
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>输入A → 启动请求A ─────────────────→ A完成&#10;       输入B → 启动请求B → B完成</pre></figure>
 
 网络快慢、缓存命中、服务端负载和响应体处理，都可能改变完成顺序。后发先至是正常现象，不是Promise没有按顺序执行。
 

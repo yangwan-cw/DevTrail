@@ -41,6 +41,10 @@ export default hopeTheme({
 
 
   markdown: {
+    highlighter: {
+      type: "shiki",
+      theme: "dracula",
+    },
     align: true,
     attrs: true,
     codeTabs: true,
@@ -62,7 +66,12 @@ export default hopeTheme({
       fullscreen: true,
       scrollToClose: false,
     },
-    copyCode: true,
+    copyCode: {
+      showInMobile: true,
+      locales: {
+        "/": { copy: "复制", copied: "已复制" },
+      },
+    },
     icon: {
       prefix: "lucide:",
     },

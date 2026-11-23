@@ -100,27 +100,20 @@ HPA 会分别按 CPU 和内存算出一个目标副本数，然后取其中较�
 
 ## 常用命令
 
-```Bash
-
-```
-
-# *查看* *HPA* *状态（当前副本数、目标、最新指标）*
-
+```bash
+# 查看 HPA 状态（当前副本数、目标、最新指标）
 kubectl get hpa
 
-# *查看某个* *HPA* *详情*
-
+# 查看某个 HPA 详情
 kubectl describe hpa nginx-hpa
 
-# *创建* *HPA（若未用* *YAML* *apply）*
-
+# 创建 HPA（若未用 YAML apply）
 kubectl autoscale deployment nginx --min=2 --max=10 --cpu-percent=70
 
-# *删除* *HPA*
-
+# 删除 HPA
 kubectl delete hpa nginx-hpa
+```
 
-```Plain
 ---
 
 ## 注意事项
@@ -139,4 +132,3 @@ kubectl delete hpa nginx-hpa
 | Metrics Server | 提供 Pod/节点 CPU、内存等指标，HPA 基于其数据做 CPU/内存扩缩。 |
 | scaleTargetRef | HPA 要控制的 workload（如 Deployment 名称、kind）。 |
 | averageUtilization | 目标平均利用率（如 CPU 70%），HPA 尽量把当前利用率维持在此附近。 |
-```

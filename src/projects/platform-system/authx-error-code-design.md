@@ -10,31 +10,23 @@ title: AuthX 统一错误码规范
 
 AuthX 采用**分段式结构化错误码**：
 
-```text
-SSCCNNN
-```
+`SSCCNNN`
 
 含义：
 
-```text
-SS   = 服务编号
-CC   = 错误类别
-NNN  = 具体错误编号
-```
+- SS   = 服务编号
+- CC   = 错误类别
+- NNN  = 具体错误编号
 
 例如：
 
-```text
-0103001
-```
+`0103001`
 
 表示：
 
-```text
-01   auth-service
-03   认证错误
-001  账号或密码错误
-```
+- 01   auth-service
+- 03   认证错误
+- 001  账号或密码错误
 
 设计目标：
 
@@ -51,9 +43,7 @@ NNN  = 具体错误编号
 
 错误码固定为 7 位字符串：
 
-```text
-SSCCNNN
-```
+`SSCCNNN`
 
 字段说明：
 
@@ -65,15 +55,11 @@ SSCCNNN
 
 成功统一使用：
 
-```text
-0
-```
+`0`
 
 失败统一使用 7 位业务错误码，例如：
 
-```text
-0103001
-```
+`0103001`
 
 ### 推荐方案：错误码使用字符串
 
@@ -229,23 +215,22 @@ SSCCNNN
 
 推荐目录结构：
 
-```text
-com.authx.common
-├── error
-│   ├── ErrorCode.java
-│   ├── CommonErrorCode.java
-│   ├── AuthErrorCode.java
-│   ├── UserErrorCode.java
-│   ├── PermissionErrorCode.java
-│   ├── SystemErrorCode.java
-│   └── ErrorCodeHttpStatusMapper.java
-├── exception
-│   └── BusinessException.java
-├── response
-│   └── ApiResult.java
-└── web
-    └── GlobalExceptionHandler.java
-```
+`com.authx.common`
+
+- `error`
+  - `ErrorCode.java`
+  - `CommonErrorCode.java`
+  - `AuthErrorCode.java`
+  - `UserErrorCode.java`
+  - `PermissionErrorCode.java`
+  - `SystemErrorCode.java`
+  - `ErrorCodeHttpStatusMapper.java`
+- `exception`
+  - `BusinessException.java`
+- `response`
+  - `ApiResult.java`
+- `web`
+  - `GlobalExceptionHandler.java`
 
 当前单体项目可以先放在 `common` 模块或基础包下。未来拆分微服务时，可以抽成 `authx-common-web` 或 `authx-common-core` 依赖包。
 
@@ -831,35 +816,25 @@ public class GlobalExceptionHandler {
 
 登录失败时，不要告诉前端：
 
-```text
-用户不存在
-密码错误
-```
+- 用户不存在
+- 密码错误
 
 统一返回：
 
-```text
-账号或密码错误
-```
+> 账号或密码错误
 
 但是后端日志可以记录真实原因：
 
-```text
-login failed: user not found, username=xxx, traceId=...
-login failed: password invalid, userId=xxx, traceId=...
-```
+<pre class="devtrail-example-output" v-pre><samp>login failed: user not found, username=xxx, traceId=...
+login failed: password invalid, userId=xxx, traceId=...</samp></pre>
 
 数据库异常也不要直接返回：
 
-```text
-Duplicate entry xxx for key xxx
-```
+> Duplicate entry xxx for key xxx
 
 应该返回：
 
-```text
-系统繁忙，请稍后重试
-```
+> 系统繁忙，请稍后重试
 
 详细异常只记录到日志中，并通过 `traceId` 串联排查。
 

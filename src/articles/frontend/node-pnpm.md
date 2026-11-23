@@ -62,15 +62,13 @@ pnpm 使用内容可寻址的存储，减少多个项目之间重复存放相同
 
 一个简化的默认安装结构可以理解为：
 
-```text
-node_modules/
-  a -> .pnpm/a@1.0.0/node_modules/a
-  .pnpm/
-    a@1.0.0/node_modules/
-      a/
-      b -> ../../b@1.0.0/node_modules/b
-    b@1.0.0/node_modules/b/
-```
+- `node_modules/`
+  - `a -> .pnpm/a@1.0.0/node_modules/a`
+  - `.pnpm/`
+    - `a@1.0.0/node_modules/`
+      - `a/`
+      - `b -> ../../b@1.0.0/node_modules/b`
+    - `b@1.0.0/node_modules/b/`
 
 项目通过根目录链接看到 A；A 所在的依赖环境中可以看到 B。重点在于“该模块从哪里解析”，不是按视觉上的目录缩进猜加载顺序。
 

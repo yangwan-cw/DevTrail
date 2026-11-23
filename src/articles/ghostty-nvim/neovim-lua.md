@@ -54,11 +54,9 @@ command -v nvim
 
 包名是 `neovim`，启动命令是 `nvim`。本机版本输出的开头是：
 
-```text
-NVIM v0.12.6
+<pre class="devtrail-example-output" v-pre><samp>NVIM v0.12.6
 Build type: Release
-LuaJIT 2.1.1792588164
-```
+LuaJIT 2.1.1792588164</samp></pre>
 
 输出中的 LuaJIT 表示 Neovim 已提供 Lua 执行环境。仅为了编写 Neovim 配置，不需要再单独安装 Lua 或 LuaJIT。
 
@@ -121,9 +119,7 @@ nvim --clean
 
 macOS 默认配置入口为：
 
-```text
-~/.config/nvim/init.lua
-```
+`~/.config/nvim/init.lua`
 
 若设置 `XDG_CONFIG_HOME`，通常改为 `$XDG_CONFIG_HOME/nvim/init.lua`；`NVIM_APPNAME` 也可以影响配置目录。最可靠的方式是在 Neovim 内查询实际位置：
 
@@ -205,15 +201,14 @@ Lua 在 Neovim 内执行配置；Neovim 通过全局 `vim` 对象提供编辑器
 
 先采用以下结构：
 
-```text
-~/.config/nvim/
-├── init.lua
-└── lua/
-    ├── config/
-    │   ├── options.lua
-    │   └── keymaps.lua
-    └── plugins/          # 后续接入插件管理器时使用，本章可不创建
-```
+`~/.config/nvim/`
+
+- `init.lua`
+- `lua/`
+  - `config/`
+    - `options.lua`
+    - `keymaps.lua`
+  - `plugins/` — 后续接入插件管理器时使用，本章可不创建
 
 `init.lua` 是入口。`lua/` 是 Neovim 查找 Lua 模块的位置，`config/` 和 `plugins/` 是本系列选择的组织约定，不是放进去就自动加载的特殊目录。
 

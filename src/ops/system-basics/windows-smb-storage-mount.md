@@ -43,9 +43,7 @@ net use
 
 全局映射以 `Get-SmbGlobalMapping` 的输出为主要依据，正常应看到类似结果：
 
-```text
-LocalPath H: / RemotePath \\192.168.1.100\storage / Status OK
-```
+<pre class="devtrail-example-output" v-pre><samp>LocalPath H: / RemotePath \\192.168.1.100\storage / Status OK</samp></pre>
 
 `Get-SmbMapping` 与 `net use` 辅助查看普通映射，列表为空不代表不存在全局映射。
 

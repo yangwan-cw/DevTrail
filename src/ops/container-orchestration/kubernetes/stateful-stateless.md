@@ -164,9 +164,7 @@ Redis 是一个以内存为主要存储介质的数据系统，同时支持 RDB 
 
 假设用户登录以后，Java 服务向 Redis-1 保存：
 
-```text
-token:user001 = abc123
-```
+`token:user001 = abc123`
 
 如果现在又启动一个 Redis-2，但 Redis-2 没有 Redis-1 的数据，那么就会出现：
 
@@ -257,9 +255,7 @@ token:user001 = abc123
 
 用户上传头像以后，代码直接把图片保存到 Java-1 本地：
 
-```
-/uploads/avatar.jpg
-```
+`/uploads/avatar.jpg`
 
 这时候：
 
@@ -365,16 +361,12 @@ MySQL 就完全不同。
 
 假设当前只有：
 
-```
-MySQL-1
-```
+`MySQL-1`
 
 现在想扩容成：
 
-```
-MySQL-1
-MySQL-2
-```
+- `MySQL-1`
+- `MySQL-2`
 
 不能只是简单地再启动一个 MySQL。
 
@@ -408,11 +400,8 @@ MySQL-2
 
 例如：
 
-```
-Java
- ↓
-MySQL
-```
+1. Java
+2. MySQL
 
 Java 会访问 MySQL，但这并不代表 Java 就是有状态应用。
 
@@ -469,11 +458,9 @@ Java 只是：
 
 Kubernetes 经常需要做这样的事情：
 
-```
-Pod 挂了
-→ 删除
-→ 重新创建 Pod
-```
+1. Pod 挂了
+2. 删除
+3. 重新创建 Pod
 
 对于无状态应用来说，这通常没有问题。
 
@@ -535,11 +522,9 @@ Deployment 更强调：
 
 例如：
 
-```
-java-abc123
-java-def456
-java-ghi789
-```
+- `java-abc123`
+- `java-def456`
+- `java-ghi789`
 
 谁是谁通常并不重要。
 
@@ -551,11 +536,9 @@ java-ghi789
 
 例如：
 
-```
-mysql-0
-mysql-1
-mysql-2
-```
+- `mysql-0`
+- `mysql-1`
+- `mysql-2`
 
 其中 mysql-0 重启以后，仍然应该是 mysql-0，并且继续找到属于自己的存储。
 

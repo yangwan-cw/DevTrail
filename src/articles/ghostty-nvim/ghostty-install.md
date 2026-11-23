@@ -18,13 +18,11 @@ ghostty +version
 
 本文环境的部分输出如下：
 
-```text
-Ghostty 1.3.1
+<pre class="devtrail-example-output" v-pre><samp>Ghostty 1.3.1
 
 Version
   - version: 1.3.1
-  - channel: stable
-```
+  - channel: stable</samp></pre>
 
 ## 从官网安装
 

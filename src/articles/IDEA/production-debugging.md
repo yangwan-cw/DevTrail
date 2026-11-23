@@ -77,13 +77,11 @@ if (user != null) {
 
 本地一直运行正常。但是远程环境请求之后没有任何效果。只看代码，我们可能会产生很多猜测：
 
-```text
-是不是 apply 没执行？
-是不是数据库出问题了？
-是不是权限服务异常？
-是不是接口没有进来？
-是不是事务回滚了？
-```
+- 是不是 apply 没执行？
+- 是不是数据库出问题了？
+- 是不是权限服务异常？
+- 是不是接口没有进来？
+- 是不是事务回滚了？
 
 然后开始疯狂增加日志，哈哈哈哈哈哈这做的不少吧，比如下面：
 
@@ -103,48 +101,25 @@ log.info("apply finish...");
 
 远程 Java 程序启动时：
 
-```text
 Java Application
-       │
-       ├── 业务端口，例如 8080
-       │
-       └── Debug 端口，例如 5005
-```
+
+- 业务端口，例如 8080
+- Debug 端口，例如 5005
 
 业务请求依然走：
 
-```text
-8080
-```
+`8080`
 
 IDEA 调试连接则走：
 
-```text
-5005
-```
+`5005`
 
 也就是说：
 
-```text
-用户
- │
- │ HTTP
- ▼
-8080
- │
- ▼
-Java Application
-
-
-IDEA
- │
- │ JDWP
- ▼
-5005
- │
- ▼
-JVM
-```
+| 来源 | 协议 | 端口 | 目标 |
+| --- | --- | --- | --- |
+| 用户 | HTTP | `8080` | Java Application |
+| IDEA | JDWP | `5005` | JVM |
 
 两者是不同的连接。
 
@@ -166,66 +141,44 @@ java \
 
 其中：
 
-```text
-transport=dt_socket
-```
+`transport=dt_socket`
 
 表示通过 Socket 进行调试通信。
 
-```text
-server=y
-```
+`server=y`
 
 表示当前 JVM 作为 Debug Server，等待 IDEA 连接。
 
-```text
-suspend=n
-```
+`suspend=n`
 
 表示启动的时候不等待调试器。
 
 也就是说即使 IDEA 没有连接，Java 应用也会正常启动。
 
-```text
-address=*:5005
-```
+`address=*:5005`
 
 表示监听 `5005` Debug 端口。
 
 最终应用相当于同时拥有：
 
-```text
-8080
-业务端口
-
-5005
-Debug 端口
-```
+- **8080**：业务端口
+- **5005**：Debug 端口
 
 ## IDEA 连接远程 Java
 
 Java 服务启动以后，在 IDEA 中创建一个：
 
-```text
-Remote JVM Debug
-```
+`Remote JVM Debug`
 
 配置：
 
-```text
-Host
-远程服务器 IP
-
-Port
-5005
-```
+- **Host**：远程服务器 IP
+- **Port**：5005
 
 例如：
 
-```text
-Host: 192.168.1.100
-Port: 5005
-```
+- Host: 192.168.1.100
+- Port: 5005
 
 然后点击 Debug。
 
@@ -246,23 +199,14 @@ public User getUser(String username) {
 
 当远程 JVM 执行到这一行时：
 
-```text
-远程请求
-   ↓
-Java Application
-   ↓
-执行代码
-   ↓
-碰到 breakpoint
-   ↓
-JVM 暂停线程
-   ↓
-JDWP
-   ↓
-IDEA
-   ↓
-代码停住
-```
+1. 远程请求
+2. Java Application
+3. 执行代码
+4. 碰到 breakpoint
+5. JVM 暂停线程
+6. JDWP
+7. IDEA
+8. 代码停住
 
 此时我们就可以开始正常调试了。
 
@@ -274,35 +218,22 @@ IDEA 中打开的源码和远程服务器实际运行的代码，最好是同一
 
 例如远程服务器部署的是：
 
-```text
-commit:
-
-a8c91f2
-```
+- **commit**：a8c91f2
 
 那么本地最好也切换到：
 
-```text
-a8c91f2
-```
+`a8c91f2`
 
 否则可能出现：
 
-```text
-IDEA 显示这一行
-        ↓
-远程 JVM 实际执行的是另外一份代码
-```
+1. IDEA 显示这一行
+2. 远程 JVM 实际执行的是另外一份代码
 
 这样断点位置、行号、变量都会产生偏差。
 
 所以 Remote Debug 时最好确认：
 
-```text
-本地源码版本
-        =
-远程部署版本
-```
+本地源码版本 = 远程部署版本
 
 这样调试体验才是准确的。
 
@@ -313,23 +244,16 @@ IDEA 显示这一行
 
 比如接口：
 
-```text
-POST /task/create
-```
+`POST /task/create`
 
 出现异常。
 
 先确认：
 
-```text
-Controller
-   ↓
-Service
-   ↓
-Repository
-   ↓
-外部服务
-```
+1. Controller
+2. Service
+3. Repository
+4. 外部服务
 
 大概怀疑哪一层有问题。
 
@@ -344,25 +268,17 @@ public ResponseEntity<?> create(...) {
 
 先确认：
 
-```text
 请求到底有没有进来？
-```
 
 如果进来了，再继续：
 
-```text
-Controller
-   ↓
-Service
-```
+1. Controller
+2. Service
 
 然后：
 
-```text
-Service
-   ↓
-Repository
-```
+1. Service
+2. Repository
 
 这样一步一步往下找。
 
@@ -372,45 +288,26 @@ Repository
 
 没有 Remote Debug：
 
-```text
-这个接口为什么失败？
-       ↓
-我猜是不是数据库？
-       ↓
-我猜是不是配置？
-       ↓
-我猜是不是参数？
-       ↓
-增加日志
-       ↓
-重新部署
-```
+1. 这个接口为什么失败？
+2. 我猜是不是数据库？
+3. 我猜是不是配置？
+4. 我猜是不是参数？
+5. 增加日志
+6. 重新部署
 
 有 Remote Debug：
 
-```text
-这个接口为什么失败？
-       ↓
-断点
-       ↓
-请求进来了
-       ↓
-参数正常
-       ↓
-数据库结果为空
-       ↓
-继续进入查询逻辑
-       ↓
-发现查询条件错误
-```
+1. 这个接口为什么失败？
+2. 断点
+3. 请求进来了
+4. 参数正常
+5. 数据库结果为空
+6. 继续进入查询逻辑
+7. 发现查询条件错误
 
 这其实就是：
 
-```text
-Guess
-  ↓
-Observe
-```
+Guess ↓ Observe
 
 从猜测变成观察。
 

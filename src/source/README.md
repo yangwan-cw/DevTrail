@@ -9,7 +9,7 @@ icon: file-code-2
 
 ## 专题
 
-1. [Spring Framework](spring/beanfactory-applicationcontext.md)
+1. [Spring Framework](spring/IoC.md)
 2. [Spring Boot](spring-boot.md)
 3. [MyBatis](mybatis.md)
 4. [Netty](netty.md)

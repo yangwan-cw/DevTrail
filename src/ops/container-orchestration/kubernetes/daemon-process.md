@@ -156,35 +156,7 @@ CronJob 则多了一层：为什么任务没有按计划执行？这时候需要
 
 现在可以把目前学习到的资源放到一张逻辑关系里。
 
-```text
-Deployment
-   ↓
-ReplicaSet
-   ↓
-Pod
-
-StatefulSet
-   ↓
-Pod
-
-DaemonSet
-   ↓
-Pod
-
-Job
-   ↓
-Pod
-
-CronJob
-   ↓
-Job
-   ↓
-Pod
-
-所有 Pod
-   ↓
-Container
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>Deployment&#10;   ↓&#10;ReplicaSet&#10;   ↓&#10;Pod&#10;&#10;StatefulSet&#10;   ↓&#10;Pod&#10;&#10;DaemonSet&#10;   ↓&#10;Pod&#10;&#10;Job&#10;   ↓&#10;Pod&#10;&#10;CronJob&#10;   ↓&#10;Job&#10;   ↓&#10;Pod&#10;&#10;所有 Pod&#10;   ↓&#10;Container</pre></figure>
 
 它们最终都会回到 Pod，因为 Pod 才是 Kubernetes 中真正被调度到 Node 上运行的基本单元。而这些控制器的区别只是：**它们以什么规则创建和维护 Pod**。
 

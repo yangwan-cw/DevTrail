@@ -266,16 +266,12 @@ update();
 
 左右各有 `16px` padding 和 `2px` border，所以边框盒宽度是：
 
-```text
 内容区 240 + 左右 padding 16 × 2 + 左右 border 2 × 2 = 276px
-```
 
 **为什么没有加上下 padding？因为这里算的是横向的宽度。** `padding: 16px` 确实给四边都设置了 16px，但左右留白让盒子变宽，上下留白让盒子变高，两个方向要分别计算。
 
-```text
-横向：左边框 + 左 padding + 内容宽度 + 右 padding + 右边框
-纵向：上边框 + 上 padding + 内容高度 + 下 padding + 下边框
-```
+- 横向：左边框 + 左 padding + 内容宽度 + 右 padding + 右边框
+- 纵向：上边框 + 上 padding + 内容高度 + 下 padding + 下边框
 
 如果再给这张卡片设置 `height: 100px`，在当前 `content-box` 下：
 
@@ -301,9 +297,7 @@ update();
 
 现在 `240px` 包含内容、padding 和 border。边框盒宽度保持 `240px`，留给内容的宽度是：
 
-```text
 内容区 240 - 左右 padding 16 × 2 - 左右 border 2 × 2 = 204px
-```
 
 在 padding 与 border 总和没有超过指定宽度时，改变它们，边框盒仍按 `240px` 计算，变化由内容区吸收。**border-box 不把 margin 算进 width**，它只把 padding 和 border 纳入 `width`。
 
@@ -388,11 +382,9 @@ update();
 .child { width: 100%; }
 ```
 
-```text
-内容区：300px
-边框盒：300 + 20 × 2 + 2 × 2 = 344px
-结果：比父元素内容区多出 44px
-```
+- 内容区：300px
+- 边框盒：300 + 20 × 2 + 2 × 2 = 344px
+- 结果：比父元素内容区多出 44px
 
 ![content-box 下子元素 width 100% 如何超出父容器](./assets/css-layout/width-100-overflow.svg)
 
@@ -402,11 +394,9 @@ update();
 .child { width: auto; }
 ```
 
-```text
-可用宽度：300px
-内容区：300 − 20 × 2 − 2 × 2 = 256px
-边框盒：256 + 40 + 4 = 300px
-```
+- 可用宽度：300px
+- 内容区：300 − 20 × 2 − 2 × 2 = 256px
+- 边框盒：256 + 40 + 4 = 300px
 
 如果再加左右各 `10px` margin，内容区会变为 `236px`，边框盒为 `280px`，加上外边距后仍是 `300px`。
 

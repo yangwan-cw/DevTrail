@@ -109,9 +109,7 @@ sudo ufw reload
 
 浏览器访问：
 
-```
-http://<服务器IP>:8080
-```
+`http://<服务器IP>:8080`
 
 获取初始管理员密码：
 
@@ -220,9 +218,7 @@ sudo systemctl start jenkins
 
 将 URL 改为：
 
-```
-https://mirrors.tuna.tsinghua.edu.cn/jenkins/updates/update-center.json
-```
+`https://mirrors.tuna.tsinghua.edu.cn/jenkins/updates/update-center.json`
 
 点击 `Submit` 后，回到插件页面点击 `Check now` 刷新插件列表，再重新安装。
 
@@ -278,10 +274,8 @@ sudo systemctl restart jenkins
 
 **报错信息：**
 
-```
-jenkins.service: Failed at step EXEC spawning
-/root/.local/share/mise/installs/java/21.0.2/bin/java: Permission denied
-```
+<pre class="devtrail-example-output" v-pre><samp>jenkins.service: Failed at step EXEC spawning
+/root/.local/share/mise/installs/java/21.0.2/bin/java: Permission denied</samp></pre>
 
 **原因：** mise 将 Java 安装在 `/root/.local/` 下，该目录仅 root 可访问。而 jenkins 服务以 `jenkins` 用户身份运行，没有权限执行该路径下的二进制文件。
 
@@ -325,9 +319,7 @@ sudo systemctl restart jenkins
 
 **报错信息：**
 
-```
-Process: ExecStart=/usr/local/bin/java ... (code=exited, status=203/EXEC)
-```
+<pre class="devtrail-example-output" v-pre><samp>Process: ExecStart=/usr/local/bin/java ... (code=exited, status=203/EXEC)</samp></pre>
 
 **原因：** 软链接本身创建成功，但 `jenkins` 用户跟随软链接时仍需穿越 `/root/` 目录。`/root` 默认权限为 `700`（仅 root 可进入），软链接无法绕过目录权限，因此依然报错。
 

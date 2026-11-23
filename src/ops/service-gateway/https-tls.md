@@ -11,13 +11,7 @@ icon: lock
 
 解决 HTTPS 的核心只有两步：
 
-```text
-准备证书和私钥
-        +
-让 Nginx 监听 443 并加载证书
-        ↓
-HTTP 自动跳转 HTTPS
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>准备证书和私钥&#10;        +&#10;让 Nginx 监听 443 并加载证书&#10;        ↓&#10;HTTP 自动跳转 HTTPS</pre></figure>
 
 ## 先理解 HTTPS、SSL 和 TLS
 
@@ -25,9 +19,7 @@ HTTP 自动跳转 HTTPS
 
 HTTPS 可以理解为：
 
-```text
 HTTPS = HTTP + TLS 加密传输
-```
 
 HTTP 负责定义请求和响应，例如：
 
@@ -114,19 +106,12 @@ flowchart LR
 
 对应的请求路径是：
 
-```text
-https://inspirex.top
-        ↓
-Nginx :443
-        ↓
-TLS 握手与证书校验
-        ↓
-Nginx 解密 HTTPS 请求
-        ↓
-http://127.0.0.1:8088
-        ↓
-Docker 容器中的应用
-```
+1. https://inspirex.top
+2. Nginx :443
+3. TLS 握手与证书校验
+4. Nginx 解密 HTTPS 请求
+5. http://127.0.0.1:8088
+6. Docker 容器中的应用
 
 这里的 `http://127.0.0.1:8088` 是服务器内部回环地址，外部用户无法直接访问。Nginx 负责把公网 HTTPS 请求代理给内部应用。
 
@@ -153,10 +138,8 @@ dig +short www.inspirex.top
 
 证书申请通常需要通过 80 端口完成 HTTP-01 验证；网站正式访问需要 443 端口。
 
-```text
-80  → HTTP，通常只用于跳转和证书验证
-443 → HTTPS，正式安全访问入口
-```
+- 80  → HTTP，通常只用于跳转和证书验证
+- 443 → HTTPS，正式安全访问入口
 
 Ubuntu 使用 UFW 时：
 
@@ -197,9 +180,7 @@ curl -I http://127.0.0.1:8088
 
 宝塔通常会把证书放在类似目录：
 
-```text
-/www/server/panel/vhost/cert/inspirex.top/
-```
+`/www/server/panel/vhost/cert/inspirex.top/`
 
 站点配置中可能会出现：
 
@@ -256,17 +237,11 @@ sudo certbot --nginx \
 
 Certbot 通常会完成：
 
-```text
-申请证书
-    ↓
-验证域名控制权
-    ↓
-修改 Nginx 配置
-    ↓
-开启 HTTPS
-    ↓
-配置自动续期
-```
+1. 申请证书
+2. 验证域名控制权
+3. 修改 Nginx 配置
+4. 开启 HTTPS
+5. 配置自动续期
 
 ### 测试自动续期
 
@@ -292,10 +267,8 @@ sudo certbot certonly --nginx \
 
 证书通常在：
 
-```text
-/etc/letsencrypt/live/inspirex.top/fullchain.pem
-/etc/letsencrypt/live/inspirex.top/privkey.pem
-```
+- `/etc/letsencrypt/live/inspirex.top/fullchain.pem`
+- `/etc/letsencrypt/live/inspirex.top/privkey.pem`
 
 ## Nginx 最典型配置
 
@@ -368,10 +341,8 @@ sudo nginx -t
 
 看到类似结果才可以继续：
 
-```text
-syntax is ok
-test is successful
-```
+> syntax is ok
+> test is successful
 
 然后平滑加载：
 
@@ -399,9 +370,7 @@ sudo tail -n 100 /var/log/nginx/error.log
 
 访问：
 
-```text
-https://inspirex.top
-```
+`https://inspirex.top`
 
 检查：
 
@@ -526,9 +495,7 @@ dig +short www.inspirex.top
 
 如果架构是：
 
-```text
 浏览器 HTTPS → CDN / 负载均衡 → HTTP → Nginx → 应用
-```
 
 而 CDN 没有正确传递原始协议，后端可能认为用户使用 HTTP，于是不断跳转到 HTTPS。此时需要：
 
@@ -543,11 +510,8 @@ dig +short www.inspirex.top
 
 处理方式：
 
-```text
-http://inspirex.top/static/app.js
-        ↓
-https://inspirex.top/static/app.js
-```
+1. http://inspirex.top/static/app.js
+2. https://inspirex.top/static/app.js
 
 同时检查前端环境变量、数据库中保存的绝对地址、Markdown 内容和第三方资源地址。
 
@@ -603,9 +567,7 @@ server {
 
 对于已经运行宝塔 Nginx 的服务器，建议使用：
 
-```text
 宝塔现有 Nginx + Let's Encrypt
-```
 
 不建议在同一台服务器上再安装第二套 Nginx，避免 80 / 443 端口冲突、配置入口分散和证书续期混乱。
 

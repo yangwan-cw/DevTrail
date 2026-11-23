@@ -22,36 +22,35 @@ cd ~/.config/nvim
 
 当前真实结构是：
 
-```text
-~/.config/nvim/
-├── README.md
-├── README.nmd
-├── init.lua
-├── lazy-lock.json
-├── test.c
-└── lua/
-    ├── basic.lua
-    ├── keymaps.lua
-    └── plugins/
-        ├── init.lua
-        ├── autopairs.lua
-        ├── bufferline.lua
-        ├── cmp.lua
-        ├── codecompanion.lua
-        ├── comment.lua
-        ├── dashboard.lua
-        ├── indent-blankline.lua
-        ├── lsp.lua
-        ├── lualine.lua
-        ├── mason-lspconfig.lua
-        ├── mason.lua
-        ├── neo-tree.lua
-        ├── neogen.lua
-        ├── rustaceanvim.lua
-        ├── snacks.lua
-        ├── tokyonight.lua
-        └── treesitter.lua
-```
+`~/.config/nvim/`
+
+- `README.md`
+- `README.nmd`
+- `init.lua`
+- `lazy-lock.json`
+- `test.c`
+- `lua/`
+  - `basic.lua`
+  - `keymaps.lua`
+  - `plugins/`
+    - `init.lua`
+    - `autopairs.lua`
+    - `bufferline.lua`
+    - `cmp.lua`
+    - `codecompanion.lua`
+    - `comment.lua`
+    - `dashboard.lua`
+    - `indent-blankline.lua`
+    - `lsp.lua`
+    - `lualine.lua`
+    - `mason-lspconfig.lua`
+    - `mason.lua`
+    - `neo-tree.lua`
+    - `neogen.lua`
+    - `rustaceanvim.lua`
+    - `snacks.lua`
+    - `tokyonight.lua`
+    - `treesitter.lua`
 
 如果你想从 0 开始搭建，第一步就是创建这个目录和内部结构：
 

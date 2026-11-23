@@ -15,6 +15,9 @@
 @use "./components/responsive-navbar";
 @use "./components/toc-toolbar";
 @use "./components/photo-album";
+@use "./components/page-nav";
+@use "./components/code-block";
+@use "./components/examples";
 
 // 页面
 @use "./pages/home";

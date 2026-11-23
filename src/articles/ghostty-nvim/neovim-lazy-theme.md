@@ -30,19 +30,18 @@ git --version
 
 ## 目录结构
 
-```text
-~/.config/nvim/
-├── init.lua
-├── lazy-lock.json          # 插件安装后生成
-└── lua/
-    ├── config/
-    │   ├── options.lua
-    │   ├── keymaps.lua
-    │   ├── appearance.lua  # 如果上一章已创建则保留
-    │   └── lazy.lua
-    └── plugins/
-        └── theme.lua
-```
+`~/.config/nvim/`
+
+- `init.lua`
+- `lazy-lock.json` — 插件安装后生成
+- `lua/`
+  - `config/`
+    - `options.lua`
+    - `keymaps.lua`
+    - `appearance.lua` — 如果上一章已创建则保留
+    - `lazy.lua`
+  - `plugins/`
+    - `theme.lua`
 
 配置文件留在配置目录；lazy.nvim 及其管理的插件通常安装到 `stdpath("data") .. "/lazy/"`，不需要把插件源代码放进配置仓库。
 

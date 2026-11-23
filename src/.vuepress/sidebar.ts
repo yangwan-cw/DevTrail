@@ -17,7 +17,8 @@ export default sidebar({
             collapsible: true,
             expanded: true,
             children: [
-                "beanfactory-applicationcontext",
+                "IoC",
+                "cors",
             ],
         },
         {text: "Spring Boot", link: "spring-boot"},

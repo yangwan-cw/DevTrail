@@ -18,15 +18,10 @@ Controller 不是“特殊一点的 Pod”，它实际上是一种更高层次�
 
 更合适的关系是：
 
-```text
-Controller
-    ↓
-管理 Pod
-    ↓
-Pod
-    ↓
-运行 Container
-```
+1. Controller
+2. 管理 Pod
+3. Pod
+4. 运行 Container
 
 这是后面理解 Kubernetes 工作负载的基础。
 
@@ -60,13 +55,7 @@ Label 是给 Kubernetes 对象增加的标记。例如 Pod A 的标签是 `app=s
 
 这套关系可以理解成：
 
-```text
-ReplicaSet
-Selector: app=shop
-        ↓ 匹配
-Pod A: app=shop
-Pod C: app=shop
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>ReplicaSet&#10;Selector: app=shop&#10;        ↓ 匹配&#10;Pod A: app=shop&#10;Pod C: app=shop</pre></figure>
 
 这比简单地把某个控制器和某几个 Pod 绑定在一起更加灵活。
 
@@ -88,15 +77,10 @@ Deployment 是实际工作中部署普通无状态应用最常使用的资源之
 
 它并不是简单替代 ReplicaSet。更准确地说，**Deployment 会创建并管理 ReplicaSet，ReplicaSet 再负责维护 Pod**。这几个对象之间非常重要的一层关系是：
 
-```text
-Deployment
-     ↓
-ReplicaSet
-     ↓
-    Pod
-     ↓
- Container
-```
+1. Deployment
+2. ReplicaSet
+3. Pod
+4. Container
 
 这条关系非常值得记住。以后排查 Kubernetes 问题，经常会看到 Deployment、ReplicaSet、Pod，它们不是三个毫无关系的东西，而是一层一层管理下来的。
 
@@ -114,17 +98,7 @@ Deployment 最值得理解的能力之一就是 Rolling Update，也就是**滚�
 
 假设当前版本 v1 由 ReplicaSet-1 管理，部署新版本 v2 时，Deployment 会形成新的 ReplicaSet-2。更新过程中可以理解成：
 
-```text
-Deployment
-   │
-   ├── ReplicaSet-1
-   │       ├── v1 Pod
-   │       └── v1 Pod
-   │
-   └── ReplicaSet-2
-           ├── v2 Pod
-           └── v2 Pod
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>Deployment&#10;   │&#10;   ├── ReplicaSet-1&#10;   │       ├── v1 Pod&#10;   │       └── v1 Pod&#10;   │&#10;   └── ReplicaSet-2&#10;           ├── v2 Pod&#10;           └── v2 Pod</pre></figure>
 
 然后 Deployment 逐步增加新 ReplicaSet 的副本，同时减少旧 ReplicaSet 的副本，最终达到 ReplicaSet-1 的 `replicas = 0`，ReplicaSet-2 的 `replicas = 2`。这就是 Deployment 滚动更新背后的核心思想。
 
@@ -142,15 +116,10 @@ Deployment 同样可以调整 `replicas`。例如 `replicas = 2` 变成 `replica
 
 这可以理解成：
 
-```text
-我们
-↓
-Deployment
-↓
-ReplicaSet
-↓
-Pod
-```
+1. 我们
+2. Deployment
+3. ReplicaSet
+4. Pod
 
 Deployment 帮我们把下层的细节封装起来。
 
@@ -176,15 +145,10 @@ Deployment 还有一个很实用的概念：Pause / Resume，也就是**暂停�
 
 这一章最好真正记住这一条：
 
-```text
-Deployment
-     ↓
-ReplicaSet
-     ↓
-    Pod
-     ↓
- Container
-```
+1. Deployment
+2. ReplicaSet
+3. Pod
+4. Container
 
 每一层解决的问题不同。Container 负责真正运行应用程序，Pod 负责为容器提供 Kubernetes 中的运行单元，ReplicaSet 负责维持 Pod 副本数量，Deployment 负责管理应用整个部署过程，包括副本、更新、回滚、暂停和恢复。这样理解以后，Kubernetes 的结构就不再是一堆零散名词，而开始形成层次关系。
 

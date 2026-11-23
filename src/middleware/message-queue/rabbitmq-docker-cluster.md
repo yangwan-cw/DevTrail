@@ -76,14 +76,7 @@ Quorum Queue 是需要复制型高可用队列时的默认选择；Stream 的消
 
 以 `ha.order.created` 为例：
 
-```text
-生产者 → 任意可连接的集群节点 → 该队列的 Leader
-                                  │
-                                  ├── Follower：副本 2
-                                  └── Follower：副本 3
-
-消费者通过集群节点访问队列；Leader 故障后，由剩余多数派选举新 Leader。
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>生产者 → 任意可连接的集群节点 → 该队列的 Leader&#10;                                  │&#10;                                  ├── Follower：副本 2&#10;                                  └── Follower：副本 3&#10;&#10;消费者通过集群节点访问队列；Leader 故障后，由剩余多数派选举新 Leader。</pre></figure>
 
 队列需要的多数派数量为 `floor(N / 2) + 1`，其中 `N` 是**该队列的副本数**，不是集群总节点数。
 
@@ -210,12 +203,11 @@ docker compose version
 
 使用下面的目录结构；数据由 Docker named volume 保存，不需要手工猜测容器内用户的 UID：
 
-```text
-rabbitmq-cluster/
-├── .env
-├── rabbitmq.conf
-└── compose.yaml
-```
+`rabbitmq-cluster/`
+
+- `.env`
+- `rabbitmq.conf`
+- `compose.yaml`
 
 ```bash
 mkdir -p rabbitmq-cluster
@@ -378,21 +370,17 @@ docker compose exec rabbitmq1 rabbitmqctl cluster_status
 
 重点检查 `Running Nodes`，应该包含：
 
-```text
-rabbit@rabbitmq1
-rabbit@rabbitmq2
-rabbit@rabbitmq3
-```
+- `rabbit@rabbitmq1`
+- `rabbit@rabbitmq2`
+- `rabbit@rabbitmq3`
 
 仅在成员列表中看到三个名字还不够：如果其中两个节点不在 `Running Nodes` 中，不能据此认为三个节点都健康。还应检查是否存在网络分区和资源告警。
 
 本机管理界面：
 
-```text
-http://127.0.0.1:15673
-http://127.0.0.1:15674
-http://127.0.0.1:15675
-```
+- `http://127.0.0.1:15673`
+- `http://127.0.0.1:15674`
+- `http://127.0.0.1:15675`
 
 使用 `.env` 中的 `admin` 与生成的密码登录。三个地址对应同一集群的不同管理节点，不是三套独立管理数据。
 

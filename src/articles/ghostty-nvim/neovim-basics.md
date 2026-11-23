@@ -12,15 +12,14 @@ Neovim 继承了 Vim 的编辑模型、选项体系与部分兼容行为。它�
 
 延续 [Neovim 与 Lua](./neovim-lua.md) 的目录结构：
 
-```text
-~/.config/nvim/
-├── init.lua
-└── lua/
-    └── config/
-        ├── options.lua
-        ├── keymaps.lua
-        └── appearance.lua
-```
+`~/.config/nvim/`
+
+- `init.lua`
+- `lua/`
+  - `config/`
+    - `options.lua`
+    - `keymaps.lua`
+    - `appearance.lua`
 
 `options.lua` 管理选项，`keymaps.lua` 管理快捷键，`appearance.lua` 处理背景等外观。目录名称是组织约定，需要在入口中显式加载。
 

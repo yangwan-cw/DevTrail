@@ -18,12 +18,11 @@ df -h
 ```
 
 常见输出示例：
-```
-Filesystem      Size  Used Avail Use% Mounted on
+
+<pre class="devtrail-example-output" v-pre><samp>Filesystem      Size  Used Avail Use% Mounted on
 /dev/sda1        50G   48G  2.0G  96% /
 tmpfs           2.0G     0  2.0G   0% /dev/shm
-/dev/sdb1       200G  120G   80G  60% /data
-```
+/dev/sdb1       200G  120G   80G  60% /data</samp></pre>
 
 重点关注这几个字段：
 
@@ -40,9 +39,7 @@ tmpfs           2.0G     0  2.0G   0% /dev/shm
 
 例如：
 
-```
-/dev/sda1  50G  48G  2.0G  96% /
-```
+<pre class="devtrail-example-output" v-pre><samp>/dev/sda1  50G  48G  2.0G  96% /</samp></pre>
 
 表示根目录 `/` 所在磁盘已经使用了 96%，基本快满了。
 
@@ -72,12 +69,10 @@ du -h --max-depth=1 | sort -hr
 
 示例：
 
-```
-20G     ./var
+<pre class="devtrail-example-output" v-pre><samp>20G     ./var
 12G     ./home
 8G      ./opt
-2G      ./usr
-```
+2G      ./usr</samp></pre>
 
 这说明 `/var` 占用最大，接下来继续进入 `/var` 排查：
 
@@ -128,9 +123,7 @@ docker system df
 
 通常 Docker 数据目录在：
 
-```
-/var/lib/docker
-```
+`/var/lib/docker`
 
 查看占用：
 
@@ -148,9 +141,7 @@ du -h --max-depth=1 /var/lib/docker | sort -hr
 
 Docker 默认日志一般在：
 
-```
-/var/lib/docker/containers
-```
+`/var/lib/docker/containers`
 
 查所有容器日志大小：
 
@@ -172,15 +163,11 @@ find /var/lib/docker/containers -name "*-json.log" -exec du -h {} \; | sort -hr 
 
 日志路径一般长这样：
 
-```
-/var/lib/docker/containers/容器ID/容器ID-json.log
-```
+`/var/lib/docker/containers/容器ID/容器ID-json.log`
 
 拿到前面的容器 ID，比如：
 
-```
-abc123...
-```
+`abc123...`
 
 查看容器名：
 
@@ -219,9 +206,7 @@ done | sort -hr | head -20
 
 先找到日志文件：
 
-```
-/var/lib/docker/containers/容器ID/容器ID-json.log
-```
+`/var/lib/docker/containers/容器ID/容器ID-json.log`
 
 然后执行：
 

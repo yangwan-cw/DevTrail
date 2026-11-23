@@ -23,21 +23,16 @@ Flyway 的思路是：**把数据库变更脚本放进项目仓库，并按照�
 
 在系统中，Flyway 通常属于“数据库版本管理”或“数据库迁移”能力。它和 MySQL、PostgreSQL 这类数据库不是同一层东西：
 
-```text
-业务代码
-  ↓
-Flyway 迁移脚本
-  ↓
-MySQL / PostgreSQL / Oracle / SQL Server 等数据库
-```
+1. 业务代码
+2. Flyway 迁移脚本
+3. MySQL / PostgreSQL / Oracle / SQL Server 等数据库
 
 所以在文档结构中，更适合把它放在：
 
-```text
 数据库
-└── 数据库版本管理
-    └── Flyway
-```
+
+- 数据库版本管理
+  - Flyway
 
 ## 核心概念
 
@@ -55,36 +50,28 @@ Flyway 启动后，会读取迁移脚本目录，检查数据库中的 `flyway_s
 
 Flyway 默认使用下面这种命名方式：
 
-```text
-V版本号__描述.sql
-```
+`V版本号__描述.sql`
 
 注意中间是两个下划线 `__`。
 
 例如：
 
-```text
-V1__create_user_table.sql
-V2__add_user_email_column.sql
-V3__create_order_table.sql
-V4__add_order_index.sql
-```
+- `V1__create_user_table.sql`
+- `V2__add_user_email_column.sql`
+- `V3__create_order_table.sql`
+- `V4__add_order_index.sql`
 
 常见命名习惯：
 
-```text
-V1__init_schema.sql
-V2__create_user_table.sql
-V3__create_product_table.sql
-V4__alter_order_add_status.sql
-```
+- `V1__init_schema.sql`
+- `V2__create_user_table.sql`
+- `V3__create_product_table.sql`
+- `V4__alter_order_add_status.sql`
 
 版本号可以简单递增，也可以使用日期：
 
-```text
-V2026091801__create_user_table.sql
-V2026091802__add_user_index.sql
-```
+- `V2026091801__create_user_table.sql`
+- `V2026091802__add_user_index.sql`
 
 团队协作时，日期型版本号更不容易冲突。
 
@@ -92,18 +79,15 @@ V2026091802__add_user_index.sql
 
 在 Spring Boot 项目中，Flyway 脚本通常放在：
 
-```text
-src/main/resources/db/migration/
-├── V1__init_schema.sql
-├── V2__create_user_table.sql
-└── V3__add_index.sql
-```
+`src/main/resources/db/migration/`
+
+- `V1__init_schema.sql`
+- `V2__create_user_table.sql`
+- `V3__add_index.sql`
 
 默认情况下，Spring Boot 集成 Flyway 后，会自动扫描：
 
-```text
-classpath:db/migration
-```
+`classpath:db/migration`
 
 ## 最小 SQL 示例
 
@@ -165,23 +149,14 @@ spring:
 
 可以把 Flyway 的执行过程理解成：
 
-```text
-应用启动
-  ↓
-Flyway 连接数据库
-  ↓
-检查 flyway_schema_history
-  ↓
-扫描 db/migration 目录
-  ↓
-找出未执行脚本
-  ↓
-按版本号顺序执行 SQL
-  ↓
-记录执行历史
-  ↓
-应用继续启动
-```
+1. 应用启动
+2. Flyway 连接数据库
+3. 检查 flyway_schema_history
+4. 扫描 db/migration 目录
+5. 找出未执行脚本
+6. 按版本号顺序执行 SQL
+7. 记录执行历史
+8. 应用继续启动
 
 如果某个脚本执行失败，Flyway 会报错并中断启动，避免应用在数据库结构不完整的情况下继续运行。
 
@@ -189,9 +164,7 @@ Flyway 连接数据库
 
 Flyway 会在数据库中维护一张历史表，默认名为：
 
-```text
-flyway_schema_history
-```
+`flyway_schema_history`
 
 这张表会记录：
 

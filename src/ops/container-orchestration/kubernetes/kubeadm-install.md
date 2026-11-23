@@ -51,23 +51,7 @@ Worker 节点负责运行工作负载：
 
 调用关系可以简化为：
 
-```text
-kubectl
-  │
-  ▼
-kube-apiserver
-  │
-  ├── scheduler / controller-manager / etcd
-  │
-  ▼
-节点 kubelet
-  │ CRI
-  ▼
-containerd
-  │ OCI
-  ▼
-runc / Linux 容器
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>kubectl&#10;  │&#10;  ▼&#10;kube-apiserver&#10;  │&#10;  ├── scheduler / controller-manager / etcd&#10;  │&#10;  ▼&#10;节点 kubelet&#10;  │ CRI&#10;  ▼&#10;containerd&#10;  │ OCI&#10;  ▼&#10;runc / Linux 容器</pre></figure>
 
 kubeadm 不是 Kubernetes 本身，也不是长期运行的守护进程。它提供的是集群引导工具：
 
@@ -283,9 +267,7 @@ ansible all \
 
 输出类似：
 
-```
-Initializing machine ID from random generator.
-```
+> Initializing machine ID from random generator.
 
 ### 再次验证
 
@@ -357,14 +339,12 @@ ansible all \
 
 执行效果：
 
-```
-master1 | CHANGED
+<pre class="devtrail-example-output" v-pre><samp>master1 | CHANGED
 master2 | CHANGED
 master3 | CHANGED
 worker1 | CHANGED
 worker2 | CHANGED
-worker3 | CHANGED
-```
+worker3 | CHANGED</samp></pre>
 
 说明：
 
@@ -444,9 +424,7 @@ ansible all \
 
 预期最后一条命令返回：
 
-```text
-yes
-```
+> yes
 
 在生产网络中，应把所有节点指向组织统一的 NTP 服务，而不是依赖不可控的公共时间源。如
 
@@ -566,9 +544,7 @@ ping -c 2 10.211.55.14
 
 kubelet 不直接创建 Linux 容器，而是通过 CRI 调用容器运行时。本文使用 containerd：
 
-```text
 kubelet → CRI v1 → containerd → runc → Linux 容器
-```
 
 Kubernetes 并不直接依赖 Docker Engine。kubelet 会通过 CRI（Container Runtime Interface） 调用容器运行时，而 containerd 原生支持 CRI，能够完成镜像拉取、容器创建、启动、停止及生命周期管理，因此 Kubernetes 节点只需要安装 containerd。
 
@@ -861,9 +837,7 @@ systemd 同时管理节点服务与 cgroup 层级。让 kubelet 和 containerd �
 
 重新生成默认配置还有一个重要作用：确保 `disabled_plugins` 中没有 `cri`。如果 CRI 被禁用，kubeadm 会报：
 
-```text
-unknown service runtime.v1.RuntimeService
-```
+> unknown service runtime.v1.RuntimeService
 
 检查配置：
 
@@ -876,12 +850,10 @@ grep -n 'sandbox_image' /etc/containerd/config.toml
 
 预期类似：
 
-```
-disabled_plugins = []
+<pre class="devtrail-example-output" v-pre><samp>disabled_plugins = []
 SystemdCgroup = true
 BinaryName = "/usr/local/sbin/runc"
-sandbox_image = "registry.k8s.io/pause:3.9"
-```
+sandbox_image = "registry.k8s.io/pause:3.9"</samp></pre>
 
 ansible
 
@@ -1542,9 +1514,7 @@ sudo crictl images
 
 Nginx、Redis、MySQL 和业务应用不是 kubeadm 拉取的。Pod 被调度到某个 Worker 后，由该节点执行：
 
-```text
 kubelet → containerd → registry
-```
 
 因此镜像代理必须配置到所有可能运行 Pod 的节点，而不是只配置控制平面。某个 Worker 无法访问 registry 时，只有调度到该节点的 Pod 会出现 `ImagePullBackOff`。
 
@@ -1561,18 +1531,7 @@ imagePullPolicy: IfNotPresent
 
 三个 API Server 实例只能解决后端冗余，Worker、kubectl 和控制面组件还需要一个不随单台机器故障而变化的入口。本文在三个控制平面节点上运行 HAProxy，由 Keepalived 在它们之间漂移 `10.211.55.100`：
 
-```text
-kubelet / kubectl
-       │
-       ▼
-10.211.55.100:8443  (Keepalived VIP)
-       │
-       ▼
-    HAProxy
-       ├── 10.211.55.11:6443  k8s-master1
-       ├── 10.211.55.12:6443  k8s-master2
-       └── 10.211.55.13:6443  k8s-master3
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>kubelet / kubectl&#10;       │&#10;       ▼&#10;10.211.55.100:8443  (Keepalived VIP)&#10;       │&#10;       ▼&#10;    HAProxy&#10;       ├── 10.211.55.11:6443  k8s-master1&#10;       ├── 10.211.55.12:6443  k8s-master2&#10;       └── 10.211.55.13:6443  k8s-master3</pre></figure>
 
 如果公司已经有 F5、云负载均衡或专用 HAProxy 集群，应直接使用现有设施，不必再部署 Keepalived。无论实现方式如何，后续 `controlPlaneEndpoint` 都必须指向这个稳定入口，不能指向某一台控制平面。
 
@@ -2200,9 +2159,7 @@ curl -k --connect-timeout 5 https://10.211.55.100:8443/livez
 
 API Server 正常时，最后一条命令返回：
 
-```text
-ok
-```
+> ok
 
 ### 执行 join
 
@@ -2219,9 +2176,7 @@ join 过程包含两个信任方向：Worker 通过 CA 公钥哈希确认控制�
 
 成功输出应包含：
 
-```text
-This node has joined the cluster
-```
+> This node has joined the cluster
 
 回到控制平面验证：
 
@@ -2667,9 +2622,7 @@ kubectl get service ks-console -n kubesphere-system
 
 KubeSphere v4.1.3 默认控制台端口是 30880。只应在受控 Node 网络中测试，例如：
 
-```text
-http://10.211.55.14:30880
-```
+`http://10.211.55.14:30880`
 
 默认管理员是 `admin`，初始密码是 `P@88w0rd`。第一次登录后必须立即修改密码；不要把 30880 直接暴露到互联网。生产环境应通过受保护的 Ingress、TLS、身份提供商和访问控制策略发布控制台。
 
@@ -2829,9 +2782,7 @@ sudo kubeadm reset -f \
 
 典型错误：
 
-```text
-unknown service runtime.v1.RuntimeService
-```
+> unknown service runtime.v1.RuntimeService
 
 检查：
 
@@ -2902,11 +2853,9 @@ Calico 未就绪时，CoreDNS 可能保持 `Pending` 或 `ContainerCreating`，�
 
 在 init/join 之前看到 kubelet 自动重启，不一定是故障，因为 kubeadm 还没有写入：
 
-```text
-/var/lib/kubelet/config.yaml
-/var/lib/kubelet/kubeadm-flags.env
-/etc/kubernetes/kubelet.conf
-```
+- `/var/lib/kubelet/config.yaml`
+- `/var/lib/kubelet/kubeadm-flags.env`
+- `/etc/kubernetes/kubelet.conf`
 
 join 成功后，这些文件应该存在：
 
@@ -2984,19 +2933,12 @@ kubectl -n kube-system get configmap kubeadm-config -o yaml
 
 kubeadm 部署真正值得学习的，不是如何复制一段 init 命令，而是理解每层依赖关系：
 
-```text
-操作系统与网络
-  ↓
-containerd 与 CRI
-  ↓
-kubelet 与 TLS Bootstrap
-  ↓
-kubeadm 控制平面
-  ↓
-Calico Pod 网络
-  ↓
-Deployment、Service 与业务流量
-```
+1. 操作系统与网络
+2. containerd 与 CRI
+3. kubelet 与 TLS Bootstrap
+4. kubeadm 控制平面
+5. Calico Pod 网络
+6. Deployment、Service 与业务流量
 
 当 Node `NotReady`、join 卡住或 Pod 拉取失败时，只要沿着这条链路确定故障层级，大多数问题都不需要重装集群。生产环境的稳定性也来自同样的习惯：先规划边界，再建立验证标准，最后才执行变更。
 

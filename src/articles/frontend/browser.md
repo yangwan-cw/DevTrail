@@ -182,16 +182,14 @@ flowchart TD
 
 “浏览器内核”不是一个严格的单一术语。开发者通常用它指浏览器中负责理解和呈现 Web 内容的核心部分，包括：
 
-```text
-HTML 解析
-CSS 解析
-DOM / CSSOM
-样式计算
-布局
-绘制
-JavaScript 与页面环境的连接
-网络处理
-```
+- HTML 解析
+- CSS 解析
+- DOM / CSSOM
+- 样式计算
+- 布局
+- 绘制
+- JavaScript 与页面环境的连接
+- 网络处理
 
 现代浏览器已经是多个进程、多个服务和多个库协作的系统，因此“内核”更像一个方便沟通的概念。
 
@@ -309,12 +307,10 @@ GPU 进程不负责解析 HTML，也不承担全部渲染工作。页面呈现�
 
 ### 为什么采用多进程架构
 
-```text
-稳定性：一个页面崩溃，不应该让整个浏览器一起退出
-安全性：网页运行在沙箱和站点隔离边界内
-响应性：网络、渲染、GPU 和浏览器 UI 可以相互隔离
-可维护性：高风险或复杂能力可以拆成独立服务
-```
+- 稳定性：一个页面崩溃，不应该让整个浏览器一起退出
+- 安全性：网页运行在沙箱和站点隔离边界内
+- 响应性：网络、渲染、GPU 和浏览器 UI 可以相互隔离
+- 可维护性：高风险或复杂能力可以拆成独立服务
 
 ### Process 和 Thread 的区别
 
@@ -333,53 +329,33 @@ GPU 进程不负责解析 HTML，也不承担全部渲染工作。页面呈现�
 
 下面从用户输入：
 
-```text
-https://example.com
-```
+`https://example.com`
 
 开始，把一次页面导航拆开。
 
 ### 全流程总览
 
-```text
-用户输入 URL
-      ↓
-URL 解析、规范化、判断是搜索词还是地址
-      ↓
-检查 HSTS、Service Worker、浏览器缓存和已有连接
-      ↓
-DNS 查询：example.com -> IP 地址
-      ↓
-建立连接
-  HTTP/1.1、HTTP/2: TCP
-  HTTP/3: QUIC over UDP
-      ↓
-TLS 握手（HTTPS）
-      ↓
-发送 HTTP 请求
-      ↓
-服务器返回状态码、响应头和响应体
-      ↓
-HTML 下载，预加载扫描器发现子资源
-      ↓
-HTML Parser 生成 DOM
-CSS Parser 生成 CSSOM
-JavaScript 在合适的时机执行
-      ↓
-DOM + CSSOM
-      ↓
-Style Calculation
-      ↓
-Layout
-      ↓
-Paint
-      ↓
-Raster
-      ↓
-Composite
-      ↓
-页面展示
-```
+1. 用户输入 URL
+2. URL 解析、规范化、判断是搜索词还是地址
+3. 检查 HSTS、Service Worker、浏览器缓存和已有连接
+4. DNS 查询：example.com -&gt; IP 地址
+5. 建立连接
+   - HTTP/1.1、HTTP/2: TCP
+   - HTTP/3: QUIC over UDP
+6. TLS 握手（HTTPS）
+7. 发送 HTTP 请求
+8. 服务器返回状态码、响应头和响应体
+9. HTML 下载，预加载扫描器发现子资源
+10. HTML Parser 生成 DOM
+    - CSS Parser 生成 CSSOM
+    - JavaScript 在合适的时机执行
+11. DOM + CSSOM
+12. Style Calculation
+13. Layout
+14. Paint
+15. Raster
+16. Composite
+17. 页面展示
 
 图：输入 URL 后的网络链路
 
@@ -391,11 +367,15 @@ Composite
 
 浏览器首先判断输入内容是什么：完整 URL、缺少协议的域名、搜索关键词，或者带有路径、查询参数和锚点的地址。
 
-```text
-https://example.com:443/docs/index.html?lang=zh#browser
-\____/ \___________/ \__/ \_______________/ \___________/
-协议       主机       端口       路径和查询参数       Fragment
-```
+示例地址：`https://example.com:443/docs/index.html?lang=zh#browser`
+
+| 组成部分 | 示例值 |
+| --- | --- |
+| 协议 | `https` |
+| 主机 | `example.com` |
+| 端口 | `443` |
+| 路径和查询参数 | `/docs/index.html?lang=zh` |
+| Fragment | `#browser` |
 
 浏览器通常会对 URL 做规范化，例如处理默认端口、百分号编码、路径中的 `.` 和 `..` 等。
 
@@ -405,17 +385,11 @@ https://example.com:443/docs/index.html?lang=zh#browser
 
 域名是给人看的，网络连接需要 IP 地址。DNS 查询可能经过多层缓存：
 
-```text
-浏览器 DNS 缓存
-      ↓ 未命中
-操作系统 DNS 缓存
-      ↓ 未命中
-本地网络、路由器或企业 DNS
-      ↓ 未命中
-递归 DNS 服务器
-      ↓
-根域名服务器、顶级域服务器、权威 DNS 服务器
-```
+1. 浏览器 DNS 缓存
+2. 未命中 → 操作系统 DNS 缓存
+3. 未命中 → 本地网络、路由器或企业 DNS
+4. 未命中 → 递归 DNS 服务器
+5. 根域名服务器、顶级域服务器、权威 DNS 服务器
 
 真实实现可能使用 DoH、DoT、操作系统解析器或浏览器自己的网络服务。前端开发者需要知道：
 
@@ -502,13 +476,8 @@ sequenceDiagram
 
 HTTP/3 建立在 QUIC 之上，QUIC 使用 UDP 作为底层传输，并在协议内部实现可靠传输、TLS 和多路复用：
 
-```text
-HTTP/1.1、HTTP/2
-    HTTP -> TLS -> TCP -> IP
-
-HTTP/3
-    HTTP/3 -> QUIC + TLS -> UDP -> IP
-```
+- **HTTP/1.1、HTTP/2**：HTTP -&gt; TLS -&gt; TCP -&gt; IP
+- **HTTP/3**：HTTP/3 -&gt; QUIC + TLS -&gt; UDP -&gt; IP
 
 QUIC 的重要特点是减少连接建立等待、支持连接迁移，以及让多个请求流之间相对独立。
 
@@ -602,14 +571,13 @@ HTML 通常是边下载边解析，而不是必须完整下载之后才开始处
 
 浏览器发现新的资源请求后，会形成一个请求树：
 
-```text
-document.html
-├── app.css
-├── app.js
-├── logo.png
-├── font.woff2
-└── /api/user
-```
+`document.html`
+
+- `app.css`
+- `app.js`
+- `logo.png`
+- `font.woff2`
+- `/api/user`
 
 浏览器通常还有一个预加载扫描器，在 HTML 解析器之外快速扫描即将到来的标签，提前发现 CSS、JavaScript、图片、字体等资源。
 
@@ -617,17 +585,14 @@ document.html
 
 典型判断过程：
 
-```text
-是否有可用的强缓存？
-  ├── 有：直接使用本地响应
-  └── 没有
-        ↓
-是否有协商缓存信息？
-  ├── 有：发送 If-None-Match / If-Modified-Since
-  │       ├── 304：继续使用本地内容
-  │       └── 200：下载新内容
-  └── 没有：发送完整请求
-```
+1. **是否有可用的强缓存？**
+   - 有：直接使用本地响应。
+   - 没有：继续检查协商缓存信息。
+2. **是否有协商缓存信息？**
+   - 有：发送 `If-None-Match` / `If-Modified-Since`。
+     - `304`：继续使用本地内容。
+     - `200`：下载新内容。
+   - 没有：发送完整请求。
 
 强缓存常见响应头：
 
@@ -648,13 +613,8 @@ Expires: Wed, 30 Sep 2026 10:00:00 GMT
 
 `304 Not Modified` 表示本地内容仍然可以使用。
 
-```text
-内存缓存
-    速度快，生命周期短，适合当前页面或近期使用的资源
-
-磁盘缓存
-    速度相对慢，容量更大，浏览器重启后可能仍然存在
-```
+- **内存缓存**：速度快，生命周期短，适合当前页面或近期使用的资源
+- **磁盘缓存**：速度相对慢，容量更大，浏览器重启后可能仍然存在
 
 具体命中哪一级由浏览器、资源类型、大小、当前页面状态和缓存策略共同决定。
 
@@ -672,17 +632,11 @@ HTTP/2 增加二进制帧、多路复用和头部压缩，多个资源可以在�
 
 ### 浏览器中的请求如何发出去
 
-```text
-页面 JavaScript / HTML 元素
-          ↓
-Blink 提供的 Fetch / Loader / Resource API
-          ↓
-浏览器网络层
-          ↓
-DNS、连接池、TLS、HTTP、缓存、代理
-          ↓
-服务器
-```
+1. 页面 JavaScript / HTML 元素
+2. Blink 提供的 Fetch / Loader / Resource API
+3. 浏览器网络层
+4. DNS、连接池、TLS、HTTP、缓存、代理
+5. 服务器
 
 `fetch`、`XMLHttpRequest`、`img`、`script` 和 `link` 的差异主要在于谁发起请求、响应是否交给 JavaScript、资源如何解析，以及是否受 CORS 读取限制。
 
@@ -720,9 +674,7 @@ Token 不是浏览器自动理解的认证机制。浏览器只是把允许设�
 
 一个源通常由协议、主机和端口组成：
 
-```text
-https://app.example.com:443
-```
+`https://app.example.com:443`
 
 | 地址 | 与 `https://app.example.com` 是否同源 |
 | --- | --- |
@@ -753,34 +705,24 @@ Access-Control-Request-Headers: authorization,content-type
 
 流程如下：
 
-```text
-页面发起跨源 PUT + Authorization
-          ↓
-浏览器发送 OPTIONS 预检
-          ↓
-服务器返回允许的源、方法和请求头
-          ↓
-浏览器通过检查
-          ↓
-浏览器发送真正的 PUT
-```
+1. 页面发起跨源 PUT + Authorization
+2. 浏览器发送 OPTIONS 预检
+3. 服务器返回允许的源、方法和请求头
+4. 浏览器通过检查
+5. 浏览器发送真正的 PUT
 
 Postman 能请求成功，不代表浏览器一定能让页面读取响应，因为 Postman 通常不执行浏览器同源策略。
 
 ### Cookie、Session 和 Token
 
-```text
-Cookie：浏览器保存和自动携带数据的机制
-Session：服务端保存会话状态的方式
-Token：客户端向服务端证明身份的一种凭证
-```
+- Cookie：浏览器保存和自动携带数据的机制
+- Session：服务端保存会话状态的方式
+- Token：客户端向服务端证明身份的一种凭证
 
 典型 Session 模式：
 
-```text
-浏览器 Cookie: session_id=abc123
-服务器 Session: abc123 -> user_id=42
-```
+- `浏览器 Cookie: session_id=abc123`
+- `服务器 Session: abc123 -> user_id=42`
 
 ### 浏览器存储
 
@@ -798,14 +740,7 @@ Token：客户端向服务端证明身份的一种凭证
 
 Service Worker 可以拦截和处理符合作用域的网络请求：
 
-```text
-页面请求 /app.js
-      ↓
-Service Worker fetch 事件
-      ├── 返回 Cache Storage 中的旧资源
-      ├── 发请求到网络并缓存新资源
-      └── 返回自定义响应
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>页面请求 /app.js&#10;      ↓&#10;Service Worker fetch 事件&#10;      ├── 返回 Cache Storage 中的旧资源&#10;      ├── 发请求到网络并缓存新资源&#10;      └── 返回自定义响应</pre></figure>
 
 它常用于离线应用、缓存策略、后台同步和 Web Push。Service Worker 有自己的生命周期和作用域，并不是“页面里的另一个脚本”，通常还要求 HTTPS，开发环境的 `localhost` 是常见例外。
 
@@ -815,22 +750,11 @@ Service Worker fetch 事件
 
 ### 各种缓存不要混为一谈
 
-```text
-DNS 缓存
-    保存域名到 IP 的解析结果
-
-HTTP 缓存
-    保存 HTTP 响应以及 Cache-Control、ETag 等元数据
-
-内存缓存
-    浏览器进程内的快速资源缓存
-
-磁盘缓存
-    持久化到本地磁盘的资源缓存
-
-Cache Storage
-    由 Service Worker 和应用代码管理的 Request/Response 缓存
-```
+- **DNS 缓存**：保存域名到 IP 的解析结果
+- **HTTP 缓存**：保存 HTTP 响应以及 Cache-Control、ETag 等元数据
+- **内存缓存**：浏览器进程内的快速资源缓存
+- **磁盘缓存**：持久化到本地磁盘的资源缓存
+- **Cache Storage**：由 Service Worker 和应用代码管理的 Request/Response 缓存
 
 这些缓存解决的问题不同，不能互相替代。
 
@@ -852,15 +776,10 @@ Cache Storage
 
 HTML Parser 是浏览器把 HTML 字节流转换成 DOM 结构的解析器。
 
-```text
-HTML 字节
-   ↓ 字符解码
-字符流
-   ↓ Tokenization
-标签、属性、文本等 Token
-   ↓ Tree Construction
-DOM Tree
-```
+1. HTML 字节
+2. 字符解码 → 字符流
+3. Tokenization → 标签、属性、文本等 Token
+4. Tree Construction → DOM Tree
 
 HTML 解析不是简单的正则表达式匹配。HTML 标准定义了复杂的解析规则，包括错误恢复、未闭合标签处理、表格结构修复和脚本执行时机。
 
@@ -872,25 +791,22 @@ HTML 解析不是简单的正则表达式匹配。HTML 标准定义了复杂的�
 
 会被识别为近似这样的 Token：
 
-```text
-StartTag: p
+<pre class="devtrail-example-output" v-pre><samp>StartTag: p
 Attribute: class = "intro"
 Character: Hello
-EndTag: p
-```
+EndTag: p</samp></pre>
 
 Tokenization 阶段负责识别文本、开始标签、结束标签、注释、DOCTYPE 和属性。
 
 ### DOM Tree 如何生成
 
-```text
-Document
-└── html
-    ├── head
-    └── body
-        └── p.intro
-            └── "Hello"
-```
+`Document`
+
+- `html`
+  - `head`
+  - `body`
+    - `p.intro`
+      - `"Hello"`
 
 浏览器还会为省略的 `html`、`head`、`body` 等结构补齐节点。因此在源代码中没有写出的节点，DOM 中也可能存在。
 
@@ -898,17 +814,16 @@ Document
 
 DOM 是浏览器为文档建立的对象模型，把 HTML 表示成由节点组成的树，让 JavaScript 可以读取和修改页面。
 
-```text
-Node
-├── Document
-├── Element
-│   ├── HTMLElement
-│   ├── HTMLDivElement
-│   └── HTMLButtonElement
-├── Text
-├── Comment
-└── DocumentFragment
-```
+`Node`
+
+- `Document`
+- `Element`
+  - `HTMLElement`
+  - `HTMLDivElement`
+  - `HTMLButtonElement`
+- `Text`
+- `Comment`
+- `DocumentFragment`
 
 - `Node` 是更抽象的节点基类。
 - `Element` 表示元素节点，例如 `div`、`button`。
@@ -964,15 +879,10 @@ console.log(box.offsetHeight);
 
 更好的习惯是批量写入，再批量读取：
 
-```text
-读取布局信息
-    ↓
-计算结果
-    ↓
-一次性修改样式
-    ↓
-下一帧再读取新的布局
-```
+1. 读取布局信息
+2. 计算结果
+3. 一次性修改样式
+4. 下一帧再读取新的布局
 
 ---
 
@@ -988,15 +898,10 @@ console.log(box.offsetHeight);
 
 会请求 CSS 文件，然后经过：
 
-```text
-CSS 字节
-   ↓ 字符解码
-CSS Token
-   ↓
-CSS Rule
-   ↓
-CSSOM
-```
+1. CSS 字节
+2. 字符解码 → CSS Token
+3. CSS Rule
+4. CSSOM
 
 CSSOM 是 CSS Object Model，表示浏览器解析后的样式规则结构。
 
@@ -1004,16 +909,7 @@ CSSOM 是 CSS Object Model，表示浏览器解析后的样式规则结构。
 
 浏览器需要把 CSS 规则与 DOM 中的元素匹配，最终得到每个元素的计算样式：
 
-```text
-DOM 元素 <div class="card">
-      +
-CSSOM 规则 .card
-      ↓
-Computed Style
-color: rgb(51, 51, 51)
-padding-top: 16px
-...
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>DOM 元素 &lt;div class="card"&gt;&#10;      +&#10;CSSOM 规则 .card&#10;      ↓&#10;Computed Style&#10;color: rgb(51, 51, 51)&#10;padding-top: 16px&#10;...</pre></figure>
 
 CSSOM 不是简单保存原始 CSS 文本，而是包含选择器、属性、值以及继承关系等信息，供浏览器进行样式匹配和计算。
 
@@ -1062,14 +958,7 @@ CSSOM 不是简单保存原始 CSS 文本，而是包含选择器、属性、值
 
 浏览器并不是“没有 CSS 就不会画字”。它有默认样式；等待的目的，是在这类首次渲染场景下，尽量避免把尚未应用必要样式的版本先展示给用户。
 
-```text
-HTML 到达
-   ├─ 发现 slow.css → 发起下载 ─────────→ 下载并处理完成
-   │                                          │
-   └─ 继续解析 div、p → DOM 可以先建立          │
-                                              ↓
-                                 使用样式计算布局并绘制内容
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>HTML 到达&#10;   ├─ 发现 slow.css → 发起下载 ─────────→ 下载并处理完成&#10;   │                                          │&#10;   └─ 继续解析 div、p → DOM 可以先建立          │&#10;                                              ↓&#10;                                 使用样式计算布局并绘制内容</pre></figure>
 
 **这里等待的是“把页面画出来”，不是“把后面的 HTML 读下来”。** CSS 的颜色、尺寸等规则可影响整个文档，浏览器不能因为先看到了某一段文字，就假定尚未到达的样式与它无关。
 
@@ -1105,26 +994,17 @@ HTML 到达
 
 所以，在这个例子中，前面发现的样式表没有准备好时，**普通同步脚本会先等待样式表；HTML Parser 又需要等这段脚本执行完，才继续解析它后面的内容。**
 
-```text
-读到 link → 请求 slow.css
-     ↓
-读到 div → 建立 #box 节点
-     ↓
-读到同步 script
-     ↓
-CSS 还没准备好 → 脚本暂不执行 → 主解析器停在这里
-     ↓
-CSS 准备好 → 执行脚本，读取宽度 280px
-     ↓
-脚本结束 → 主解析器继续 → 建立后面的 #tail 节点
-```
+1. 读到 link → 请求 slow.css
+2. 读到 div → 建立 #box 节点
+3. 读到同步 script
+4. CSS 还没准备好 → 脚本暂不执行 → 主解析器停在这里
+5. CSS 准备好 → 执行脚本，读取宽度 280px
+6. 脚本结束 → 主解析器继续 → 建立后面的 #tail 节点
 
 控制台预期结果是：
 
-```text
-盒子的宽度： 280px
-后面的段落： null
-```
+<pre class="devtrail-example-output" v-pre><samp>盒子的宽度： 280px
+后面的段落： null</samp></pre>
 
 为什么第二条是 `null`？**不是 CSS 把段落删除了，而是脚本执行到这里时，主解析器还没继续建立后面的 `p` 节点。**
 
@@ -1166,15 +1046,7 @@ CSS 准备好 → 执行脚本，读取宽度 280px
 
 ### DOM + CSSOM 如何生成 Render Tree
 
-```text
-DOM Tree
-    +
-CSSOM
-    ↓
-Style Calculation
-    ↓
-Render Tree
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>DOM Tree&#10;    +&#10;CSSOM&#10;    ↓&#10;Style Calculation&#10;    ↓&#10;Render Tree</pre></figure>
 
 Render Tree 只包含需要参与视觉呈现的对象，并携带计算后的样式。
 
@@ -1186,16 +1058,9 @@ Render Tree 只包含需要参与视觉呈现的对象，并携带计算后的�
 
 `display: none` 的元素不会进入最终 Render Tree；`visibility: hidden` 通常仍然参与布局，只是不显示；`opacity: 0` 通常也参与布局和绘制，只是完全透明，是否响应事件还要看其他属性。
 
-```text
-display: none
-    不参与布局，也不进入 Render Tree
-
-visibility: hidden
-    通常参与布局，但不可见
-
-opacity: 0
-    通常参与布局和绘制，只是透明
-```
+- **display: none**：不参与布局，也不进入 Render Tree
+- **visibility: hidden**：通常参与布局，但不可见
+- **opacity: 0**：通常参与布局和绘制，只是透明
 
 > **开发关联**：如果只是暂时隐藏一个元素，选择 `display: none`、`visibility: hidden`、`opacity: 0` 或移出屏幕，得到的布局、事件和性能行为都不同。
 
@@ -1205,23 +1070,14 @@ opacity: 0
 
 页面渲染可以简化成下面这条流水线：
 
-```text
-DOM + CSSOM
-    ↓
-Style Calculation
-    ↓
-Layout / Reflow
-    ↓
-Paint
-    ↓
-Layer
-    ↓
-Raster
-    ↓
-Composite
-    ↓
-屏幕上的像素
-```
+1. DOM + CSSOM
+2. Style Calculation
+3. Layout / Reflow
+4. Paint
+5. Layer
+6. Raster
+7. Composite
+8. 屏幕上的像素
 
 不同修改会让流水线从不同阶段重新开始，并不是每一次更新都从头执行。
 
@@ -1249,20 +1105,16 @@ Layout，也常被叫作 Reflow，负责回答：
 
 Paint 是把已经确定位置和样式的对象记录成绘制指令：
 
-```text
-绘制背景色
-绘制边框
-绘制阴影
-绘制文字
-绘制图片
-绘制圆角和裁剪
-```
+- 绘制背景色
+- 绘制边框
+- 绘制阴影
+- 绘制文字
+- 绘制图片
+- 绘制圆角和裁剪
 
 修改 `background-color` 通常不需要重新计算元素几何位置，因此常见路径是：
 
-```text
-Style Calculation -> Paint -> Raster -> Composite
-```
+Style Calculation -&gt; Paint -&gt; Raster -&gt; Composite
 
 但“通常”不是“永远”。复杂滤镜、阴影、混合模式、层级关系和浏览器实现可能让实际成本不同。
 
@@ -1284,10 +1136,8 @@ Style Calculation -> Paint -> Raster -> Composite
 
 Raster 是把绘制指令转换成位图或纹理的过程。它可能由 CPU、GPU 或二者协作完成，取决于平台、内容和浏览器实现。
 
-```text
-Paint 记录“画什么”
-Raster 生成“像素数据”
-```
+- Paint 记录“画什么”
+- Raster 生成“像素数据”
 
 大图片、复杂阴影、滤镜和大量文本都可能让 Raster 成为性能瓶颈。
 
@@ -1297,15 +1147,10 @@ Composite 是把不同图层按照层级、位置、透明度和变换组合起�
 
 如果一个动画只改变 `transform` 或 `opacity`，且元素已经处于合适的独立图层，浏览器可能只需要重新合成：
 
-```text
-已有图层
-    ↓
-修改 transform / opacity
-    ↓
-Composite
-    ↓
-新画面
-```
+1. 已有图层
+2. 修改 transform / opacity
+3. Composite
+4. 新画面
 
 这通常比重新布局、重新绘制更省主线程工作。
 
@@ -1313,10 +1158,7 @@ Composite
 
 GPU 擅长并行处理图像、纹理和几何变换。浏览器会把适合的绘制或合成任务交给 GPU，但 GPU 加速不是一个可以通过“加一个属性”无条件获得的开关。
 
-```text
-transform: translateZ(0)
-    不等于所有性能问题都会消失
-```
+- **transform: translateZ(0)**：不等于所有性能问题都会消失
 
 强行创建大量图层可能导致 GPU 内存增加、图层上传成本增加、合成阶段变慢和移动设备耗电增加。
 
@@ -1376,15 +1218,10 @@ const total = price * count;
 
 大致经历：
 
-```text
-源代码
-  ↓ 词法和语法分析
-AST（抽象语法树）
-  ↓
-字节码
-  ↓
-解释执行
-```
+1. 源代码
+2. 词法和语法分析 → AST（抽象语法树）
+3. 字节码
+4. 解释执行
 
 AST 是代码结构的树形表示。编译器、Babel、ESLint 和格式化工具都可能使用类似的语法树。
 
@@ -1392,17 +1229,11 @@ AST 是代码结构的树形表示。编译器、Babel、ESLint 和格式化工�
 
 JIT，Just-In-Time Compilation，即时编译。V8 会先让代码较快开始执行，再观察哪些函数和路径执行频繁，把热点代码优化成更高效的机器代码。
 
-```text
-代码第一次执行
-    ↓
-生成并执行字节码
-    ↓
-收集类型和执行信息
-    ↓
-热点代码进入优化编译
-    ↓
-生成更快的机器代码
-```
+1. 代码第一次执行
+2. 生成并执行字节码
+3. 收集类型和执行信息
+4. 热点代码进入优化编译
+5. 生成更快的机器代码
 
 如果后续发现之前的类型假设不成立，V8 可能反优化，回到更通用的执行路径。
 
@@ -1410,18 +1241,7 @@ JIT，Just-In-Time Compilation，即时编译。V8 会先让代码较快开始�
 
 调用栈记录当前正在执行的函数：
 
-```text
-Call Stack
-┌────────────┐
-│ console...  │
-├────────────┤
-│ b()         │
-├────────────┤
-│ a()         │
-├────────────┤
-│ global      │
-└────────────┘
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>Call Stack&#10;┌────────────┐&#10;│ console...  │&#10;├────────────┤&#10;│ b()         │&#10;├────────────┤&#10;│ a()         │&#10;├────────────┤&#10;│ global      │&#10;└────────────┘</pre></figure>
 
 Heap 是保存对象、数组、函数闭包等动态数据的区域。垃圾回收器会识别不再可达的对象并回收它们占用的内存。
 
@@ -1453,36 +1273,19 @@ data = null;
 
 ### 几个核心角色
 
-```text
-Call Stack
-    当前正在执行的 JavaScript
-
-Web APIs
-    浏览器提供的定时器、网络、DOM 事件、观察器等能力
-
-Task Queue
-    宏任务队列，例如定时器、部分事件和网络回调
-
-Microtask Queue
-    微任务队列，例如 Promise.then、queueMicrotask
-
-Event Loop
-    在合适时机把任务放入 Call Stack，并协调渲染
-```
+- **Call Stack**：当前正在执行的 JavaScript
+- **Web APIs**：浏览器提供的定时器、网络、DOM 事件、观察器等能力
+- **Task Queue**：宏任务队列，例如定时器、部分事件和网络回调
+- **Microtask Queue**：微任务队列，例如 Promise.then、queueMicrotask
+- **Event Loop**：在合适时机把任务放入 Call Stack，并协调渲染
 
 可以简化为：
 
-```text
-执行一个 Task
-    ↓
-清空 Microtask Queue
-    ↓
-如果时机合适，执行 requestAnimationFrame
-    ↓
-执行渲染
-    ↓
-进入下一个 Task
-```
+1. 执行一个 Task
+2. 清空 Microtask Queue
+3. 如果时机合适，执行 requestAnimationFrame
+4. 执行渲染
+5. 进入下一个 Task
 
 实际调度会受浏览器、页面可见性、设备刷新率和任务来源影响，这个图用于理解基本顺序。
 
@@ -1508,12 +1311,10 @@ console.log("4");
 
 输出通常是：
 
-```text
-1
+<pre class="devtrail-example-output" v-pre><samp>1
 4
 3
-2
-```
+2</samp></pre>
 
 当前 Task 结束后，浏览器会先清空微任务队列，再进入后续任务，所以 Promise 回调通常早于 `setTimeout`。
 
@@ -1534,11 +1335,9 @@ console.log("C");
 
 输出：
 
-```text
-A
+<pre class="devtrail-example-output" v-pre><samp>A
 C
-B
-```
+B</samp></pre>
 
 执行到 `await` 后，函数后半段会在 Promise 微任务中继续。
 
@@ -1557,19 +1356,12 @@ requestAnimationFrame(move);
 
 它适合视觉动画，因为浏览器可以把回调和屏幕刷新节奏结合起来。不要用 `setInterval` 盲目模拟动画。
 
-```text
-用户输入 / 定时器 / 网络回调
-          ↓
-      JavaScript Task
-          ↓
-      Microtask
-          ↓
- requestAnimationFrame
-          ↓
-       Style/Layout/Paint
-          ↓
-        屏幕刷新
-```
+1. 用户输入 / 定时器 / 网络回调
+2. JavaScript Task
+3. Microtask
+4. requestAnimationFrame
+5. Style/Layout/Paint
+6. 屏幕刷新
 
 ### 微任务和 Worker
 
@@ -1604,15 +1396,8 @@ worker.onmessage = (event) => {
 
 BOM，Browser Object Model，是浏览器对象模型。它描述的是“浏览器窗口和环境”，而不是页面文档本身。
 
-```text
-DOM
-    研究页面里有什么
-    例如 div、button、文本和节点树
-
-BOM
-    研究浏览器环境是什么
-    例如窗口、地址、历史、屏幕、网络和存储
-```
+- **DOM**：研究页面里有什么；例如 div、button、文本和节点树
+- **BOM**：研究浏览器环境是什么；例如窗口、地址、历史、屏幕、网络和存储
 
 ### window
 
@@ -1708,12 +1493,10 @@ sessionStorage.setItem("draft", "hello");
 
 ### 鼠标、键盘和触摸事件
 
-```text
-鼠标：click、mousedown、mouseup、mousemove、mouseenter
-键盘：keydown、keyup
-触摸：touchstart、touchmove、touchend
-表单：input、change、submit、focus、blur
-```
+- 鼠标：click、mousedown、mouseup、mousemove、mouseenter
+- 键盘：keydown、keyup
+- 触摸：touchstart、touchmove、touchend
+- 表单：input、change、submit、focus、blur
 
 ### Pointer Event
 
@@ -1731,21 +1514,7 @@ button.addEventListener("pointerdown", (event) => {
 
 事件传播可以简化为：
 
-```text
-window
-  ↓ 捕获阶段
-document
-  ↓
-parent
-  ↓
-button
-  ↑ 目标阶段
-parent
-  ↑ 冒泡阶段
-document
-  ↑
-window
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>window&#10;  ↓ 捕获阶段&#10;document&#10;  ↓&#10;parent&#10;  ↓&#10;button&#10;  ↑ 目标阶段&#10;parent&#10;  ↑ 冒泡阶段&#10;document&#10;  ↑&#10;window</pre></figure>
 
 示例：
 
@@ -1807,17 +1576,11 @@ list.addEventListener("click", (event) => {
 
 ### 页面加载的关键事件
 
-```text
-开始导航
-  ↓
-document 开始解析
-  ↓
-DOMContentLoaded
-  ↓
-图片、字体、iframe 等资源继续完成
-  ↓
-load
-```
+1. 开始导航
+2. document 开始解析
+3. DOMContentLoaded
+4. 图片、字体、iframe 等资源继续完成
+5. load
 
 #### DOMContentLoaded
 
@@ -1885,13 +1648,9 @@ window.addEventListener("pageshow", (event) => {
 
 BFCache，Back/Forward Cache，是浏览器保存整个页面快照的机制。用户后退或前进时，浏览器可能直接恢复之前的页面，而不是重新请求、解析和执行一遍。
 
-```text
-页面 A -> 页面 B
-          ↓
-    返回页面 A
-          ↓
-可能从 BFCache 恢复 A
-```
+1. 页面 A -&gt; 页面 B
+2. 返回页面 A
+3. 可能从 BFCache 恢复 A
 
 进入 BFCache 后，页面 JavaScript 状态、DOM 和滚动位置可能保留。恢复时应通过 `pageshow`、`visibilitychange` 等事件检查需要刷新或重新同步的数据。
 
@@ -1981,25 +1740,7 @@ Set-Cookie: session_id=abc;
 
 关键渲染路径是浏览器从获取资源到把首屏内容显示出来的过程：
 
-```text
-HTML
-  ↓
-DOM
-  +
-CSS
-  ↓
-CSSOM
-  ↓
-Render Tree
-  ↓
-Layout
-  ↓
-Paint
-  ↓
-Composite
-  ↓
-首屏像素
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>HTML&#10;  ↓&#10;DOM&#10;  +&#10;CSS&#10;  ↓&#10;CSSOM&#10;  ↓&#10;Render Tree&#10;  ↓&#10;Layout&#10;  ↓&#10;Paint&#10;  ↓&#10;Composite&#10;  ↓&#10;首屏像素</pre></figure>
 
 性能优化的核心问题是：哪些资源和任务阻塞了用户看到主要内容？
 
@@ -2063,16 +1804,9 @@ const AdminPage = () => import("./AdminPage.js");
 <link rel="preconnect" href="https://cdn.example.com">
 ```
 
-```text
-preload
-    当前页面很快需要，使用错误会造成竞争和浪费
-
-prefetch
-    未来可能需要，优先级通常更低
-
-preconnect
-    提前完成 DNS、TCP/TLS 等连接准备
-```
+- **preload**：当前页面很快需要，使用错误会造成竞争和浪费
+- **prefetch**：未来可能需要，优先级通常更低
+- **preconnect**：提前完成 DNS、TCP/TLS 等连接准备
 
 资源提示不是越多越好，关键是告诉浏览器真正重要的依赖关系。
 
@@ -2080,26 +1814,18 @@ preconnect
 
 CDN 通过分布式节点把静态资源放到更接近用户的位置，降低网络距离和源站压力：
 
-```text
-用户
-  ↓
-就近 CDN 节点
-  ├── 命中：直接返回静态资源
-  └── 未命中：回源站拉取并缓存
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>用户&#10;  ↓&#10;就近 CDN 节点&#10;  ├── 命中：直接返回静态资源&#10;  └── 未命中：回源站拉取并缓存</pre></figure>
 
 CDN 仍需要正确的缓存头、版本化文件名、压缩和 HTTPS 配置。
 
 ### 实际开发中的性能检查顺序
 
-```text
 1. 先看 TTFB 和资源瀑布图
 2. 再看关键 CSS、字体和 JavaScript 是否阻塞首屏
 3. 看主线程是否有长任务
 4. 看 Layout、Paint、Raster 和 Composite 是否异常
 5. 看图片、字体和第三方脚本
 6. 用真实用户指标验证优化是否有效
-```
 
 不要一开始就把所有问题归因于 JavaScript。网络、服务端、图片尺寸、字体、布局和第三方脚本都可能是瓶颈。
 
@@ -2147,16 +1873,14 @@ Sources 可以设置断点、条件断点和事件断点。排查“点击没有
 
 录制一次页面操作后，可以看到：
 
-```text
-主线程任务
-JavaScript 调用
-Recalculate Style
-Layout
-Paint
-Composite Layers
-网络请求
-帧和交互响应
-```
+- 主线程任务
+- JavaScript 调用
+- Recalculate Style
+- Layout
+- Paint
+- Composite Layers
+- 网络请求
+- 帧和交互响应
 
 ### Memory、Application、Lighthouse
 
@@ -2172,142 +1896,109 @@ Lighthouse 会从性能、可访问性、最佳实践和 SEO 等方向给出审�
 
 现在重新看一次 `https://example.com`：
 
-```text
-用户在地址栏输入 URL
-      ↓
-Browser Process 接收导航请求
-      ↓
-浏览器解析 URL，检查历史、缓存、Service Worker 和安全策略
-      ↓
-Network Service 处理 DNS、连接、TLS 和 HTTP
-      ↓
-服务器返回 HTML
-      ↓
-Renderer Process 接收 HTML
-      ↓
-HTML Parser 逐步生成 DOM
-      ↓
-发现 CSS、JS、图片、字体等子资源
-      ↓
-Network Service 继续调度资源请求
-      ↓
-CSS Parser 生成 CSSOM
-      ↓
-V8 执行 JavaScript
-      ↓
-Blink 计算样式、布局和绘制指令
-      ↓
-Raster 把绘制指令转成像素或纹理
-      ↓
-GPU Process 参与图层合成和提交
-      ↓
-用户看到页面
-      ↓
-用户点击按钮
-      ↓
-事件经过捕获、目标和冒泡
-      ↓
-JavaScript 回调进入 Call Stack
-      ↓
-DOM/CSSOM 或应用状态变化
-      ↓
-Event Loop 安排微任务、下一帧和渲染
-      ↓
-页面更新
-```
+1. 用户在地址栏输入 URL
+2. Browser Process 接收导航请求
+3. 浏览器解析 URL，检查历史、缓存、Service Worker 和安全策略
+4. Network Service 处理 DNS、连接、TLS 和 HTTP
+5. 服务器返回 HTML
+6. Renderer Process 接收 HTML
+7. HTML Parser 逐步生成 DOM
+8. 发现 CSS、JS、图片、字体等子资源
+9. Network Service 继续调度资源请求
+10. CSS Parser 生成 CSSOM
+11. V8 执行 JavaScript
+12. Blink 计算样式、布局和绘制指令
+13. Raster 把绘制指令转成像素或纹理
+14. GPU Process 参与图层合成和提交
+15. 用户看到页面
+16. 用户点击按钮
+17. 事件经过捕获、目标和冒泡
+18. JavaScript 回调进入 Call Stack
+19. DOM/CSSOM 或应用状态变化
+20. Event Loop 安排微任务、下一帧和渲染
+21. 页面更新
 
 ### 浏览器整体结构图
 
-```text
 浏览器
-├── 用户界面
-│   ├── 地址栏
-│   ├── 标签页
-│   ├── 前进后退
-│   └── 权限、下载和浏览器菜单
-├── Browser Process
-│   ├── 窗口与标签页管理
-│   ├── 导航与历史
-│   ├── 权限和进程协调
-│   └── 浏览器级别状态
-├── Network Service / Network Process
-│   ├── DNS
-│   ├── TCP / QUIC
-│   ├── TLS
-│   ├── HTTP
-│   ├── Connection Pool
-│   └── HTTP Cache
-├── Renderer Process
-│   ├── HTML Parser
-│   ├── DOM
-│   ├── CSS Parser
-│   ├── CSSOM
-│   ├── Blink
-│   ├── V8
-│   ├── Web APIs
-│   ├── Event Loop
-│   └── Rendering Pipeline
-│       ├── Style Calculation
-│       ├── Layout
-│       ├── Paint
-│       ├── Layer
-│       ├── Raster
-│       └── Composite
-├── GPU Process
-│   ├── 图层和纹理
-│   ├── 图形命令
-│   └── GPU 资源
-├── Storage
-│   ├── Cookie
-│   ├── Local Storage
-│   ├── Session Storage
-│   ├── IndexedDB
-│   ├── HTTP Cache
-│   └── Cache Storage
-└── Security
-    ├── Same-Origin Policy
-    ├── CORS
-    ├── CSP
-    ├── Sandbox
-    ├── Site Isolation
-    └── Cookie 安全属性
-```
+
+- 用户界面
+  - 地址栏
+  - 标签页
+  - 前进后退
+  - 权限、下载和浏览器菜单
+- Browser Process
+  - 窗口与标签页管理
+  - 导航与历史
+  - 权限和进程协调
+  - 浏览器级别状态
+- Network Service / Network Process
+  - DNS
+  - TCP / QUIC
+  - TLS
+  - HTTP
+  - Connection Pool
+  - HTTP Cache
+- Renderer Process
+  - HTML Parser
+  - DOM
+  - CSS Parser
+  - CSSOM
+  - Blink
+  - V8
+  - Web APIs
+  - Event Loop
+  - Rendering Pipeline
+    - Style Calculation
+    - Layout
+    - Paint
+    - Layer
+    - Raster
+    - Composite
+- GPU Process
+  - 图层和纹理
+  - 图形命令
+  - GPU 资源
+- Storage
+  - Cookie
+  - Local Storage
+  - Session Storage
+  - IndexedDB
+  - HTTP Cache
+  - Cache Storage
+- Security
+  - Same-Origin Policy
+  - CORS
+  - CSP
+  - Sandbox
+  - Site Isolation
+  - Cookie 安全属性
 
 ### 容易混淆的概念
 
 #### DOM 和 BOM
 
-```text
-DOM：页面文档模型，关注页面节点和内容
-BOM：浏览器对象模型，关注窗口、地址、历史、屏幕和环境
-```
+- DOM：页面文档模型，关注页面节点和内容
+- BOM：浏览器对象模型，关注窗口、地址、历史、屏幕和环境
 
 #### Blink 和 V8
 
-```text
-Blink：理解 HTML/CSS/DOM，负责渲染和 Web 平台协调
-V8：理解 JavaScript，负责解析、执行、优化和垃圾回收
-```
+- Blink：理解 HTML/CSS/DOM，负责渲染和 Web 平台协调
+- V8：理解 JavaScript，负责解析、执行、优化和垃圾回收
 
 #### Reflow、Repaint 和 Composite
 
-```text
-Reflow/Layout：几何位置和尺寸发生变化
-Repaint/Paint：外观需要重新绘制
-Composite：已有图层重新组合
-```
+- Reflow/Layout：几何位置和尺寸发生变化
+- Repaint/Paint：外观需要重新绘制
+- Composite：已有图层重新组合
 
 #### Process 和 Thread
 
-```text
-Process：更强的资源和安全隔离
-Thread：同一进程内执行不同工作，共享进程资源
-```
+- Process：更强的资源和安全隔离
+- Thread：同一进程内执行不同工作，共享进程资源
 
 #### Cookie、Session、Token
 
-```text
-Cookie：浏览器保存和自动携带数据的机制
-Session：服务端保存会话状态
-Token：客户端携带的认证凭证
-```
+- Cookie：浏览器保存和自动携带数据的机制
+- Session：服务端保存会话状态
+- Token：客户端携带的认证凭证

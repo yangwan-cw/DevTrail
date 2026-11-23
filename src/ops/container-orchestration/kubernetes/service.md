@@ -28,13 +28,9 @@ Service 可以理解成：**为一组 Pod 提供一个稳定访问入口的 Kube
 
 Service 会把后面的 Pod 抽象成一个稳定的服务。逻辑上可以理解成：
 
-```text
-订单服务
-    ↓
-product-svc
-    ↓
-product-a / product-b / product-c
-```
+1. 订单服务
+2. product-svc
+3. product-a / product-b / product-c
 
 ## Service 解决稳定地址
 
@@ -136,17 +132,11 @@ Ingress 并不等于 Nginx。Ingress 本身描述的是路由规则，例如 `sh
 
 实际访问链路中，经常是：
 
-```text
-Internet
-    ↓
-Ingress Controller
-    ↓
-Ingress Rule
-    ↓
-Service
-    ↓
-Pod
-```
+1. Internet
+2. Ingress Controller
+3. Ingress Rule
+4. Service
+5. Pod
 
 例如用户访问 `https://shop.example.com`，请求进入 Ingress Controller，再转发到 `gateway-svc`，最后进入 Gateway Pod。随后 Gateway 再调用内部服务，例如 `Gateway -> order-svc -> Order Pod`。
 
@@ -195,17 +185,11 @@ Ingress 请求不通时，也可以顺着链路检查：域名、Ingress Control
 
 部署一个 Java 应用时，Deployment 创建 ReplicaSet，ReplicaSet 创建 Pod，Pod 中运行 Container。然后通过 Service 给这些 Pod 提供稳定访问入口，再通过 Ingress 对外暴露。
 
-```text
-Internet
-   ↓
-Ingress
-   ↓
-Service
-   ↓
-Pod
-   ↓
-Container
-```
+1. Internet
+2. Ingress
+3. Service
+4. Pod
+5. Container
 
 到这里，一个最基础的 Kubernetes Web 应用链路已经形成了。
 
@@ -225,22 +209,6 @@ Service 主要解决稳定服务地址、服务发现、Pod 选择、后端流�
 
 最终可以把这两个资源记成：**Service 帮 Kubernetes 内部找到服务，Ingress 帮 Kubernetes 外部用户找到内部 Service**。
 
-```text
-外部用户
-   ↓
-Ingress
-   ↓
-Service
-   ↓
-Pod
-   ↓
-Container
-
-Pod
- ↓
-Service
- ↓
-Pod
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>外部用户&#10;   ↓&#10;Ingress&#10;   ↓&#10;Service&#10;   ↓&#10;Pod&#10;   ↓&#10;Container&#10;&#10;Pod&#10; ↓&#10;Service&#10; ↓&#10;Pod</pre></figure>
 
 理解这两条链路以后，后面继续学习 Service 类型、ClusterIP、NodePort、LoadBalancer、Ingress Controller 时，就不会再把这些概念混在一起。

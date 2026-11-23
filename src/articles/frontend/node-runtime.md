@@ -82,13 +82,11 @@ node -p "process.execPath"
 
 直接执行 `node` 会进入交互环境，可以快速验证表达式：
 
-```text
-> [1, 2, 3].map(number => number * 2)
+<pre class="devtrail-example-output" v-pre><samp>&gt; [1, 2, 3].map(number =&gt; number * 2)
 [ 2, 4, 6 ]
-> typeof globalThis
+&gt; typeof globalThis
 'object'
-> .exit
-```
+&gt; .exit</samp></pre>
 
 但是 REPL 与普通文件在顶层变量、模块语义等方面存在差异。验证 CommonJS 包装作用域、ESM 导入、文件路径时，应创建明确后缀的文件执行。
 

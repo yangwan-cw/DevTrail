@@ -627,11 +627,9 @@ flowchart LR
 
 在 SonarQube Administration → Configuration → Webhooks 创建：
 
-```text
-Name: jenkins-quality
-URL: https://jenkins.example.com/sonarqube-webhook/
-Secret: 与 Jenkins sonar-webhook-secret 完全一致
-```
+- Name: jenkins-quality
+- URL: https://jenkins.example.com/sonarqube-webhook/
+- Secret: 与 Jenkins sonar-webhook-secret 完全一致
 
 末尾 `/` 必须保留。如果 Jenkins 部署在 `/jenkins` 上下文，URL 必须包含该前缀。Webhook 由 SonarQube 服务端发往 Jenkins，测试方向不能只检查 Jenkins 能否访问 SonarQube。代理与认证策略要允许插件端点接收回调，并校验共享密钥。配置依据：[Jenkins pipeline pause](https://docs.sonarsource.com/sonarqube-server/2025.2/analyzing-source-code/ci-integration/jenkins-integration/pipeline-pause)。
 

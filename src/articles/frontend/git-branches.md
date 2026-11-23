@@ -23,10 +23,8 @@ git log --oneline --decorate -5
 
 若 main 没有产生自己的新提交，feature 只是从 main 往后走：
 
-```text
-原来：A -- B(main) -- C -- D(feature)
-之后：A -- B       -- C -- D(main, feature)
-```
+- 原来：A -- B(main) -- C -- D(feature)
+- 之后：A -- B       -- C -- D(main, feature)
 
 ```bash
 git switch main
@@ -37,11 +35,7 @@ git merge --ff-only feature/search
 
 ## 三、分叉以后，merge怎样保留关系
 
-```text
-      C -- D (feature)
-     /      \
-A -- B -- E -- M (main)
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>      C -- D (feature)&#10;     /      \&#10;A -- B -- E -- M (main)</pre></figure>
 
 M 的父提交表达两条历史在此汇合。Git 根据共同祖先与两侧变化尝试整合，不是把 feature 的目录无条件覆盖到 main。
 
@@ -70,13 +64,7 @@ git merge --continue
 
 ## 五、rebase为什么会改变提交ID
 
-```text
-变基前：A -- B -- E (main)
-              \
-               C -- D (feature)
-
-变基后：A -- B -- E (main) -- C' -- D' (feature)
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>变基前：A -- B -- E (main)&#10;              \&#10;               C -- D (feature)&#10;&#10;变基后：A -- B -- E (main) -- C' -- D' (feature)</pre></figure>
 
 变基把选定提交的变化重新应用到新的基底，形成新的提交对象。即使最终文件内容相似，父提交关系已经变化，不能把 C 与 C' 当同一个历史对象。
 

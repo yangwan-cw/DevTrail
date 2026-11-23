@@ -68,13 +68,11 @@ kubectl get ns
 
 常见结果类似：
 
-```text
-NAME              STATUS
+<pre class="devtrail-example-output" v-pre><samp>NAME              STATUS
 default           Active
 kube-system       Active
 kube-public       Active
-kube-node-lease   Active
-```
+kube-node-lease   Active</samp></pre>
 
 ## scale：扩容和缩容
 
@@ -103,22 +101,16 @@ Pod 是 Kubernetes 中最基础的运行单元，但 Pod 本身不负责维护�
 
 这体现了 Kubernetes 的核心思想：
 
-```text
-Desired State
-      ↓
-Controller 持续协调
-      ↓
-Actual State
-```
+1. Desired State
+2. Controller 持续协调
+3. Actual State
 
 ## 查看 Deployment 状态
 
 执行 `kubectl get deploy` 可能看到：
 
-```text
-NAME    READY   UP-TO-DATE   AVAILABLE
-nginx   3/3     3            3
-```
+<pre class="devtrail-example-output" v-pre><samp>NAME    READY   UP-TO-DATE   AVAILABLE
+nginx   3/3     3            3</samp></pre>
 
 字段含义如下：
 
@@ -138,11 +130,9 @@ kubectl get po -o wide
 
 示例：
 
-```text
-NAME        READY   STATUS    IP           NODE
+<pre class="devtrail-example-output" v-pre><samp>NAME        READY   STATUS    IP           NODE
 nginx-xxx   1/1     Running   10.244.1.5   node1
-nginx-yyy   1/1     Running   10.244.2.8   node2
-```
+nginx-yyy   1/1     Running   10.244.2.8   node2</samp></pre>
 
 通过 `-o wide` 可以看到 Pod IP、Pod 所在 Node 和更多运行信息。Pod 可能被调度到不同的 Node，例如一个 Deployment 下面的多个 Pod 可以分布在 Node1、Node2 等不同节点上。
 
@@ -352,24 +342,12 @@ Kubernetes 对象中非常重要的两个概念是 `spec` 和 `status`。`spec` 
 
 整体关系可以理解成：
 
-```text
-spec
- │
- ▼
-Desired State
- │
- ▼
-Kubernetes Controller
- │
- ▼
-持续协调
- │
- ▼
-Actual State
- │
- ▼
-status
-```
+1. spec
+2. Desired State
+3. Kubernetes Controller
+4. 持续协调
+5. Actual State
+6. status
 
 ## scale 为什么会修改 YAML
 
@@ -405,16 +383,6 @@ kubectl get po -o wide
 
 这是学习 Kubernetes 时非常重要的一组关系：
 
-```text
-Deployment
-     │
-     │ replicas = 3
-     ▼
-ReplicaSet
-     │
-     ├──── Pod
-     ├──── Pod
-     └──── Pod
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>Deployment&#10;     │&#10;     │ replicas = 3&#10;     ▼&#10;ReplicaSet&#10;     │&#10;     ├──── Pod&#10;     ├──── Pod&#10;     └──── Pod</pre></figure>
 
 通常不直接管理 Pod，而是管理 Deployment。Deployment 负责声明我要几个 Pod、使用什么镜像、Pod 应该具有什么标签、如何更新；ReplicaSet 负责维持指定数量的 Pod；Pod 负责真正运行容器。

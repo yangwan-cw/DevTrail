@@ -13,17 +13,16 @@ icon: server
 
 示例部署结构：
 
-```text
-/opt/your-application/release/
-├── inp_reader/
-└── services/
-    ├── config/
-    ├── lib/
-    ├── logs/
-    ├── plugins/
-    ├── your-application
-    └── start.sh
-```
+`/opt/your-application/release/`
+
+- `inp_reader/`
+- `services/`
+  - `config/`
+  - `lib/`
+  - `logs/`
+  - `plugins/`
+  - `your-application`
+  - `start.sh`
 
 - `your-application`：已经编译好的 Linux 可执行程序，架构需要与服务器一致。
 - `config/`：应用配置文件，实际读取方式以程序实现为准。
@@ -134,12 +133,10 @@ sudo systemctl status your-application.service --no-pager
 
 如果一切正常，通常会看到类似输出：
 
-```text
-● your-application.service - Your Application C++ Service
+<pre class="devtrail-example-output" v-pre><samp>● your-application.service - Your Application C++ Service
      Loaded: loaded (/etc/systemd/system/your-application.service; enabled)
      Active: active (running)
-   Main PID: 12345 (your-application)
-```
+   Main PID: 12345 (your-application)</samp></pre>
 
 `enabled` 表示已设置开机自启，`active (running)` 表示当前处于运行状态，两者含义不同。对于 `Type=simple`，主进程正在运行也不代表业务初始化完成，接下来仍需验证日志、端口和实际请求。
 
@@ -170,9 +167,7 @@ sudo journalctl -u your-application.service -f
 
 如果日志继续出现：
 
-```text
-error while loading shared libraries: libQt5Sql.so.5: cannot open shared object file: No such file or directory
-```
+> error while loading shared libraries: libQt5Sql.so.5: cannot open shared object file: No such file or directory
 
 说明加载器没有成功找到该依赖。`LD_LIBRARY_PATH` 只提供搜索路径，**不会安装缺失的动态库**。
 

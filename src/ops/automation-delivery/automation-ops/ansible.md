@@ -30,10 +30,8 @@ ssh-keygen
 
 生成：
 
-```text
-~/.ssh/id_rsa
-~/.ssh/id_rsa.pub
-```
+- `~/.ssh/id_rsa`
+- `~/.ssh/id_rsa.pub`
 
 ### 复制公钥到服务器
 
@@ -93,15 +91,13 @@ ansible all -i inventory.ini -m ping
 
 结果示例：
 
-```text
-master1 | SUCCESS
+<pre class="devtrail-example-output" v-pre><samp>master1 | SUCCESS
 master2 | SUCCESS
 master3 | SUCCESS
 
 slave1  | SUCCESS
 slave2  | SUCCESS
-slave3  | SUCCESS
-```
+slave3  | SUCCESS</samp></pre>
 
 这说明 Mac 已经可以控制全部机器。
 
@@ -144,9 +140,7 @@ ansible all -i inventory.ini \
 
 其中：
 
-```text
--b
-```
+`-b`
 
 表示使用 `sudo` 提权。
 
@@ -178,8 +172,6 @@ sudo -l
 
 应该看到：
 
-```text
-(ALL) NOPASSWD: ALL
-```
+<pre class="devtrail-example-output" v-pre><samp>(ALL) NOPASSWD: ALL</samp></pre>
 
 六台机器都需要配置。

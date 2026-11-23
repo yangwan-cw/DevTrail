@@ -19,21 +19,22 @@ Nginx 使用花括号组织配置。阅读配置时，可以先区分两个概�
 ## 配置文件目录结构
 
 以下以 Ubuntu 22.04 通过 APT 安装的 Nginx 为例。
-```text
-/etc/nginx/
-├── nginx.conf             # 主配置文件
-├── conf.d/                # 扩展配置文件
-├── sites-available/       # 可用站点配置
-├── sites-enabled/         # 已启用的站点配置
-├── modules-available/     # 可用模块配置
-├── modules-enabled/       # 已启用的模块配置
-├── snippets/              # 可复用的配置片段
-├── mime.types             # 文件类型映射
-├── fastcgi_params         # FastCGI 参数
-├── proxy_params           # 代理公共参数
-├── scgi_params
-└── uwsgi_params
-```
+
+`/etc/nginx/`
+
+- `nginx.conf` — 主配置文件
+- `conf.d/` — 扩展配置文件
+- `sites-available/` — 可用站点配置
+- `sites-enabled/` — 已启用的站点配置
+- `modules-available/` — 可用模块配置
+- `modules-enabled/` — 已启用的模块配置
+- `snippets/` — 可复用的配置片段
+- `mime.types` — 文件类型映射
+- `fastcgi_params` — FastCGI 参数
+- `proxy_params` — 代理公共参数
+- `scgi_params`
+- `uwsgi_params`
+
 Docker 官方 Nginx 镜像通常通过 `conf.d/` 加载站点配置。实际加载哪些文件，取决于主配置中的 `include` 指令。
 
 ## 配置文件层级结构

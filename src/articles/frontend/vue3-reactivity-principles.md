@@ -13,14 +13,7 @@ icon: code
 
 所以依赖要细分到“对象 + 属性”，并且同一函数重复读取同一属性时不应被重复登记。
 
-```text
-WeakMap
-  原始商品对象 → Map
-    price → Set(总价计算)
-    count → Set(总价计算, 库存提示)
-  原始用户对象 → Map
-    name  → Set(欢迎文案)
-```
+<figure class="devtrail-structure-diagram" aria-label="结构示意"><pre v-pre>WeakMap&#10;  原始商品对象 → Map&#10;    price → Set(总价计算)&#10;    count → Set(总价计算, 库存提示)&#10;  原始用户对象 → Map&#10;    name  → Set(欢迎文案)</pre></figure>
 
 ![读取属性时建立依赖连接，写入时找到相关函数，重新执行时更新连接](./assets/vue3/reactivity-graph.png)
 

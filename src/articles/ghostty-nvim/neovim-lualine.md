@@ -12,10 +12,9 @@ title: lualine.nvim 状态栏
 
 lualine 将状态栏分为六个区域：
 
-```text
-左侧                                      右侧
- A | B | C                         X | Y | Z
-```
+| 左侧 | 右侧 |
+| --- | --- |
+| A、B、C | X、Y、Z |
 
 本章使用以下布局：
 

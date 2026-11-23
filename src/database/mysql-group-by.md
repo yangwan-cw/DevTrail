@@ -236,15 +236,13 @@ LIMIT 2;
 
 可以按下面的逻辑理解它：
 
-```text
-FROM 确定输入
-  → WHERE 筛选记录
-  → GROUP BY 按部门形成组
-  → HAVING 筛选满足人数和均薪阈值的组
-  → SELECT 组织输出指标
-  → ORDER BY 按统计结果排序
-  → LIMIT 限制返回的组数
-```
+1. FROM 确定输入
+2. WHERE 筛选记录
+3. GROUP BY 按部门形成组
+4. HAVING 筛选满足人数和均薪阈值的组
+5. SELECT 组织输出指标
+6. ORDER BY 按统计结果排序
+7. LIMIT 限制返回的组数
 
 这是帮助理解的逻辑模型，不是优化器必须严格逐阶段执行的物理计划。MySQL 允许 HAVING 使用 SELECT 别名，是语法支持，不能因此推断所有别名在任意子句中都可用。
 

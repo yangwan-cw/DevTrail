@@ -19,12 +19,11 @@ cd hello-rust
 
 项目结构大致是：
 
-```bash
-hello-rust
-├── Cargo.toml
-└── src
-    └── main.rs
-```
+`hello-rust`
+
+- `Cargo.toml`
+- `src`
+  - `main.rs`
 
 `Cargo.toml` 是项目配置文件，`src/main.rs` 是程序入口文件。打开 `src/main.rs`，可以先写一个最简单的程序：
 

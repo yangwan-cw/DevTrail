@@ -180,15 +180,12 @@ Server: Docker Engine - Community
 
 `docker compose version`
 
-```
-root@lavm-x3nqmtmcun:~# docker compose version
-Docker Compose version v2.40.2
-```
+<pre class="devtrail-example-output" v-pre><samp>root@lavm-x3nqmtmcun:~# docker compose version
+Docker Compose version v2.40.2</samp></pre>
 
 `sudo systemctl status docker`
 
-```bash
-root@lavm-x3nqmtmcun:~# sudo systemctl status docker
+<pre class="devtrail-example-output" v-pre><samp>root@lavm-x3nqmtmcun:~# sudo systemctl status docker
 ● docker.service - Docker Application Container Engine
  Loaded: loaded (/lib/systemd/system/docker.service; enabled; vendor preset: enabled)
  Active: active (running) since Sun 2025-10-26 13:21:31 CST; 2min 33s ago
@@ -199,8 +196,7 @@ TriggeredBy: ● docker.socket
  Memory: 27.9M
  CPU: 344ms
  CGroup: /system.slice/docker.service
- └─14828 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
-```
+ └─14828 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock</samp></pre>
 
 ### 将当前用户添加到 docker 组
 ```bash
@@ -280,8 +276,7 @@ sudo apt install -y ca-certificates curl gnupg lsb-release
 ```
 上方命令是，会跳出一个确认框，我们点击确认即可。会产生以下日志
 
-```log
-Running kernel seems to be up-to-date.
+<pre class="devtrail-example-output" v-pre><samp>Running kernel seems to be up-to-date.
 
 Restarting services...
  systemctl restart fwupd.service
@@ -290,36 +285,29 @@ No containers need to be restarted.
 
 No user sessions are running outdated binaries.
 
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-```
+No VM guests are running outdated hypervisor (qemu) binaries on this host.</samp></pre>
 
 这些日志说明：
 
-```
-Running kernel seems to be up-to-date.
- **当前运行的内核是最新的** - 不需要重启系统来加载新内核
-```
+> `Running kernel seems to be up-to-date.`
+>
+> **当前运行的内核是最新的** - 不需要重启系统来加载新内核
 
-```
-Restarting services...
- systemctl restart fwupd.service
- **自动重启受影响的服务** - 固件更新服务（fwupd）被自动重启以应用更新
-```
+> `Restarting services...`<br>`systemctl restart fwupd.service`
+>
+> **自动重启受影响的服务** - 固件更新服务（fwupd）被自动重启以应用更新
 
-```
-No containers need to be restarted.
- **容器无需重启** - 没有运行中的 Docker 容器需要重启
-```
+> `No containers need to be restarted.`
+>
+> **容器无需重启** - 没有运行中的 Docker 容器需要重启
 
-```
-No user sessions are running outdated binaries.
- **用户会话正常** - 当前登录的用户没有运行旧版本的程序
-```
+> `No user sessions are running outdated binaries.`
+>
+> **用户会话正常** - 当前登录的用户没有运行旧版本的程序
 
-```
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-虚拟机状态正常 - 如果有虚拟机，它们的 QEMU 程序也是最新的
-```
+> `No VM guests are running outdated hypervisor (qemu) binaries on this host.`
+>
+> 虚拟机状态正常 - 如果有虚拟机，它们的 QEMU 程序也是最新的
 
 #### 镜像拉取慢
 

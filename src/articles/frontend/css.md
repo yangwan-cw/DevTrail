@@ -177,12 +177,11 @@ p {
 
 目录结构：
 
-```text
-demo/
-├── index.html
-└── css/
-    └── style.css
-```
+`demo/`
+
+- `index.html`
+- `css/`
+  - `style.css`
 
 `index.html` 中：
 

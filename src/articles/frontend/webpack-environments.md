@@ -37,14 +37,12 @@ npm exec -- webpack --mode production
 
 ## 二、差异增多再拆文件
 
-```text
-config/
-  webpack.common.cjs
-  webpack.dev.cjs
-  webpack.prod.cjs
-src/main.js
-index.html
-```
+- `config/`
+  - `webpack.common.cjs`
+  - `webpack.dev.cjs`
+  - `webpack.prod.cjs`
+- `src/main.js`
+- `index.html`
 
 ```js
 // config/webpack.common.cjs
