@@ -229,11 +229,6 @@
   color: var(--devtrail-about-blue);
 }
 
-.devtrail-about .devtrail-about__ai p:not(.devtrail-about__eyebrow),
-.devtrail-about .devtrail-about__pet p:not(.devtrail-about__eyebrow) {
-  max-width: 850px;
-}
-
 .devtrail-about .devtrail-about__footer {
   border-top: 1px solid var(--devtrail-about-line);
   margin: 0 30px;

@@ -1,0 +1,109 @@
+// 文章中的 Shiki 围栏代码块。
+#markdown-content {
+  --code-c-bg: #262833;
+  --code-c-text: #f8f8f2;
+  --code-c-line-number: #a0a4b6;
+  --code-c-highlight-bg: #36394a;
+  --code-border-radius: 0.7rem;
+  --code-font-size: 0.92em;
+  --code-line-height: 1.68;
+  --code-padding-x: 1.15rem;
+  --code-padding-y: 0.7rem;
+  --devtrail-code-header-height: 2.65rem;
+  --devtrail-code-header-text: #bdc0d4;
+
+  div[data-highlighter="shiki"] {
+    padding-block-start: var(--devtrail-code-header-height);
+    padding-block-end: 0.3rem;
+    box-shadow: inset 0 0 0 1px #414557;
+
+    // Use the existing language label without adding another header element.
+    &::before {
+      inset: 0.85rem auto auto 4.35rem;
+      display: block;
+      max-inline-size: calc(100% - 9rem);
+      overflow: hidden;
+      color: var(--devtrail-code-header-text);
+      font-family: var(--code-font-family);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    &[data-ext="js"]::before { content: "JavaScript"; }
+    &[data-ext="ts"]::before { content: "TypeScript"; }
+    &[data-ext="py"]::before { content: "Python"; }
+    &[data-ext="sh"]::before { content: "Shell"; }
+
+    // Repurpose the default line-number separator for the decorative dots.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 1rem auto auto 1.15rem;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border: 0;
+      border-radius: 50%;
+      background: #ed797d;
+      box-shadow: 0.9rem 0 #e0b65d, 1.8rem 0 #7ab28b;
+      pointer-events: none;
+    }
+
+    &.line-numbers-mode .line-numbers {
+      top: var(--devtrail-code-header-height);
+    }
+
+    pre code {
+      white-space: pre;
+    }
+
+    .vp-copy-code-button {
+      top: 0.55rem;
+      right: 0.65rem;
+      width: auto;
+      min-width: 2.65rem;
+      height: 1.8rem;
+      padding-inline: 0.45rem;
+      background: #3d4153;
+      color: #f1f1f5;
+      font-size: 0.78rem;
+      opacity: 1;
+      transition: none;
+
+      &:hover,
+      &:focus-visible,
+      &.copied {
+        background: #50556b;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #aab7dc;
+        outline-offset: 2px;
+      }
+
+      &::before {
+        content: attr(aria-label);
+        display: inline;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      &.copied::before {
+        content: attr(data-copied);
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      &.copied::after {
+        display: none;
+      }
+    }
+  }
+}

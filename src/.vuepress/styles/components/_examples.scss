@@ -1,0 +1,30 @@
+// 终端输出与依赖缩进的示意图使用中性样式，保留换行与列对齐。
+#markdown-content {
+  .devtrail-example-output,
+  .devtrail-structure-diagram > pre {
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--vp-c-bg-soft);
+    color: var(--vp-c-text);
+    font-family: var(--vp-font-mono);
+    font-size: 0.88em;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .devtrail-example-output samp {
+    font-family: inherit;
+  }
+
+  .devtrail-structure-diagram {
+    margin: 1rem 0;
+    text-align: start;
+
+    > pre {
+      margin: 0;
+    }
+  }
+}
