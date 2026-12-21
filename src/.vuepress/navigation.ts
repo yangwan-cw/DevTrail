@@ -8,6 +8,7 @@ export const navigation = [
         text: "基础",
         children: [
           { text: "知识库", link: "/articles/" },
+          { text: "仿真", link: "/articles/simulation/" },
           { text: "算法与数据结构", link: "/algorithms/" },
           { text: "计算机基础", link: "/engineering-practice/computer-network/" },
           { text: "编程语言", link: "/articles/rust/" },
@@ -62,6 +63,14 @@ export const navigation = [
     text: "源码探索",
     activeMatch: "^/(source/|articles/frontend/browser\\.html$)",
     children: [
+      {
+        text: "操作系统内核",
+        children: [
+          { text: "xv6", link: "/source/xv6.html" },
+          { text: "MINIX 3", link: "/source/minix.html" },
+          { text: "Linux Kernel", link: "/source/linux-kernel.html" },
+        ],
+      },
       {
         text: "浏览器与网络",
         children: [

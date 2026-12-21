@@ -37,14 +37,13 @@
 .devtrail-nav-panel {
   position: absolute;
   inset-block-start: calc(100% + 0.45rem);
-  inset-inline: 0;
+  inset-inline-end: 1rem;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   width: min(47rem, calc(100vw - 2rem));
   max-height: calc(100dvh - var(--navbar-height) - 1rem);
   overflow: auto;
-  margin-inline: auto;
   padding: 1.35rem clamp(1rem, 2vw, 1.65rem);
   border: 1px solid var(--vp-c-border);
   border-radius: 1rem;

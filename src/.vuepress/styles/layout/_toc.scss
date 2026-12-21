@@ -1,4 +1,3 @@
-// 右侧章节栏：改成标题分隔线 + 层级项目符号的目录样式。
 @media (min-width: 1440px) {
   #toc {
     border: 1px solid color-mix(in srgb, var(--vp-c-border) 52%, transparent);
@@ -21,7 +20,8 @@
     padding: 0.65rem 0.9rem 0.9rem;
   }
 
-  .vp-toc-wrapper > .vp-toc-list {
+  .vp-toc-wrapper .vp-toc-list {
+    list-style: none;
     padding-inline-start: 0;
   }
 
@@ -31,6 +31,7 @@
   }
 
   .vp-toc-item {
+    list-style: none;
     height: auto;
     min-height: 1.65rem;
     padding: 0;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import {computed, ref} from "vue";
 
 const example = [
   "location = /health",
@@ -43,14 +43,14 @@ const result = computed(() => {
           throw new Error(`第 ${index + 1} 行的正则无法在浏览器中运行。`);
         }
       }
-      rules.push({ modifier, pattern, matcher, line });
+      rules.push({modifier, pattern, matcher, line});
     }
   } catch (error) {
-    return { path, error: (error as Error).message, steps: [], winner: "" };
+    return {path, error: (error as Error).message, steps: [], winner: ""};
   }
 
   const steps: string[] = [];
-  const finish = (winner = "") => ({ path, error: "", steps, winner });
+  const finish = (winner = "") => ({path, error: "", steps, winner});
   const exact = rules.find((rule) => rule.modifier === "=" && rule.pattern === path);
   if (exact) {
     steps.push("精确匹配成功，结束搜索。");
@@ -59,8 +59,8 @@ const result = computed(() => {
   steps.push("没有精确匹配。");
 
   const prefixes = rules
-    .filter((rule) => !rule.matcher && rule.modifier !== "=" && path.startsWith(rule.pattern))
-    .sort((left, right) => right.pattern.length - left.pattern.length);
+      .filter((rule) => !rule.matcher && rule.modifier !== "=" && path.startsWith(rule.pattern))
+      .sort((left, right) => right.pattern.length - left.pattern.length);
   const longest = prefixes[0];
   if (longest) {
     steps.push(`匹配的前缀（从长到短）：${prefixes.map((rule) => rule.pattern).join("、")}。`);
@@ -95,9 +95,10 @@ const result = computed(() => {
 
     <label class="field">
       <span>Location 规则</span>
-      <textarea v-model="rulesText" rows="7" spellcheck="false" maxlength="3000" />
+      <textarea v-model="rulesText" rows="7" spellcheck="false" maxlength="3000"/>
     </label>
-    <p class="note">每行写一条 <code>location</code> 声明，省略花括号和处理指令。使用已规范化的路径，查询参数会自动忽略。模拟器只比较同层规则，正则使用浏览器语法，实际 Nginx 使用 PCRE。</p>
+    <p class="note">每行写一条 <code>location</code> 声明，省略花括号和处理指令。使用已规范化的路径，查询参数会自动忽略。模拟器只比较同层规则，正则使用浏览器语法，实际
+      Nginx 使用 PCRE。</p>
     <button type="button" @click="rulesText = example; request = cases[0]">恢复示例</button>
 
     <div class="output" aria-live="polite">
@@ -122,8 +123,16 @@ const result = computed(() => {
   background: var(--vp-c-bg-alt, transparent);
 }
 
-.field { display: grid; gap: 0.4rem; font-weight: 600; }
-.field span { display: block; }
+.field {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.field span {
+  display: block;
+}
+
 input, textarea, button {
   box-sizing: border-box;
   padding: 0.4rem 0.65rem;
@@ -132,12 +141,46 @@ input, textarea, button {
   background: var(--vp-c-bg, transparent);
   color: inherit;
 }
-input, textarea { width: 100%; font: 0.9rem/1.55 ui-monospace, monospace; }
-textarea { resize: vertical; }
-button { font: inherit; font-size: 0.85rem; cursor: pointer; overflow-wrap: anywhere; }
-button:hover { border-color: var(--vp-c-accent, #487ab2); }
-.examples { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 1rem; }
-.note { font-size: 0.88rem; }
-.output { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--vp-c-border, #7894b6); overflow-wrap: anywhere; }
-.output p { margin: 0.4rem 0; }
+
+input, textarea {
+  width: 100%;
+  font: 0.9rem/1.55 ui-monospace, monospace;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+button:hover {
+  border-color: var(--vp-c-accent, #487ab2);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.note {
+  font-size: 0.88rem;
+}
+
+.output {
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--vp-c-border, #7894b6);
+  overflow-wrap: anywhere;
+}
+
+.output p {
+  margin: 0.4rem 0;
+}
 </style>

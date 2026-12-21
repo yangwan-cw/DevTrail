@@ -1,7 +1,7 @@
-// 桌面文档布局：左侧边栏贴左，右侧章节栏贴右，正文填满中间区域。
 @media (min-width: 1440px) {
   :root {
-    --devtrail-page-gap: 20rem;
+    --devtrail-page-gap: clamp(1.5rem, 3vw, 4rem);
+    --devtrail-doc-width: 72rem;
     --devtrail-toc-width: 15rem;
     --devtrail-toolbar-width: 3.25rem;
     --content-width: 100%;
@@ -23,13 +23,14 @@
     );
   }
 
+  .theme-container:not(.no-sidebar):not(.sidebar-collapsed) .vp-page-title,
   .theme-container:not(.no-sidebar):not(.sidebar-collapsed) [vp-content]:not(.custom),
   .theme-container:not(.no-sidebar):not(.sidebar-collapsed) .vp-page-nav,
   .theme-container:not(.no-sidebar):not(.sidebar-collapsed) [vp-comment] {
     box-sizing: border-box;
     width: 100%;
-    max-width: none;
-    margin-inline: 0;
+    max-width: var(--devtrail-doc-width);
+    margin-inline: auto;
   }
 
   .theme-container.has-toc .vp-toc-placeholder {

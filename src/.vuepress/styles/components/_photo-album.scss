@@ -1,6 +1,6 @@
 .devtrail-photo-page {
-  --content-width: 1080px;
-  --wide-content-width: 1080px;
+   --content-width: 1080px;
+   --wide-content-width: 1080px;
 
   .vp-page-title {
     display: none;
@@ -12,10 +12,10 @@
   }
 }
 
-.devtrail-photo-album {
-  --devtrail-photo-accent: var(--vp-c-accent);
+.devtrail-photo-album {   --devtrail-photo-accent: var(--vp-c-accent);
   --devtrail-photo-border: var(--vp-c-border);
   --devtrail-photo-muted: var(--vp-c-text-mute);
+
   overflow: hidden;
   border: 1px solid var(--devtrail-photo-border);
   border-radius: 20px;

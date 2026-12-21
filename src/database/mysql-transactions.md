@@ -1,9 +1,24 @@
 ---
-title: MySQL 事务：ACID、并发问题与事务隔离机制
+title: MySQL 事务与锁
 icon: database
 ---
 
-# MySQL 事务：ACID、并发问题与事务隔离机制
+# MySQL 事务与锁
+
+## 事务与锁知识导览
+
+| 知识分类 | 学习内容 | 要解决的问题 |
+| --- | --- | --- |
+| 事务基础 | ACID、事务生命周期 | 从开始到提交或回滚，哪些修改属于同一笔交易？ |
+| 并发问题 | 脏读、不可重复读、幻读、更新丢失 | 两个请求交错执行时，读到的值和最终写入的值如何变化？ |
+| 隔离级别 | RU、RC、RR、Serializable | 同一事务的两次查询能否看见其他事务的新提交？ |
+| MVCC | Read View、版本链、Undo Log | 当前版本不可见时，如何找到可读的历史版本？ |
+| 锁类型 | 共享锁、排他锁 | 两个事务同时访问一条记录时，谁需要等待？ |
+| 锁粒度 | 行锁、表锁、意向锁 | 表级操作如何判断表内是否存在冲突的行锁？ |
+| InnoDB 锁 | Record Lock、Gap Lock、Next-Key Lock | 锁住的是索引记录、插入间隙，还是两者？ |
+| 特殊锁 | MDL、AUTO-INC Lock | 为什么改表或批量插入会等待？ |
+| 死锁 | 产生原理、检测机制、排查方法 | 如何找出循环等待的事务并安全重试？ |
+| 并发控制 | 乐观锁、悲观锁 | 何时检查版本，何时提前锁定记录？ |
 
 ## 为什么需要事务？从一笔转账开始
 
@@ -11,7 +26,7 @@ Alice 向 Bob 转 100 元，需要扣减 Alice 余额、增加 Bob 余额、记�
 
 事务还要处理并发：两次扣款可能同时读取余额，不能因为每个请求内部用了事务，就假定它们之间不会相互覆盖。**事务边界、隔离级别、锁和业务约束需要共同设计。**
 
-本章以 MySQL 8.0 / 8.4 的 InnoDB 为对象，连接[锁机制](./mysql-locks.md)和 [MVCC](./mysql-mvcc.md)两章。普通 InnoDB 持久表是实验对象，不能把这里的回滚结论直接套到非事务表或任意 DDL。
+本章以 MySQL 8.0 / 8.4 的 InnoDB 为对象。普通 InnoDB 持久表是实验对象，不能把这里的回滚结论直接套到非事务表或任意 DDL。
 
 ## 事务的基本概念与 ACID
 
@@ -183,7 +198,7 @@ SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 
 按 RC 实验的顺序，仅将 A 的隔离级别改成 REPEATABLE READ。A 首读 100，B 提交 200 后，A 普通 SELECT 仍读 100；A 完整 ROLLBACK 后新开事务读取，才读到 200。
 
-**普通 START TRANSACTION 通常不是快照创建时刻，第一次一致性读才是。** 如果 A 先 START、B 提交、A 才第一次普通 SELECT，A 会在该时刻建立快照，读到 200。更多逐步实验见 [MVCC 章节](./mysql-mvcc.md)。
+**普通 START TRANSACTION 通常不是快照创建时刻，第一次一致性读才是。** 如果 A 先 START、B 提交、A 才第一次普通 SELECT，A 会在该时刻建立快照，读到 200。
 
 ## 幻读、范围与 Serializable 实验
 
@@ -220,7 +235,7 @@ SELECT id, balance FROM accounts WHERE id=1 FOR UPDATE;
 ROLLBACK;
 ```
 
-锁定必须有持续的事务边界。若查询以独立自动提交语句结束，再发 UPDATE 时原锁通常已不再保护后续逻辑。索引与范围对加锁影响详见[锁机制](./mysql-locks.md)。
+锁定必须有持续的事务边界。若查询以独立自动提交语句结束，再发 UPDATE 时原锁通常已不再保护后续逻辑。
 
 ## Undo、Redo 与提交回滚
 
@@ -304,6 +319,39 @@ public class TransferService {
 
 隔离级别设置通常只在新建事务时生效，参与已有事务不能想当然覆盖它。方法可见性与代理类型也有关，入门示例使用外部代理调用的 public 方法。新 Spring 版本允许配置更广的全局回滚策略，实际以项目配置为准。参见 [Spring 官方事务注解说明](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)。
 
+## 特殊锁：MDL 与 AUTO-INC Lock
+
+一个事务查询账户表后迟迟没有结束，即使只是普通 SELECT，也可能持有表的元数据锁（MDL），使另一个会话的 ALTER TABLE 等待。此时应检查 `performance_schema.metadata_locks` 中的持有者与等待者，单看行锁可能找不到原因。
+
+AUTO-INC Lock 用于协调自增值分配。其行为取决于 `innodb_autoinc_lock_mode` 和插入方式。以 MySQL 8.4 为例，默认模式 2 允许并发语句交错分配编号，不使用表级 AUTO-INC 锁。模式 1 下，事先无法确定行数的 INSERT ... SELECT 等批量插入会持有这种表级锁直到语句结束。事务回滚也可能留下编号空洞，因此不能根据自增值是否连续判断业务记录是否丢失。详见 [InnoDB 锁机制](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)。
+
+## 乐观锁与悲观锁
+
+假设独立示例表 `wallet` 以 id 为主键，balance 表示余额，version 是非空整数版本号。两个请求都读到版本 7，各自准备扣减 100 元。
+
+**乐观锁**在写入时校验之前读到的版本。所有修改余额的路径都要遵守同一版本更新规则。
+
+```sql
+UPDATE wallet
+SET balance = balance - 100, version = version + 1
+WHERE id = 1 AND version = 7 AND balance >= 100;
+```
+
+第一个请求提交后，版本变为 8。第二个请求继续使用版本 7 会影响 0 行。应用要重新读取并区分版本冲突、余额不足和账户不存在，再决定是否重试。
+
+**悲观锁**在事务内先锁定账户，再根据当前余额处理后续步骤。
+
+```sql
+START TRANSACTION;
+SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
+UPDATE wallet
+SET balance = balance - 100, version = version + 1
+WHERE id = 1 AND balance >= 100;
+-- 应用检查影响行数，成功才提交，否则回滚
+```
+
+同一连接执行完检查后，成功执行 `COMMIT`，失败执行 `ROLLBACK`。如果转账需要锁两个账户，所有请求按相同的账户 ID 顺序加锁，可以减少相互等待形成死锁的机会。
+
 ## 综合案例与经典面试题
 
 | 问题 | 判断要点 |
@@ -318,4 +366,4 @@ public class TransferService {
 
 完成实验后，在 A、B 分别执行 `ROLLBACK; SET SESSION autocommit=1; SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;`。账户或其他表的已提交实验改动需要单独重置；不要以为别的连接回滚会撤销已经提交的事务。
 
-上一章：[子查询与 CTE](./mysql-subqueries.md)。下一章：[MySQL 锁机制](./mysql-locks.md)。
+上一章：[索引原理](./mysql-indexes.md)。下一章：[日志与持久化](./mysql-logs.md)。

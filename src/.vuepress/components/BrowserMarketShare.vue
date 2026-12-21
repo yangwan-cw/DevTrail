@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 // 第三方脚本放在独立 iframe 中，避免进入 Vue 模板或影响文档页面。
 const chartDocument = `<!doctype html>
 <html lang="zh-CN">
@@ -12,18 +12,18 @@ const chartDocument = `<!doctype html>
 </script>
 
 <template>
-  <section class="devtrail-browser-market-share" aria-label="全球浏览器市场份额图表">
+  <section aria-label="全球浏览器市场份额图表" class="devtrail-browser-market-share">
     <div class="devtrail-browser-market-share__scroll">
       <iframe
-          title="StatCounter 全球浏览器市场份额，2026 年 9 月"
           :srcdoc="chartDocument"
-          sandbox="allow-scripts"
-          loading="lazy"
           class="devtrail-browser-market-share__frame"
+          loading="lazy"
+          sandbox="allow-scripts"
+          title="StatCounter 全球浏览器市场份额，2026 年 9 月"
       ></iframe>
     </div>
-    <p>数据来源：<a href="https://gs.statcounter.com/browser-market-share#monthly-202609-202609-bar" target="_blank"
-                   rel="noopener noreferrer">StatCounter · 全球浏览器市场份额（2026 年 9 月）</a>。若图表未加载，可打开来源查看。
+    <p>数据来源：<a href="https://gs.statcounter.com/browser-market-share#monthly-202609-202609-bar" rel="noopener noreferrer"
+                   target="_blank">StatCounter · 全球浏览器市场份额（2026 年 9 月）</a>。若图表未加载，可打开来源查看。
     </p>
   </section>
 </template>

@@ -19,9 +19,14 @@ icon: database
 - [常见函数与窗口函数](./mysql-functions.md)
 - [连接查询：JOIN 与多表关联](./mysql-join.md)
 - [子查询与 CTE](./mysql-subqueries.md)
-- [事务：ACID 与隔离级别](./mysql-transactions.md)
-- [锁机制与并发控制](./mysql-locks.md)
-- [MVCC 与一致性读](./mysql-mvcc.md)
+- [MySQL 内部架构](./mysql-architecture.md)
+- [索引原理](./mysql-indexes.md)
+- [事务与锁](./mysql-transactions.md)
+- [日志与持久化](./mysql-logs.md)
+- [SQL 性能优化](./mysql-performance.md)
+- [MySQL 主从复制](./mysql-replication.md)
+- [MySQL 高可用架构](./mysql-ha.md)
+- [分库分表与分布式数据库](./mysql-sharding.md)
 
 示例以 MySQL 8.4 LTS 为基准，Ubuntu 系统软件源提供的版本可能不同，请先执行 `SELECT VERSION();` 确认。
 

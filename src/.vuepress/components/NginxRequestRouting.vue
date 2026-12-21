@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import {ref} from "vue";
 
 const host = ref("api.example.com");
 </script>
@@ -40,7 +40,8 @@ const host = ref("api.example.com");
           <strong>在选定站点内处理路径</strong>
           <code v-if="host === 'api.example.com'">location / → proxy_pass http://backend</code>
           <code v-else>return 404</code>
-          <p v-if="host === 'api.example.com'">API 站点的 <code>location /</code> 匹配 <code>/users</code>，上游收到 <code>/users</code>。</p>
+          <p v-if="host === 'api.example.com'">API 站点的 <code>location /</code> 匹配 <code>/users</code>，上游收到
+            <code>/users</code>。</p>
           <p v-else>本例的默认站点直接返回 404，请求在进入路径匹配前结束。</p>
         </div>
       </li>
@@ -68,7 +69,9 @@ const host = ref("api.example.com");
   --routing-ink: #edf4ff;
 }
 
-figcaption { font-weight: 700; }
+figcaption {
+  font-weight: 700;
+}
 
 .request {
   display: flex;
@@ -98,7 +101,9 @@ select {
   list-style: none;
 }
 
-.steps li { position: relative; }
+.steps li {
+  position: relative;
+}
 
 .steps li + li::before {
   position: absolute;
@@ -116,11 +121,21 @@ select {
   overflow-wrap: anywhere;
 }
 
-.step > strong { display: block; margin-bottom: 0.45rem; }
-.step p { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.step > strong {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.step p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
 
 @media (max-width: 800px) {
-  .steps { grid-template-columns: 1fr; }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
   .steps li + li::before {
     inset-inline-start: 0.85rem;
     top: -1.55rem;
@@ -129,7 +144,10 @@ select {
 }
 
 @container (max-width: 660px) {
-  .steps { grid-template-columns: 1fr; }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
   .steps li + li::before {
     inset-inline-start: 0.85rem;
     top: -1.55rem;

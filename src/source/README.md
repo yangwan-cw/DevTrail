@@ -27,3 +27,9 @@ icon: file-code-2
 15. [Kubernetes](kubernetes.md)
 16. [Tokio](tokio.md)
 17. [Tauri](tauri.md)
+
+## 操作系统内核
+
+- [xv6](xv6.md)
+- [MINIX 3](minix.md)
+- [Linux Kernel](linux-kernel.md)

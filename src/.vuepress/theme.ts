@@ -11,8 +11,6 @@ export default hopeTheme({
     name: "DevTrail",
   },
 
-  logo: "https://dev-trail-1321525377.cos.ap-guangzhou.myqcloud.com/devtrail-logo.svg",
-
   docsDir: "src",
 
   navbar,
@@ -53,6 +51,7 @@ export default hopeTheme({
     imgLazyload: true,
     imgSize: true,
     mark: true,
+    math: { type: "katex" },
     mermaid: true,
     tabs: true,
     tasklist: true,
