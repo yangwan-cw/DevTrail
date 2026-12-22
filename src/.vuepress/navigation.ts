@@ -8,7 +8,6 @@ export const navigation = [
         text: "基础",
         children: [
           { text: "知识库", link: "/articles/" },
-          { text: "仿真", link: "/articles/simulation/" },
           { text: "算法与数据结构", link: "/algorithms/" },
           { text: "计算机基础", link: "/engineering-practice/computer-network/" },
           { text: "编程语言", link: "/articles/rust/" },

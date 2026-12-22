@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="单体架构">
+    <mxGraphModel pageWidth="880" pageHeight="570">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" vertex="1" value="浏览器" style="rounded=1;arcSize=16;fillColor=#163354;strokeColor=#163354;strokeWidth=2;fontSize=21;fontStyle=1;fontColor=white;">
+          <mxGeometry x="332" y="20" width="216" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" vertex="1" value="" style="rounded=1;arcSize=16;fillColor=#f1f6ff;strokeColor=#7196cd;strokeWidth=2;fontSize=19;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="26" y="133" width="828" height="302" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="app" vertex="1" value="单体应用" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=23;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="27" y="16" width="108" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" parent="app" vertex="1" value="统一构建与部署  ·  单个 JVM 进程" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=18;fontStyle=0;fontColor=#355c91;">
+          <mxGeometry x="466" y="16" width="336" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="app" vertex="1" value="请求入口（Controller）" style="rounded=1;arcSize=16;fillColor=white;strokeColor=#aac1e0;strokeWidth=2;fontSize=19;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="42" y="65" width="744" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="app" vertex="1" value="订单模块" style="rounded=1;arcSize=16;fillColor=#2359a2;strokeColor=#2359a2;strokeWidth=2;fontSize=21;fontStyle=1;fontColor=white;">
+          <mxGeometry x="328" y="160" width="172" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="app" vertex="1" value="用户模块" style="rounded=1;arcSize=16;fillColor=white;strokeColor=#799dcb;strokeWidth=2;fontSize=21;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="42" y="160" width="172" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="product" parent="app" vertex="1" value="商品模块" style="rounded=1;arcSize=16;fillColor=white;strokeColor=#799dcb;strokeWidth=2;fontSize=21;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="614" y="160" width="172" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="app" vertex="1" value="数据访问层（Repository）" style="rounded=1;arcSize=16;fillColor=#dae7fa;strokeColor=none;strokeWidth=2;fontSize=17;fontStyle=1;fontColor=#163354;">
+          <mxGeometry x="42" y="251" width="744" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" vertex="1" value="业务数据库" style="rounded=1;arcSize=16;fillColor=#def5ef;strokeColor=#329582;strokeWidth=2;fontSize=21;fontStyle=1;fontColor=#105f54;">
+          <mxGeometry x="332" y="495" width="216" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="client-api" parent="1" source="client" target="api" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-order" parent="1" source="api" target="order" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-repo" parent="1" source="order" target="repo" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-db" parent="1" source="repo" target="db" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-user" parent="1" source="order" target="user" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-product" parent="1" source="order" target="product" edge="1" style="endArrow=block;strokeColor=#45638a;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="http" parent="1" vertex="1" value="HTTP 下单请求" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=16;fontStyle=0;fontColor=#38567d;">
+          <mxGeometry x="450" y="87" width="144" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="left" parent="app" vertex="1" value="本地调用" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=16;fontStyle=0;fontColor=#38567d;">
+          <mxGeometry x="216" y="159" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="right" parent="app" vertex="1" value="本地调用" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=16;fontStyle=0;fontColor=#38567d;">
+          <mxGeometry x="502" y="159" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" parent="1" vertex="1" value="SQL 读写" style="rounded=1;arcSize=16;fillColor=none;strokeColor=none;strokeWidth=2;fontSize=16;fontStyle=0;fontColor=#38567d;">
+          <mxGeometry x="445" y="452" width="144" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -56,7 +56,6 @@ export default sidebar({
         { text: "Tauri", link: "tauri" },
     ],
     "/articles/": [
-        { text: "仿真", link: "/articles/simulation/" },
         {
             text: "前端",
             prefix: "frontend/",
@@ -324,107 +323,670 @@ export default sidebar({
                     "expanded": false,
                     "children": [
                         {
-                            "text": "计算机网络定义与分类（LAN、WAN、MAN、PAN）",
-                            "link": "/engineering-practice/computer-network/16-01.html"
+                            "text": "计算机网络概述",
+                            "link": "/engineering-practice/computer-network/fundamentals/network-types.html"
                         },
                         {
-                            "text": "互联网、内网、外网、专网、VPN、SD-WAN",
-                            "link": "/engineering-practice/computer-network/16-02.html"
+                            "text": "网络的发展与组成",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "互联网、内网、外网、专网、VPN、SD-WAN",
+                                    "link": "/engineering-practice/computer-network/fundamentals/private-networks.html"
+                                },
+                                {
+                                    "text": "客户端/服务器（C/S）、浏览器/服务器（B/S）",
+                                    "link": "/engineering-practice/computer-network/fundamentals/client-server-models.html"
+                                },
+                                {
+                                    "text": "单播、广播、多播、任播",
+                                    "link": "/engineering-practice/computer-network/fundamentals/delivery-modes.html"
+                                },
+                                {
+                                    "text": "电路交换、报文交换、分组交换",
+                                    "link": "/engineering-practice/computer-network/fundamentals/switching-methods.html"
+                                },
+                                {
+                                    "text": "带宽、吞吐量、时延、抖动、丢包率",
+                                    "link": "/engineering-practice/computer-network/fundamentals/performance-metrics.html"
+                                },
+                                {
+                                    "text": "RTT、BDP、MTU、MSS、QoS",
+                                    "link": "/engineering-practice/computer-network/fundamentals/rtt-bdp-mtu-mss-qos.html"
+                                },
+                                {
+                                    "text": "网络拓扑：星型、环型、总线、网状",
+                                    "link": "/engineering-practice/computer-network/fundamentals/topologies.html"
+                                },
+                                {
+                                    "text": "标准组织：IEEE、IETF、RFC、ISO",
+                                    "link": "/engineering-practice/computer-network/fundamentals/standards.html"
+                                }
+                            ]
                         },
                         {
-                            "text": "客户端/服务器（C/S）、浏览器/服务器（B/S）",
-                            "link": "/engineering-practice/computer-network/16-03.html"
+                            "text": "OSI 七层模型",
+                            "link": "/engineering-practice/computer-network/fundamentals/osi-model.html"
                         },
                         {
-                            "text": "OSI 七层模型及各层职责",
-                            "link": "/engineering-practice/computer-network/16-04.html"
+                            "text": "TCP/IP 四层模型",
+                            "link": "/engineering-practice/computer-network/fundamentals/tcp-ip-model.html"
                         },
                         {
-                            "text": "TCP/IP 四层模型和五层教学模型",
-                            "link": "/engineering-practice/computer-network/16-05.html"
-                        },
-                        {
-                            "text": "协议、接口、服务、封装与解封装",
-                            "link": "/engineering-practice/computer-network/16-06.html"
-                        },
-                        {
-                            "text": "单播、广播、多播、任播",
-                            "link": "/engineering-practice/computer-network/16-07.html"
-                        },
-                        {
-                            "text": "电路交换、报文交换、分组交换",
-                            "link": "/engineering-practice/computer-network/16-08.html"
-                        },
-                        {
-                            "text": "带宽、吞吐量、时延、抖动、丢包率",
-                            "link": "/engineering-practice/computer-network/16-09.html"
-                        },
-                        {
-                            "text": "RTT、BDP、MTU、MSS、QoS",
-                            "link": "/engineering-practice/computer-network/16-10.html"
-                        },
-                        {
-                            "text": "网络拓扑：星型、环型、总线、网状",
-                            "link": "/engineering-practice/computer-network/16-11.html"
-                        },
-                        {
-                            "text": "标准组织：IEEE、IETF、RFC、ISO",
-                            "link": "/engineering-practice/computer-network/16-12.html"
+                            "text": "数据封装与解封装",
+                            "link": "/engineering-practice/computer-network/fundamentals/encapsulation.html"
                         }
                     ]
                 },
                 {
-                    "text": "物理层",
+                    "text": "网络是怎样工作的",
                     "collapsible": true,
                     "expanded": false,
                     "children": [
                         {
-                            "text": "比特、波特、码元、信道与频谱",
-                            "link": "/engineering-practice/computer-network/17-01.html"
+                            "text": "浏览器生成 HTTP 请求",
+                            "link": "/engineering-practice/computer-network/application-layer/overview.html#生成-http-请求消息"
                         },
                         {
-                            "text": "模拟信号与数字信号",
-                            "link": "/engineering-practice/computer-network/17-02.html"
+                            "text": "IP 地址与子网掩码",
+                            "link": "/engineering-practice/computer-network/application-layer/overview.html#简单讲讲-ip"
                         },
                         {
-                            "text": "单工、半双工、全双工通信",
-                            "link": "/engineering-practice/computer-network/17-03.html"
+                            "text": "DNS 域名解析",
+                            "link": "/engineering-practice/computer-network/application-layer/overview.html#dns-域名解析"
                         },
                         {
-                            "text": "双绞线、同轴电缆、单模/多模光纤",
-                            "link": "/engineering-practice/computer-network/17-04.html"
+                            "text": "委托协议栈收发数据",
+                            "link": "/engineering-practice/computer-network/application-layer/overview.html#委托操作系统协议栈发送消息"
                         },
                         {
-                            "text": "RJ45、SFP、SFP+、QSFP 光模块",
-                            "link": "/engineering-practice/computer-network/17-05.html"
+                            "text": "Socket 网络通信",
+                            "link": "/engineering-practice/computer-network/request-flow/sockets.html"
                         },
                         {
-                            "text": "网卡、网口速率与自动协商",
-                            "link": "/engineering-practice/computer-network/17-06.html"
+                            "text": "TCP 连接的建立，传输，断开",
+                            "link": "/engineering-practice/computer-network/request-flow/tcp-lifecycle.html"
                         },
                         {
-                            "text": "曼彻斯特编码、线路编码",
-                            "link": "/engineering-practice/computer-network/17-07.html"
+                            "text": "协议栈与网络包的收发",
+                            "link": "/engineering-practice/computer-network/request-flow/protocol-stack.html"
                         },
                         {
-                            "text": "调制与解调、复用与解复用",
-                            "link": "/engineering-practice/computer-network/17-08.html"
+                            "text": "IP 与以太网的数据传输",
+                            "link": "/engineering-practice/computer-network/request-flow/ip-and-ethernet.html"
                         },
                         {
-                            "text": "FDM、TDM、WDM、CDM",
-                            "link": "/engineering-practice/computer-network/17-09.html"
+                            "text": "网卡与网络设备驱动",
+                            "link": "/engineering-practice/computer-network/request-flow/nic-drivers.html"
                         },
                         {
-                            "text": "奈奎斯特定理、香农定理",
-                            "link": "/engineering-practice/computer-network/17-10.html"
+                            "text": "交换机与路由器转发",
+                            "link": "/engineering-practice/computer-network/request-flow/packet-forwarding.html"
                         },
                         {
-                            "text": "误码率、信噪比、链路预算",
-                            "link": "/engineering-practice/computer-network/17-11.html"
+                            "text": "服务器接收与响应",
+                            "link": "/engineering-practice/computer-network/request-flow/server-response.html"
+                        }
+                    ]
+                },
+                {
+                    "text": "应用层",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "应用层概述",
+                            "link": "/engineering-practice/computer-network/application-layer/overview.html"
                         },
                         {
-                            "text": "PoE、链路聚合基础",
-                            "link": "/engineering-practice/computer-network/17-12.html"
+                            "text": "DNS 域名系统",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "DNS 的作用与体系结构",
+                                    "link": "/engineering-practice/computer-network/application-layer/dns/architecture.html"
+                                },
+                                {
+                                    "text": "递归查询与迭代查询",
+                                    "link": "/engineering-practice/computer-network/application-layer/dns/resolution.html"
+                                },
+                                {
+                                    "text": "DNS 记录类型",
+                                    "link": "/engineering-practice/computer-network/application-layer/dns/records.html"
+                                },
+                                {
+                                    "text": "TTL 与 DNS 缓存",
+                                    "link": "/engineering-practice/computer-network/application-layer/dns/ttl-and-cache.html"
+                                },
+                                {
+                                    "text": "DNS 分流与故障排查",
+                                    "link": "/engineering-practice/computer-network/application-layer/dns/split-dns-and-troubleshooting.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "HTTP 与 HTTPS",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "URI、URL 与资源定位",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/uri-and-url.html"
+                                },
+                                {
+                                    "text": "HTTP 请求与响应消息",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/messages.html"
+                                },
+                                {
+                                    "text": "HTTP 请求方法",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/methods.html"
+                                },
+                                {
+                                    "text": "HTTP 状态码",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/status-codes.html"
+                                },
+                                {
+                                    "text": "HTTP 请求头与响应头",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/headers.html"
+                                },
+                                {
+                                    "text": "HTTP 协议的发展与演变",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/evolution.html"
+                                },
+                                {
+                                    "text": "Cookie、Session、Token、JWT",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/session-management.html"
+                                },
+                                {
+                                    "text": "HTTP 存在的安全问题",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/security-risks.html"
+                                },
+                                {
+                                    "text": "加密与数字证书",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/encryption-and-certificates.html"
+                                },
+                                {
+                                    "text": "TLS 握手",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/tls-handshake.html"
+                                },
+                                {
+                                    "text": "证书链与信任机制",
+                                    "link": "/engineering-practice/computer-network/application-layer/http/certificate-chain.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "DHCP 动态主机配置协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "DHCP 工作原理",
+                                    "link": "/engineering-practice/computer-network/application-layer/dhcp/overview.html"
+                                },
+                                {
+                                    "text": "DORA 流程与租约机制",
+                                    "link": "/engineering-practice/computer-network/application-layer/dhcp/dora-and-leases.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "文件传输协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "FTP、SFTP、TFTP、SCP",
+                                    "link": "/engineering-practice/computer-network/application-layer/file-transfer.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "远程访问协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "SSH、Telnet、RDP",
+                                    "link": "/engineering-practice/computer-network/application-layer/remote-access.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "电子邮件协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "SMTP、POP3、IMAP",
+                                    "link": "/engineering-practice/computer-network/application-layer/email.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "网络管理与基础服务",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "NTP、SNMP、Syslog",
+                                    "link": "/engineering-practice/computer-network/application-layer/ntp-snmp-syslog.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "应用通信技术",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "WebSocket、SSE",
+                                    "link": "/engineering-practice/computer-network/application-layer/websocket-and-sse.html"
+                                },
+                                {
+                                    "text": "gRPC、REST API",
+                                    "link": "/engineering-practice/computer-network/application-layer/grpc-and-rest.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "网络文件共享协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "NFS、SMB/CIFS",
+                                    "link": "/engineering-practice/computer-network/application-layer/network-file-systems.html"
+                                },
+                                {
+                                    "text": "NFSv3、NFSv4 协议区别",
+                                    "link": "/engineering-practice/computer-network/storage/nfs-versions.html"
+                                },
+                                {
+                                    "text": "SMB/CIFS、Windows 共享映射",
+                                    "link": "/engineering-practice/computer-network/storage/smb-shares.html"
+                                },
+                                {
+                                    "text": "POSIX ACL、NFSv4 ACL、SMB 权限",
+                                    "link": "/engineering-practice/computer-network/storage/access-control.html"
+                                },
+                                {
+                                    "text": "NFS 挂载参数与超时",
+                                    "link": "/engineering-practice/computer-network/storage/nfs-mount-options.html"
+                                },
+                                {
+                                    "text": "跨 Linux/Windows 文件共享",
+                                    "link": "/engineering-practice/computer-network/storage/cross-platform-sharing.html"
+                                },
+                                {
+                                    "text": "TCP 445、NFS 2049 等端口",
+                                    "link": "/engineering-practice/computer-network/storage/ports.html"
+                                },
+                                {
+                                    "text": "NAS、SAN、DAS 存储架构",
+                                    "link": "/engineering-practice/computer-network/storage/nas-san-das.html"
+                                },
+                                {
+                                    "text": "iSCSI、Fibre Channel、NVMe-oF",
+                                    "link": "/engineering-practice/computer-network/storage/block-storage-protocols.html"
+                                },
+                                {
+                                    "text": "吞吐、IOPS、随机读写与时延",
+                                    "link": "/engineering-practice/computer-network/storage/iops-and-latency.html"
+                                },
+                                {
+                                    "text": "4K 随机读取和大文件顺序读取区别",
+                                    "link": "/engineering-practice/computer-network/storage/random-vs-sequential-io.html"
+                                },
+                                {
+                                    "text": "网络存储并发、缓存和锁",
+                                    "link": "/engineering-practice/computer-network/storage/concurrency-and-locking.html"
+                                },
+                                {
+                                    "text": "存储链路故障、权限故障定位",
+                                    "link": "/engineering-practice/computer-network/storage/troubleshooting.html"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "text": "传输层",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "传输层概述",
+                            "link": "/engineering-practice/computer-network/transport-layer/tcp-vs-udp.html"
+                        },
+                        {
+                            "text": "端口与 Socket",
+                            "link": "/engineering-practice/computer-network/transport-layer/sockets-and-ports.html"
+                        },
+                        {
+                            "text": "TCP 协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "TCP 三次握手、四次挥手",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-handshake-and-close.html"
+                                },
+                                {
+                                    "text": "TCP 报文头、序列号、确认号",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-header.html"
+                                },
+                                {
+                                    "text": "SYN、ACK、FIN、RST、PSH 标志",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-flags.html"
+                                },
+                                {
+                                    "text": "TCP 状态机：LISTEN、ESTABLISHED、TIME_WAIT 等",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-states.html"
+                                },
+                                {
+                                    "text": "可靠传输、重传机制、RTO",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-retransmission.html"
+                                },
+                                {
+                                    "text": "滑动窗口、流量控制、零窗口",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-flow-control.html"
+                                },
+                                {
+                                    "text": "拥塞控制、慢启动、拥塞避免",
+                                    "link": "/engineering-practice/computer-network/transport-layer/tcp-congestion-control.html"
+                                },
+                                {
+                                    "text": "快重传、快恢复、SACK",
+                                    "link": "/engineering-practice/computer-network/transport-layer/fast-recovery-and-sack.html"
+                                },
+                                {
+                                    "text": "拥塞控制算法 Reno、CUBIC、BBR",
+                                    "link": "/engineering-practice/computer-network/transport-layer/reno-cubic-bbr.html"
+                                },
+                                {
+                                    "text": "延迟 ACK、Nagle、TCP Keepalive",
+                                    "link": "/engineering-practice/computer-network/transport-layer/delayed-ack-nagle-keepalive.html"
+                                },
+                                {
+                                    "text": "粘包与拆包的应用层边界问题",
+                                    "link": "/engineering-practice/computer-network/transport-layer/message-framing.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "UDP 协议",
+                            "link": "/engineering-practice/computer-network/transport-layer/udp.html"
+                        },
+                        {
+                            "text": "QUIC 协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "QUIC、HTTP/3 基础",
+                                    "link": "/engineering-practice/computer-network/transport-layer/quic-and-http3.html"
+                                },
+                                {
+                                    "text": "QUIC、HTTP/3、现代拥塞控制",
+                                    "link": "/engineering-practice/computer-network/advanced/quic-congestion-control.html"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "text": "网络层与 IP 寻址",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "网络层概述",
+                            "link": "/engineering-practice/computer-network/network-layer/overview.html"
+                        },
+                        {
+                            "text": "IPv4",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "IPv4 报文头、TTL、协议号、分片",
+                                    "link": "/engineering-practice/computer-network/network-layer/ipv4-header.html"
+                                },
+                                {
+                                    "text": "公网 IP、私网 IP、环回地址、链路本地地址",
+                                    "link": "/engineering-practice/computer-network/network-layer/ipv4-address-types.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "IPv6",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "IPv6 地址、前缀、SLAAC、DHCPv6",
+                                    "link": "/engineering-practice/computer-network/network-layer/ipv6-addressing.html"
+                                },
+                                {
+                                    "text": "IPv6 ICMPv6、NDP、路由通告 RA",
+                                    "link": "/engineering-practice/computer-network/network-layer/icmpv6-and-ndp.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "子网划分与 CIDR",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "IPv4 地址分类和 CIDR 无类别编址",
+                                    "link": "/engineering-practice/computer-network/network-layer/cidr.html"
+                                },
+                                {
+                                    "text": "子网掩码、网络地址、广播地址",
+                                    "link": "/engineering-practice/computer-network/network-layer/subnet-masks.html"
+                                },
+                                {
+                                    "text": "VLSM、子网划分与地址规划",
+                                    "link": "/engineering-practice/computer-network/network-layer/vlsm.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "ICMP",
+                            "link": "/engineering-practice/computer-network/network-layer/icmp.html"
+                        },
+                        {
+                            "text": "IP 分片与 MTU",
+                            "link": "/engineering-practice/computer-network/availability-and-performance/mtu-black-holes.html"
+                        }
+                    ]
+                },
+                {
+                    "text": "路由与交换",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "ARP 与邻居发现",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "ARP、ARP 缓存、ARP 欺骗",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/arp.html"
+                                },
+                                {
+                                    "text": "ARP 与 IPv6 邻居发现 ND 的区别",
+                                    "link": "/engineering-practice/computer-network/network-layer/arp-vs-ndp.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "交换机工作原理",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "MAC 地址与 MAC 学习",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/mac-learning.html"
+                                },
+                                {
+                                    "text": "交换机转发表（CAM/FDB）",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/forwarding-tables.html"
+                                },
+                                {
+                                    "text": "交换机与集线器区别",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/switches-vs-hubs.html"
+                                },
+                                {
+                                    "text": "ACL 与交换机三层转发",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/layer-3-switching.html"
+                                },
+                                {
+                                    "text": "OpenFlow、可编程交换",
+                                    "link": "/engineering-practice/computer-network/advanced/openflow.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "路由器工作原理",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "路由器工作原理、转发平面与控制平面",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/router-architecture.html"
+                                },
+                                {
+                                    "text": "VXLAN、EVPN 数据中心网络",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/vxlan-and-evpn.html"
+                                },
+                                {
+                                    "text": "MPLS、标签转发与 VPN",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/mpls.html"
+                                },
+                                {
+                                    "text": "IPsec、GRE、IP-in-IP 隧道",
+                                    "link": "/engineering-practice/computer-network/network-layer/ip-tunnels.html"
+                                },
+                                {
+                                    "text": "SDN、控制平面与数据平面分离",
+                                    "link": "/engineering-practice/computer-network/advanced/sdn.html"
+                                },
+                                {
+                                    "text": "SD-WAN、零信任网络接入",
+                                    "link": "/engineering-practice/computer-network/advanced/sd-wan.html"
+                                },
+                                {
+                                    "text": "数据中心 Spine-Leaf 架构",
+                                    "link": "/engineering-practice/computer-network/advanced/spine-leaf.html"
+                                },
+                                {
+                                    "text": "EVPN-VXLAN、云数据中心网络",
+                                    "link": "/engineering-practice/computer-network/advanced/evpn-vxlan.html"
+                                },
+                                {
+                                    "text": "多云网络、VPC、VNet、私网互联",
+                                    "link": "/engineering-practice/computer-network/advanced/multi-cloud.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "路由表",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "默认网关、路由表、最长前缀匹配",
+                                    "link": "/engineering-practice/computer-network/network-layer/longest-prefix-match.html"
+                                },
+                                {
+                                    "text": "静态路由、默认路由、策略路由",
+                                    "link": "/engineering-practice/computer-network/network-layer/static-and-policy-routing.html"
+                                },
+                                {
+                                    "text": "VRF、PBR、ECMP",
+                                    "link": "/engineering-practice/computer-network/network-layer/vrf-pbr-ecmp.html"
+                                },
+                                {
+                                    "text": "直连路由、静态路由、动态路由",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/route-types.html"
+                                },
+                                {
+                                    "text": "ECMP 等价多路径",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/ecmp.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "路由协议",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "RIP 距离矢量路由协议",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/rip.html"
+                                },
+                                {
+                                    "text": "OSPF 链路状态、Area、LSA、邻接关系",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/ospf.html"
+                                },
+                                {
+                                    "text": "IS-IS 路由协议",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/is-is.html"
+                                },
+                                {
+                                    "text": "BGP、AS、eBGP、iBGP、路由属性",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/bgp.html"
+                                },
+                                {
+                                    "text": "路由收敛、路由重分发、路由汇总",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/route-convergence.html"
+                                },
+                                {
+                                    "text": "路由环路及其防范",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/routing-loops.html"
+                                },
+                                {
+                                    "text": "BFD 快速故障检测",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/bfd.html"
+                                },
+                                {
+                                    "text": "VRRP 虚拟网关冗余",
+                                    "link": "/engineering-practice/computer-network/routing-and-switching/vrrp.html"
+                                },
+                                {
+                                    "text": "Anycast、全球流量调度",
+                                    "link": "/engineering-practice/computer-network/advanced/anycast.html"
+                                },
+                                {
+                                    "text": "BGP 路由策略和互联网自治系统",
+                                    "link": "/engineering-practice/computer-network/advanced/bgp-policy.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "VLAN",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "VLAN、802.1Q Tag、Access/Trunk",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/vlan.html"
+                                },
+                                {
+                                    "text": "Native VLAN、QinQ",
+                                    "link": "/engineering-practice/computer-network/data-link-layer/native-vlan-and-qinq.html"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "NAT",
+                            "link": "/engineering-practice/computer-network/network-layer/nat.html"
                         }
                     ]
                 },
@@ -435,323 +997,94 @@ export default sidebar({
                     "children": [
                         {
                             "text": "以太网帧结构、以太类型 EtherType",
-                            "link": "/engineering-practice/computer-network/18-01.html"
-                        },
-                        {
-                            "text": "MAC 地址与 MAC 学习",
-                            "link": "/engineering-practice/computer-network/18-02.html"
-                        },
-                        {
-                            "text": "交换机转发表（CAM/FDB）",
-                            "link": "/engineering-practice/computer-network/18-03.html"
-                        },
-                        {
-                            "text": "交换机与集线器区别",
-                            "link": "/engineering-practice/computer-network/18-04.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/ethernet-frames.html"
                         },
                         {
                             "text": "碰撞域与广播域",
-                            "link": "/engineering-practice/computer-network/18-05.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/collision-and-broadcast-domains.html"
                         },
                         {
                             "text": "CRC 校验与差错检测",
-                            "link": "/engineering-practice/computer-network/18-06.html"
-                        },
-                        {
-                            "text": "ARP、ARP 缓存、ARP 欺骗",
-                            "link": "/engineering-practice/computer-network/18-07.html"
-                        },
-                        {
-                            "text": "VLAN、802.1Q Tag、Access/Trunk",
-                            "link": "/engineering-practice/computer-network/18-08.html"
-                        },
-                        {
-                            "text": "Native VLAN、QinQ",
-                            "link": "/engineering-practice/computer-network/18-09.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/crc.html"
                         },
                         {
                             "text": "STP、RSTP、MSTP 环路防护",
-                            "link": "/engineering-practice/computer-network/18-10.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/spanning-tree.html"
                         },
                         {
                             "text": "LACP、Bonding、链路聚合",
-                            "link": "/engineering-practice/computer-network/18-11.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/lacp.html"
                         },
                         {
                             "text": "LLDP、端口镜像 SPAN",
-                            "link": "/engineering-practice/computer-network/18-12.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/lldp-and-port-mirroring.html"
                         },
                         {
                             "text": "802.1X 接入认证",
-                            "link": "/engineering-practice/computer-network/18-13.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/802-1x.html"
                         },
                         {
                             "text": "以太网流控与巨帧 Jumbo Frame",
-                            "link": "/engineering-practice/computer-network/18-14.html"
+                            "link": "/engineering-practice/computer-network/data-link-layer/flow-control-and-jumbo-frames.html"
+                        },
+                        {
+                            "text": "链路冗余、双网卡 Bonding",
+                            "link": "/engineering-practice/computer-network/availability-and-performance/link-redundancy.html"
                         }
                     ]
                 },
                 {
-                    "text": "网络层与 IP 寻址",
+                    "text": "物理层",
                     "collapsible": true,
                     "expanded": false,
                     "children": [
                         {
-                            "text": "IPv4 报文头、TTL、协议号、分片",
-                            "link": "/engineering-practice/computer-network/19-01.html"
+                            "text": "比特、波特、码元、信道与频谱",
+                            "link": "/engineering-practice/computer-network/physical-layer/bits-and-baud.html"
                         },
                         {
-                            "text": "IPv4 地址分类和 CIDR 无类别编址",
-                            "link": "/engineering-practice/computer-network/19-02.html"
+                            "text": "模拟信号与数字信号",
+                            "link": "/engineering-practice/computer-network/physical-layer/analog-and-digital-signals.html"
                         },
                         {
-                            "text": "子网掩码、网络地址、广播地址",
-                            "link": "/engineering-practice/computer-network/19-03.html"
+                            "text": "单工、半双工、全双工通信",
+                            "link": "/engineering-practice/computer-network/physical-layer/duplex-modes.html"
                         },
                         {
-                            "text": "VLSM、子网划分与地址规划",
-                            "link": "/engineering-practice/computer-network/19-04.html"
+                            "text": "双绞线、同轴电缆、单模/多模光纤",
+                            "link": "/engineering-practice/computer-network/physical-layer/transmission-media.html"
                         },
                         {
-                            "text": "公网 IP、私网 IP、环回地址、链路本地地址",
-                            "link": "/engineering-practice/computer-network/19-05.html"
+                            "text": "RJ45、SFP、SFP+、QSFP 光模块",
+                            "link": "/engineering-practice/computer-network/physical-layer/connectors-and-transceivers.html"
                         },
                         {
-                            "text": "默认网关、路由表、最长前缀匹配",
-                            "link": "/engineering-practice/computer-network/19-06.html"
+                            "text": "网卡、网口速率与自动协商",
+                            "link": "/engineering-practice/computer-network/physical-layer/nic-auto-negotiation.html"
                         },
                         {
-                            "text": "静态路由、默认路由、策略路由",
-                            "link": "/engineering-practice/computer-network/19-07.html"
+                            "text": "曼彻斯特编码、线路编码",
+                            "link": "/engineering-practice/computer-network/physical-layer/line-coding.html"
                         },
                         {
-                            "text": "ICMP、Ping、Traceroute 原理",
-                            "link": "/engineering-practice/computer-network/19-08.html"
+                            "text": "调制与解调、复用与解复用",
+                            "link": "/engineering-practice/computer-network/physical-layer/modulation-and-multiplexing.html"
                         },
                         {
-                            "text": "ARP 与 IPv6 邻居发现 ND 的区别",
-                            "link": "/engineering-practice/computer-network/19-09.html"
+                            "text": "FDM、TDM、WDM、CDM",
+                            "link": "/engineering-practice/computer-network/physical-layer/multiplexing-methods.html"
                         },
                         {
-                            "text": "NAT、SNAT、DNAT、PAT",
-                            "link": "/engineering-practice/computer-network/19-10.html"
+                            "text": "奈奎斯特定理、香农定理",
+                            "link": "/engineering-practice/computer-network/physical-layer/nyquist-and-shannon.html"
                         },
                         {
-                            "text": "IPv6 地址、前缀、SLAAC、DHCPv6",
-                            "link": "/engineering-practice/computer-network/19-11.html"
+                            "text": "误码率、信噪比、链路预算",
+                            "link": "/engineering-practice/computer-network/physical-layer/link-budget.html"
                         },
                         {
-                            "text": "IPv6 ICMPv6、NDP、路由通告 RA",
-                            "link": "/engineering-practice/computer-network/19-12.html"
-                        },
-                        {
-                            "text": "IPsec、GRE、IP-in-IP 隧道",
-                            "link": "/engineering-practice/computer-network/19-13.html"
-                        },
-                        {
-                            "text": "VRF、PBR、ECMP",
-                            "link": "/engineering-practice/computer-network/19-14.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "路由与交换",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "路由器工作原理、转发平面与控制平面",
-                            "link": "/engineering-practice/computer-network/20-01.html"
-                        },
-                        {
-                            "text": "直连路由、静态路由、动态路由",
-                            "link": "/engineering-practice/computer-network/20-02.html"
-                        },
-                        {
-                            "text": "RIP 距离矢量路由协议",
-                            "link": "/engineering-practice/computer-network/20-03.html"
-                        },
-                        {
-                            "text": "OSPF 链路状态、Area、LSA、邻接关系",
-                            "link": "/engineering-practice/computer-network/20-04.html"
-                        },
-                        {
-                            "text": "IS-IS 路由协议",
-                            "link": "/engineering-practice/computer-network/20-05.html"
-                        },
-                        {
-                            "text": "BGP、AS、eBGP、iBGP、路由属性",
-                            "link": "/engineering-practice/computer-network/20-06.html"
-                        },
-                        {
-                            "text": "路由收敛、路由重分发、路由汇总",
-                            "link": "/engineering-practice/computer-network/20-07.html"
-                        },
-                        {
-                            "text": "路由环路及其防范",
-                            "link": "/engineering-practice/computer-network/20-08.html"
-                        },
-                        {
-                            "text": "BFD 快速故障检测",
-                            "link": "/engineering-practice/computer-network/20-09.html"
-                        },
-                        {
-                            "text": "VRRP 虚拟网关冗余",
-                            "link": "/engineering-practice/computer-network/20-10.html"
-                        },
-                        {
-                            "text": "ECMP 等价多路径",
-                            "link": "/engineering-practice/computer-network/20-11.html"
-                        },
-                        {
-                            "text": "VXLAN、EVPN 数据中心网络",
-                            "link": "/engineering-practice/computer-network/20-12.html"
-                        },
-                        {
-                            "text": "MPLS、标签转发与 VPN",
-                            "link": "/engineering-practice/computer-network/20-13.html"
-                        },
-                        {
-                            "text": "ACL 与交换机三层转发",
-                            "link": "/engineering-practice/computer-network/20-14.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "传输层",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "TCP 与 UDP 区别及使用场景",
-                            "link": "/engineering-practice/computer-network/21-01.html"
-                        },
-                        {
-                            "text": "TCP 三次握手、四次挥手",
-                            "link": "/engineering-practice/computer-network/21-02.html"
-                        },
-                        {
-                            "text": "TCP 报文头、序列号、确认号",
-                            "link": "/engineering-practice/computer-network/21-03.html"
-                        },
-                        {
-                            "text": "SYN、ACK、FIN、RST、PSH 标志",
-                            "link": "/engineering-practice/computer-network/21-04.html"
-                        },
-                        {
-                            "text": "TCP 状态机：LISTEN、ESTABLISHED、TIME_WAIT 等",
-                            "link": "/engineering-practice/computer-network/21-05.html"
-                        },
-                        {
-                            "text": "可靠传输、重传机制、RTO",
-                            "link": "/engineering-practice/computer-network/21-06.html"
-                        },
-                        {
-                            "text": "滑动窗口、流量控制、零窗口",
-                            "link": "/engineering-practice/computer-network/21-07.html"
-                        },
-                        {
-                            "text": "拥塞控制、慢启动、拥塞避免",
-                            "link": "/engineering-practice/computer-network/21-08.html"
-                        },
-                        {
-                            "text": "快重传、快恢复、SACK",
-                            "link": "/engineering-practice/computer-network/21-09.html"
-                        },
-                        {
-                            "text": "拥塞控制算法 Reno、CUBIC、BBR",
-                            "link": "/engineering-practice/computer-network/21-10.html"
-                        },
-                        {
-                            "text": "延迟 ACK、Nagle、TCP Keepalive",
-                            "link": "/engineering-practice/computer-network/21-11.html"
-                        },
-                        {
-                            "text": "粘包与拆包的应用层边界问题",
-                            "link": "/engineering-practice/computer-network/21-12.html"
-                        },
-                        {
-                            "text": "UDP 数据报、校验和、超时处理",
-                            "link": "/engineering-practice/computer-network/21-13.html"
-                        },
-                        {
-                            "text": "QUIC、HTTP/3 基础",
-                            "link": "/engineering-practice/computer-network/21-14.html"
-                        },
-                        {
-                            "text": "Socket、端口、多路复用、连接复用",
-                            "link": "/engineering-practice/computer-network/21-15.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "应用层协议",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "HTTP/1.0、HTTP/1.1、HTTP/2、HTTP/3",
-                            "link": "/engineering-practice/computer-network/22-01.html"
-                        },
-                        {
-                            "text": "GET、POST、PUT、PATCH、DELETE、HEAD",
-                            "link": "/engineering-practice/computer-network/22-02.html"
-                        },
-                        {
-                            "text": "HTTP 状态码、请求头、响应头",
-                            "link": "/engineering-practice/computer-network/22-03.html"
-                        },
-                        {
-                            "text": "URI、URL、路径、查询参数",
-                            "link": "/engineering-practice/computer-network/22-04.html"
-                        },
-                        {
-                            "text": "Cookie、Session、JWT、Token",
-                            "link": "/engineering-practice/computer-network/22-05.html"
-                        },
-                        {
-                            "text": "HTTPS、TLS 握手、证书链",
-                            "link": "/engineering-practice/computer-network/22-06.html"
-                        },
-                        {
-                            "text": "DNS 解析、递归查询、迭代查询",
-                            "link": "/engineering-practice/computer-network/22-07.html"
-                        },
-                        {
-                            "text": "DNS A、AAAA、CNAME、MX、TXT、NS、SRV 记录",
-                            "link": "/engineering-practice/computer-network/22-08.html"
-                        },
-                        {
-                            "text": "DNS TTL、缓存、分流与故障",
-                            "link": "/engineering-practice/computer-network/22-09.html"
-                        },
-                        {
-                            "text": "DHCP DORA 流程、租约",
-                            "link": "/engineering-practice/computer-network/22-10.html"
-                        },
-                        {
-                            "text": "FTP、SFTP、TFTP、SCP",
-                            "link": "/engineering-practice/computer-network/22-11.html"
-                        },
-                        {
-                            "text": "SSH、Telnet、RDP",
-                            "link": "/engineering-practice/computer-network/22-12.html"
-                        },
-                        {
-                            "text": "SMTP、POP3、IMAP",
-                            "link": "/engineering-practice/computer-network/22-13.html"
-                        },
-                        {
-                            "text": "NTP、SNMP、Syslog",
-                            "link": "/engineering-practice/computer-network/22-14.html"
-                        },
-                        {
-                            "text": "WebSocket、SSE、gRPC、REST API",
-                            "link": "/engineering-practice/computer-network/22-15.html"
-                        },
-                        {
-                            "text": "NFS、SMB/CIFS 文件共享",
-                            "link": "/engineering-practice/computer-network/22-16.html"
+                            "text": "PoE、链路聚合基础",
+                            "link": "/engineering-practice/computer-network/physical-layer/poe-and-link-aggregation.html"
                         }
                     ]
                 },
@@ -762,532 +1095,458 @@ export default sidebar({
                     "children": [
                         {
                             "text": "CIA 机密性、完整性、可用性",
-                            "link": "/engineering-practice/computer-network/23-01.html"
+                            "link": "/engineering-practice/computer-network/security/cia-triad.html"
                         },
                         {
                             "text": "对称加密、非对称加密、哈希、数字签名",
-                            "link": "/engineering-practice/computer-network/23-02.html"
+                            "link": "/engineering-practice/computer-network/security/cryptography.html"
                         },
                         {
                             "text": "TLS、CA、CSR、X.509 证书",
-                            "link": "/engineering-practice/computer-network/23-03.html"
+                            "link": "/engineering-practice/computer-network/security/tls-certificates.html"
                         },
                         {
                             "text": "HTTPS 单向认证和 mTLS 双向认证",
-                            "link": "/engineering-practice/computer-network/23-04.html"
+                            "link": "/engineering-practice/computer-network/security/https-and-mtls.html"
                         },
                         {
                             "text": "防火墙、状态检测、ACL、WAF",
-                            "link": "/engineering-practice/computer-network/23-05.html"
+                            "link": "/engineering-practice/computer-network/security/firewalls.html"
                         },
                         {
                             "text": "零信任、最小权限原则",
-                            "link": "/engineering-practice/computer-network/23-06.html"
+                            "link": "/engineering-practice/computer-network/security/zero-trust.html"
                         },
                         {
                             "text": "VPN、IPsec、WireGuard、SSL VPN",
-                            "link": "/engineering-practice/computer-network/23-07.html"
+                            "link": "/engineering-practice/computer-network/security/vpn.html"
                         },
                         {
                             "text": "SSH 密钥认证与主机验证",
-                            "link": "/engineering-practice/computer-network/23-08.html"
+                            "link": "/engineering-practice/computer-network/security/ssh-keys.html"
                         },
                         {
                             "text": "身份认证、OAuth 2.0、OIDC、JWT",
-                            "link": "/engineering-practice/computer-network/23-09.html"
+                            "link": "/engineering-practice/computer-network/security/oauth-oidc-jwt.html"
                         },
                         {
                             "text": "CORS、CSRF、SSRF、XSS 基础",
-                            "link": "/engineering-practice/computer-network/23-10.html"
+                            "link": "/engineering-practice/computer-network/security/web-security.html"
                         },
                         {
                             "text": "DNS 污染、ARP 欺骗、中间人攻击",
-                            "link": "/engineering-practice/computer-network/23-11.html"
+                            "link": "/engineering-practice/computer-network/security/spoofing-and-mitm.html"
                         },
                         {
                             "text": "DDoS、SYN Flood、连接耗尽",
-                            "link": "/engineering-practice/computer-network/23-12.html"
+                            "link": "/engineering-practice/computer-network/security/ddos.html"
                         },
                         {
                             "text": "端口扫描、暴露面、网络隔离",
-                            "link": "/engineering-practice/computer-network/23-13.html"
+                            "link": "/engineering-practice/computer-network/security/attack-surface.html"
                         },
                         {
                             "text": "安全组、NetworkPolicy、微隔离",
-                            "link": "/engineering-practice/computer-network/23-14.html"
+                            "link": "/engineering-practice/computer-network/security/microsegmentation.html"
                         },
                         {
                             "text": "证书轮换、密钥管理、审计日志",
-                            "link": "/engineering-practice/computer-network/23-15.html"
+                            "link": "/engineering-practice/computer-network/security/key-management.html"
                         }
                     ]
                 },
                 {
-                    "text": "Linux 网络",
+                    "text": "Linux 网络与协议栈",
                     "collapsible": true,
                     "expanded": false,
                     "children": [
                         {
                             "text": "ip addr、ip link、ip route、ip rule",
-                            "link": "/engineering-practice/computer-network/24-01.html"
-                        },
-                        {
-                            "text": "ss、lsof、netstat、route",
-                            "link": "/engineering-practice/computer-network/24-02.html"
-                        },
-                        {
-                            "text": "ping、traceroute、tracepath、mtr",
-                            "link": "/engineering-practice/computer-network/24-03.html"
+                            "link": "/engineering-practice/computer-network/linux/iproute2.html"
                         },
                         {
                             "text": "curl、wget、openssl s_client",
-                            "link": "/engineering-practice/computer-network/24-04.html"
+                            "link": "/engineering-practice/computer-network/linux/curl-wget-openssl.html"
                         },
                         {
                             "text": "dig、nslookup、resolvectl",
-                            "link": "/engineering-practice/computer-network/24-05.html"
-                        },
-                        {
-                            "text": "tcpdump、Wireshark 抓包分析",
-                            "link": "/engineering-practice/computer-network/24-06.html"
+                            "link": "/engineering-practice/computer-network/linux/dns-tools.html"
                         },
                         {
                             "text": "ethtool 网卡速率、双工与驱动",
-                            "link": "/engineering-practice/computer-network/24-07.html"
+                            "link": "/engineering-practice/computer-network/linux/ethtool.html"
                         },
                         {
                             "text": "nmcli、Netplan、systemd-networkd",
-                            "link": "/engineering-practice/computer-network/24-08.html"
+                            "link": "/engineering-practice/computer-network/linux/network-managers.html"
                         },
                         {
                             "text": "iptables、nftables、firewalld、UFW",
-                            "link": "/engineering-practice/computer-network/24-09.html"
+                            "link": "/engineering-practice/computer-network/linux/firewalls.html"
                         },
                         {
                             "text": "conntrack 连接跟踪与状态表",
-                            "link": "/engineering-practice/computer-network/24-10.html"
+                            "link": "/engineering-practice/computer-network/linux/conntrack.html"
                         },
                         {
                             "text": "Linux Network Namespace、veth、bridge",
-                            "link": "/engineering-practice/computer-network/24-11.html"
+                            "link": "/engineering-practice/computer-network/linux/namespaces.html"
                         },
                         {
                             "text": "tun/tap、网桥、Bonding、VLAN",
-                            "link": "/engineering-practice/computer-network/24-12.html"
+                            "link": "/engineering-practice/computer-network/linux/virtual-interfaces.html"
                         },
                         {
                             "text": "sysctl 网络内核参数",
-                            "link": "/engineering-practice/computer-network/24-13.html"
+                            "link": "/engineering-practice/computer-network/linux/sysctl.html"
                         },
                         {
                             "text": "TCP 队列、backlog、somaxconn、文件描述符",
-                            "link": "/engineering-practice/computer-network/24-14.html"
+                            "link": "/engineering-practice/computer-network/linux/tcp-queues.html"
                         },
                         {
                             "text": "网络吞吐与延迟测试 iperf3、fio 的网络存储场景",
-                            "link": "/engineering-practice/computer-network/24-15.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "Nginx、代理与负载均衡",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "正向代理、反向代理、透明代理",
-                            "link": "/engineering-practice/computer-network/25-01.html"
-                        },
-                        {
-                            "text": "OSI 四层与七层负载均衡",
-                            "link": "/engineering-practice/computer-network/25-02.html"
-                        },
-                        {
-                            "text": "Nginx server、location、upstream",
-                            "link": "/engineering-practice/computer-network/25-03.html"
-                        },
-                        {
-                            "text": "location 精确、前缀、正则匹配优先级",
-                            "link": "/engineering-practice/computer-network/25-04.html"
-                        },
-                        {
-                            "text": "proxy_pass URI 替换与尾斜杠",
-                            "link": "/engineering-practice/computer-network/25-05.html"
-                        },
-                        {
-                            "text": "Host、X-Real-IP、X-Forwarded-*",
-                            "link": "/engineering-practice/computer-network/25-06.html"
-                        },
-                        {
-                            "text": "HTTP Keepalive 与连接池",
-                            "link": "/engineering-practice/computer-network/25-07.html"
-                        },
-                        {
-                            "text": "TLS 终止、TLS 透传、SNI",
-                            "link": "/engineering-practice/computer-network/25-08.html"
-                        },
-                        {
-                            "text": "负载均衡策略、权重、健康检查",
-                            "link": "/engineering-practice/computer-network/25-09.html"
-                        },
-                        {
-                            "text": "代理超时、连接超时、请求大小",
-                            "link": "/engineering-practice/computer-network/25-10.html"
-                        },
-                        {
-                            "text": "请求缓冲、响应缓冲、流式转发",
-                            "link": "/engineering-practice/computer-network/25-11.html"
-                        },
-                        {
-                            "text": "WebSocket Upgrade 代理",
-                            "link": "/engineering-practice/computer-network/25-12.html"
-                        },
-                        {
-                            "text": "限流、限连接、熔断与重试策略",
-                            "link": "/engineering-practice/computer-network/25-13.html"
-                        },
-                        {
-                            "text": "504、502、499、408 等故障定位",
-                            "link": "/engineering-practice/computer-network/25-14.html"
-                        },
-                        {
-                            "text": "Nginx 日志、请求 ID、灰度发布",
-                            "link": "/engineering-practice/computer-network/25-15.html"
-                        },
-                        {
-                            "text": "ALB、NLB、VIP、HAProxy、Keepalived",
-                            "link": "/engineering-practice/computer-network/25-16.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "Kubernetes 与容器网络",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "容器网络 Namespace 与 veth",
-                            "link": "/engineering-practice/computer-network/26-01.html"
-                        },
-                        {
-                            "text": "Docker bridge、host、none 网络",
-                            "link": "/engineering-practice/computer-network/26-02.html"
-                        },
-                        {
-                            "text": "Pod IP、Node IP、ClusterIP",
-                            "link": "/engineering-practice/computer-network/26-03.html"
-                        },
-                        {
-                            "text": "Kubernetes Service、EndpointSlice",
-                            "link": "/engineering-practice/computer-network/26-04.html"
-                        },
-                        {
-                            "text": "kube-proxy、iptables、IPVS、nftables 模式",
-                            "link": "/engineering-practice/computer-network/26-05.html"
-                        },
-                        {
-                            "text": "CNI 插件架构",
-                            "link": "/engineering-practice/computer-network/26-06.html"
-                        },
-                        {
-                            "text": "Calico、Flannel、Cilium",
-                            "link": "/engineering-practice/computer-network/26-07.html"
-                        },
-                        {
-                            "text": "Overlay、Underlay、VXLAN、BGP",
-                            "link": "/engineering-practice/computer-network/26-08.html"
-                        },
-                        {
-                            "text": "CoreDNS、集群 DNS 与服务发现",
-                            "link": "/engineering-practice/computer-network/26-09.html"
-                        },
-                        {
-                            "text": "Ingress、Ingress Controller、Gateway API",
-                            "link": "/engineering-practice/computer-network/26-10.html"
-                        },
-                        {
-                            "text": "LoadBalancer、NodePort、ExternalName",
-                            "link": "/engineering-practice/computer-network/26-11.html"
-                        },
-                        {
-                            "text": "NetworkPolicy、Pod 网络隔离",
-                            "link": "/engineering-practice/computer-network/26-12.html"
-                        },
-                        {
-                            "text": "容器 SNAT、Masquerade、conntrack",
-                            "link": "/engineering-practice/computer-network/26-13.html"
-                        },
-                        {
-                            "text": "kube-proxy 故障与跨节点通信",
-                            "link": "/engineering-practice/computer-network/26-14.html"
-                        },
-                        {
-                            "text": "eBPF 网络转发、观测与安全",
-                            "link": "/engineering-practice/computer-network/26-15.html"
-                        },
-                        {
-                            "text": "Service Mesh、Envoy、mTLS",
-                            "link": "/engineering-practice/computer-network/26-16.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "网络高可用与性能",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "单点故障、故障域、冗余设计",
-                            "link": "/engineering-practice/computer-network/27-01.html"
-                        },
-                        {
-                            "text": "主动/被动、主动/主动架构",
-                            "link": "/engineering-practice/computer-network/27-02.html"
-                        },
-                        {
-                            "text": "VIP 漂移、VRRP、Keepalived",
-                            "link": "/engineering-practice/computer-network/27-03.html"
-                        },
-                        {
-                            "text": "链路冗余、双网卡 Bonding",
-                            "link": "/engineering-practice/computer-network/27-04.html"
-                        },
-                        {
-                            "text": "L4/L7 负载均衡、会话保持",
-                            "link": "/engineering-practice/computer-network/27-05.html"
-                        },
-                        {
-                            "text": "DNS 负载均衡与 DNS 切换",
-                            "link": "/engineering-practice/computer-network/27-06.html"
-                        },
-                        {
-                            "text": "健康检查、摘流、故障转移",
-                            "link": "/engineering-practice/computer-network/27-07.html"
-                        },
-                        {
-                            "text": "RTO、RPO 与服务恢复策略",
-                            "link": "/engineering-practice/computer-network/27-08.html"
-                        },
-                        {
-                            "text": "高延迟、高丢包、高 RTT 排查",
-                            "link": "/engineering-practice/computer-network/27-09.html"
-                        },
-                        {
-                            "text": "MTU 黑洞、PMTUD、MSS Clamping",
-                            "link": "/engineering-practice/computer-network/27-10.html"
-                        },
-                        {
-                            "text": "带宽瓶颈、PPS、小包性能",
-                            "link": "/engineering-practice/computer-network/27-11.html"
-                        },
-                        {
-                            "text": "TCP 连接池、端口耗尽",
-                            "link": "/engineering-practice/computer-network/27-12.html"
-                        },
-                        {
-                            "text": "网络 QoS、排队、整形与优先级",
-                            "link": "/engineering-practice/computer-network/27-13.html"
-                        },
-                        {
-                            "text": "RDMA、RoCE、InfiniBand 基础",
-                            "link": "/engineering-practice/computer-network/27-14.html"
-                        },
-                        {
-                            "text": "监控指标、SLO、容量规划",
-                            "link": "/engineering-practice/computer-network/27-15.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "存储网络",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "NFSv3、NFSv4 协议区别",
-                            "link": "/engineering-practice/computer-network/28-01.html"
-                        },
-                        {
-                            "text": "SMB/CIFS、Windows 共享映射",
-                            "link": "/engineering-practice/computer-network/28-02.html"
-                        },
-                        {
-                            "text": "POSIX ACL、NFSv4 ACL、SMB 权限",
-                            "link": "/engineering-practice/computer-network/28-03.html"
-                        },
-                        {
-                            "text": "NFS 挂载参数与超时",
-                            "link": "/engineering-practice/computer-network/28-04.html"
-                        },
-                        {
-                            "text": "跨 Linux/Windows 文件共享",
-                            "link": "/engineering-practice/computer-network/28-05.html"
-                        },
-                        {
-                            "text": "TCP 445、NFS 2049 等端口",
-                            "link": "/engineering-practice/computer-network/28-06.html"
-                        },
-                        {
-                            "text": "NAS、SAN、DAS 存储架构",
-                            "link": "/engineering-practice/computer-network/28-07.html"
-                        },
-                        {
-                            "text": "iSCSI、Fibre Channel、NVMe-oF",
-                            "link": "/engineering-practice/computer-network/28-08.html"
-                        },
-                        {
-                            "text": "吞吐、IOPS、随机读写与时延",
-                            "link": "/engineering-practice/computer-network/28-09.html"
-                        },
-                        {
-                            "text": "4K 随机读取和大文件顺序读取区别",
-                            "link": "/engineering-practice/computer-network/28-10.html"
-                        },
-                        {
-                            "text": "网络存储并发、缓存和锁",
-                            "link": "/engineering-practice/computer-network/28-11.html"
-                        },
-                        {
-                            "text": "存储链路故障、权限故障定位",
-                            "link": "/engineering-practice/computer-network/28-12.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "网络排障与协议分析",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "OSI 分层排障法",
-                            "link": "/engineering-practice/computer-network/29-01.html"
-                        },
-                        {
-                            "text": "判断 DNS、TCP、TLS、HTTP 哪层故障",
-                            "link": "/engineering-practice/computer-network/29-02.html"
-                        },
-                        {
-                            "text": "抓取 TCP SYN、ACK、RST、FIN",
-                            "link": "/engineering-practice/computer-network/29-03.html"
-                        },
-                        {
-                            "text": "Wireshark 过滤表达式",
-                            "link": "/engineering-practice/computer-network/29-04.html"
-                        },
-                        {
-                            "text": "TCP Retransmission、Duplicate ACK",
-                            "link": "/engineering-practice/computer-network/29-05.html"
-                        },
-                        {
-                            "text": "Zero Window、Window Full",
-                            "link": "/engineering-practice/computer-network/29-06.html"
-                        },
-                        {
-                            "text": "TLS Alert 与证书验证失败",
-                            "link": "/engineering-practice/computer-network/29-07.html"
-                        },
-                        {
-                            "text": "DNS 解析慢与连接建立慢",
-                            "link": "/engineering-practice/computer-network/29-08.html"
-                        },
-                        {
-                            "text": "三次握手失败、SYN 超时",
-                            "link": "/engineering-practice/computer-network/29-09.html"
-                        },
-                        {
-                            "text": "HTTP 502、503、504 故障链路",
-                            "link": "/engineering-practice/computer-network/29-10.html"
-                        },
-                        {
-                            "text": "路由不通、回程路由不一致",
-                            "link": "/engineering-practice/computer-network/29-11.html"
-                        },
-                        {
-                            "text": "NAT、ACL、安全组联合排障",
-                            "link": "/engineering-practice/computer-network/29-12.html"
-                        },
-                        {
-                            "text": "Kubernetes Pod 到 Service 连通性",
-                            "link": "/engineering-practice/computer-network/29-13.html"
-                        },
-                        {
-                            "text": "Nginx 到上游后端的代理排障",
-                            "link": "/engineering-practice/computer-network/29-14.html"
-                        },
-                        {
-                            "text": "网络压力测试与性能基线建立",
-                            "link": "/engineering-practice/computer-network/29-15.html"
-                        },
-                        {
-                            "text": "端到端请求链路跟踪与日志关联",
-                            "link": "/engineering-practice/computer-network/29-16.html"
-                        }
-                    ]
-                },
-                {
-                    "text": "高级网络与发展方向",
-                    "collapsible": true,
-                    "expanded": false,
-                    "children": [
-                        {
-                            "text": "SDN、控制平面与数据平面分离",
-                            "link": "/engineering-practice/computer-network/30-01.html"
-                        },
-                        {
-                            "text": "OpenFlow、可编程交换",
-                            "link": "/engineering-practice/computer-network/30-02.html"
-                        },
-                        {
-                            "text": "SD-WAN、零信任网络接入",
-                            "link": "/engineering-practice/computer-network/30-03.html"
-                        },
-                        {
-                            "text": "数据中心 Spine-Leaf 架构",
-                            "link": "/engineering-practice/computer-network/30-04.html"
-                        },
-                        {
-                            "text": "EVPN-VXLAN、云数据中心网络",
-                            "link": "/engineering-practice/computer-network/30-05.html"
-                        },
-                        {
-                            "text": "多云网络、VPC、VNet、私网互联",
-                            "link": "/engineering-practice/computer-network/30-06.html"
-                        },
-                        {
-                            "text": "Anycast、全球流量调度",
-                            "link": "/engineering-practice/computer-network/30-07.html"
-                        },
-                        {
-                            "text": "BGP 路由策略和互联网自治系统",
-                            "link": "/engineering-practice/computer-network/30-08.html"
+                            "link": "/engineering-practice/computer-network/linux/iperf3-and-fio.html"
                         },
                         {
                             "text": "eBPF/XDP 高性能数据平面",
-                            "link": "/engineering-practice/computer-network/30-09.html"
+                            "link": "/engineering-practice/computer-network/advanced/ebpf-and-xdp.html"
                         },
                         {
                             "text": "DPDK、用户态网络",
-                            "link": "/engineering-practice/computer-network/30-10.html"
+                            "link": "/engineering-practice/computer-network/advanced/dpdk.html"
+                        }
+                    ]
+                },
+                {
+                    "text": "网络架构与工程实践",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "正向代理与反向代理",
+                            "link": "/engineering-practice/computer-network/proxy-and-load-balancing/proxy-types.html"
                         },
                         {
-                            "text": "网络遥测、OpenTelemetry、流量可观测",
-                            "link": "/engineering-practice/computer-network/30-11.html"
+                            "text": "四层与七层负载均衡",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "OSI 四层与七层负载均衡",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/layer-4-vs-layer-7.html"
+                                },
+                                {
+                                    "text": "负载均衡策略、权重、健康检查",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/balancing-strategies.html"
+                                },
+                                {
+                                    "text": "L4/L7 负载均衡、会话保持",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/session-persistence.html"
+                                },
+                                {
+                                    "text": "DNS 负载均衡与 DNS 切换",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/dns-failover.html"
+                                },
+                                {
+                                    "text": "健康检查、摘流、故障转移",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/health-checks.html"
+                                }
+                            ]
                         },
                         {
-                            "text": "QUIC、HTTP/3、现代拥塞控制",
-                            "link": "/engineering-practice/computer-network/30-12.html"
+                            "text": "Nginx",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "Nginx server、location、upstream",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/configuration.html"
+                                },
+                                {
+                                    "text": "location 精确、前缀、正则匹配优先级",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/location-matching.html"
+                                },
+                                {
+                                    "text": "proxy_pass URI 替换与尾斜杠",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/proxy-pass.html"
+                                },
+                                {
+                                    "text": "Host、X-Real-IP、X-Forwarded-*",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/forwarded-headers.html"
+                                },
+                                {
+                                    "text": "HTTP Keepalive 与连接池",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/keepalive.html"
+                                },
+                                {
+                                    "text": "TLS 终止、TLS 透传、SNI",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/tls.html"
+                                },
+                                {
+                                    "text": "代理超时、连接超时、请求大小",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/timeouts.html"
+                                },
+                                {
+                                    "text": "请求缓冲、响应缓冲、流式转发",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/buffering.html"
+                                },
+                                {
+                                    "text": "WebSocket Upgrade 代理",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/websocket.html"
+                                },
+                                {
+                                    "text": "限流、限连接、熔断与重试策略",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/rate-limits-and-retries.html"
+                                },
+                                {
+                                    "text": "504、502、499、408 等故障定位",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/error-codes.html"
+                                },
+                                {
+                                    "text": "Nginx 日志、请求 ID、灰度发布",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/nginx/logging-and-canary.html"
+                                }
+                            ]
                         },
                         {
-                            "text": "RDMA/RoCE 高性能计算网络",
-                            "link": "/engineering-practice/computer-network/30-13.html"
+                            "text": "Keepalived 与 VIP",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "VIP 漂移、VRRP、Keepalived",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/vip-failover.html"
+                                },
+                                {
+                                    "text": "ALB、NLB、VIP、HAProxy、Keepalived",
+                                    "link": "/engineering-practice/computer-network/proxy-and-load-balancing/load-balancers.html"
+                                },
+                                {
+                                    "text": "单点故障、故障域、冗余设计",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/failure-domains.html"
+                                },
+                                {
+                                    "text": "主动/被动、主动/主动架构",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/active-passive-and-active-active.html"
+                                },
+                                {
+                                    "text": "RTO、RPO 与服务恢复策略",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/recovery-objectives.html"
+                                }
+                            ]
                         },
                         {
-                            "text": "服务网格与东西向流量治理",
-                            "link": "/engineering-practice/computer-network/30-14.html"
+                            "text": "Docker 容器网络",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "容器网络 Namespace 与 veth",
+                                    "link": "/engineering-practice/computer-network/container-networking/namespaces-and-veth.html"
+                                },
+                                {
+                                    "text": "Docker bridge、host、none 网络",
+                                    "link": "/engineering-practice/computer-network/container-networking/docker-network-modes.html"
+                                },
+                                {
+                                    "text": "容器 SNAT、Masquerade、conntrack",
+                                    "link": "/engineering-practice/computer-network/container-networking/snat.html"
+                                }
+                            ]
                         },
                         {
-                            "text": "混沌工程与网络故障注入",
-                            "link": "/engineering-practice/computer-network/30-15.html"
+                            "text": "Kubernetes 网络",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "Pod IP、Node IP、ClusterIP",
+                                    "link": "/engineering-practice/computer-network/container-networking/kubernetes-addressing.html"
+                                },
+                                {
+                                    "text": "Kubernetes Service、EndpointSlice",
+                                    "link": "/engineering-practice/computer-network/container-networking/services-and-endpointslices.html"
+                                },
+                                {
+                                    "text": "kube-proxy、iptables、IPVS、nftables 模式",
+                                    "link": "/engineering-practice/computer-network/container-networking/kube-proxy.html"
+                                },
+                                {
+                                    "text": "CNI 插件架构",
+                                    "link": "/engineering-practice/computer-network/container-networking/cni.html"
+                                },
+                                {
+                                    "text": "Calico、Flannel、Cilium",
+                                    "link": "/engineering-practice/computer-network/container-networking/calico-flannel-cilium.html"
+                                },
+                                {
+                                    "text": "Overlay、Underlay、VXLAN、BGP",
+                                    "link": "/engineering-practice/computer-network/container-networking/overlay-and-underlay.html"
+                                },
+                                {
+                                    "text": "CoreDNS、集群 DNS 与服务发现",
+                                    "link": "/engineering-practice/computer-network/container-networking/coredns.html"
+                                },
+                                {
+                                    "text": "Ingress、Ingress Controller、Gateway API",
+                                    "link": "/engineering-practice/computer-network/container-networking/ingress-and-gateway.html"
+                                },
+                                {
+                                    "text": "LoadBalancer、NodePort、ExternalName",
+                                    "link": "/engineering-practice/computer-network/container-networking/service-types.html"
+                                },
+                                {
+                                    "text": "NetworkPolicy、Pod 网络隔离",
+                                    "link": "/engineering-practice/computer-network/container-networking/network-policy.html"
+                                },
+                                {
+                                    "text": "kube-proxy 故障与跨节点通信",
+                                    "link": "/engineering-practice/computer-network/container-networking/kube-proxy-troubleshooting.html"
+                                },
+                                {
+                                    "text": "eBPF 网络转发、观测与安全",
+                                    "link": "/engineering-practice/computer-network/container-networking/ebpf.html"
+                                },
+                                {
+                                    "text": "Service Mesh、Envoy、mTLS",
+                                    "link": "/engineering-practice/computer-network/container-networking/service-mesh.html"
+                                },
+                                {
+                                    "text": "服务网格与东西向流量治理",
+                                    "link": "/engineering-practice/computer-network/advanced/east-west-traffic.html"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "text": "网络分析与故障排查",
+                    "collapsible": true,
+                    "expanded": false,
+                    "children": [
+                        {
+                            "text": "Wireshark",
+                            "link": "/engineering-practice/computer-network/troubleshooting/wireshark-filters.html"
+                        },
+                        {
+                            "text": "tcpdump",
+                            "link": "/engineering-practice/computer-network/linux/packet-capture.html"
+                        },
+                        {
+                            "text": "ping",
+                            "link": "/engineering-practice/computer-network/linux/path-diagnostics.html"
+                        },
+                        {
+                            "text": "traceroute",
+                            "link": "/engineering-practice/computer-network/troubleshooting/traceroute.html"
+                        },
+                        {
+                            "text": "ss",
+                            "link": "/engineering-practice/computer-network/linux/socket-tools.html"
+                        },
+                        {
+                            "text": "网络故障排查实践",
+                            "collapsible": true,
+                            "expanded": false,
+                            "children": [
+                                {
+                                    "text": "OSI 分层排障法",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/osi-method.html"
+                                },
+                                {
+                                    "text": "判断 DNS、TCP、TLS、HTTP 哪层故障",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/protocol-isolation.html"
+                                },
+                                {
+                                    "text": "抓取 TCP SYN、ACK、RST、FIN",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/tcp-flag-capture.html"
+                                },
+                                {
+                                    "text": "TCP Retransmission、Duplicate ACK",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/retransmissions-and-duplicate-acks.html"
+                                },
+                                {
+                                    "text": "Zero Window、Window Full",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/tcp-window.html"
+                                },
+                                {
+                                    "text": "TLS Alert 与证书验证失败",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/tls-alerts.html"
+                                },
+                                {
+                                    "text": "DNS 解析慢与连接建立慢",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/slow-dns-and-connections.html"
+                                },
+                                {
+                                    "text": "三次握手失败、SYN 超时",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/syn-timeouts.html"
+                                },
+                                {
+                                    "text": "HTTP 502、503、504 故障链路",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/http-gateway-errors.html"
+                                },
+                                {
+                                    "text": "路由不通、回程路由不一致",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/asymmetric-routing.html"
+                                },
+                                {
+                                    "text": "NAT、ACL、安全组联合排障",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/nat-acl-security-groups.html"
+                                },
+                                {
+                                    "text": "Kubernetes Pod 到 Service 连通性",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/pod-to-service.html"
+                                },
+                                {
+                                    "text": "Nginx 到上游后端的代理排障",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/nginx-upstream.html"
+                                },
+                                {
+                                    "text": "网络压力测试与性能基线建立",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/performance-baselines.html"
+                                },
+                                {
+                                    "text": "端到端请求链路跟踪与日志关联",
+                                    "link": "/engineering-practice/computer-network/troubleshooting/request-tracing.html"
+                                },
+                                {
+                                    "text": "高延迟、高丢包、高 RTT 排查",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/latency-and-loss.html"
+                                },
+                                {
+                                    "text": "带宽瓶颈、PPS、小包性能",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/bandwidth-and-pps.html"
+                                },
+                                {
+                                    "text": "TCP 连接池、端口耗尽",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/port-exhaustion.html"
+                                },
+                                {
+                                    "text": "网络 QoS、排队、整形与优先级",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/qos.html"
+                                },
+                                {
+                                    "text": "RDMA、RoCE、InfiniBand 基础",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/rdma.html"
+                                },
+                                {
+                                    "text": "监控指标、SLO、容量规划",
+                                    "link": "/engineering-practice/computer-network/availability-and-performance/monitoring-and-capacity.html"
+                                },
+                                {
+                                    "text": "网络遥测、OpenTelemetry、流量可观测",
+                                    "link": "/engineering-practice/computer-network/advanced/telemetry.html"
+                                },
+                                {
+                                    "text": "RDMA/RoCE 高性能计算网络",
+                                    "link": "/engineering-practice/computer-network/advanced/rdma-and-roce.html"
+                                },
+                                {
+                                    "text": "混沌工程与网络故障注入",
+                                    "link": "/engineering-practice/computer-network/advanced/chaos-engineering.html"
+                                }
+                            ]
                         }
                     ]
                 }

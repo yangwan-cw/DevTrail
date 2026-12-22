@@ -37,7 +37,8 @@
 .devtrail-nav-panel {
   position: absolute;
   inset-block-start: calc(100% + 0.45rem);
-  inset-inline-end: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
